@@ -30,27 +30,13 @@ MAPS.real=Object.assign({},MAPS.shinjuku,{id:'real',name:'西新宿 REAL',bounds
   ensure:()=>true,
   def(){const full=SHINJUKU.data;const N=realNet(full);SHINJUKU.data=Object.assign({},full,N);try{return shinjukuDef();}finally{SHINJUKU.data=full;}},
   traffic:{n:16,bikes:2,peds:70,mix:{kei:2,compact:3,sedan:3,van:1.5,suv:1.5,truck:0.8,taxi:4,bus:1.0,big:0.3,moto:0.5}},
-  build(B){REAL.trees.length=REAL.shrubs.length=REAL.lamps.length=0;buildSignMeshes(B);buildStreetLights(B,{filter:r=>r.type!=='RES'});buildGuardPipes(B,{filter:r=>r.type==='ART'});buildStreetTrees(B,{filter:r=>r.type!=='RES',step:11});realPlaza(B);realRoadDetail(B);},
+  build(B,wires){realSegs();buildSignMeshes(B);buildStreetLights(B,{filter:r=>r.type!=='RES'});buildGuardPipes(B,{filter:r=>r.type==='ART'});buildStreetTrees(B,{filter:r=>r.type!=='RES',step:11});realPlaza(B);realRoadDetail(B);realGuideLines(B);realStreet(B,wires);realClearView();},
   skyline(){}});
 // ---- 形の差し替え：同じ位置・寸法の考え方のまま、細かい形にする（当たり判定・道路網は変えない） ----
 function tree(B,x,z,s=1,y0=0){REAL.trees.push([x,y0,z,s]);}
 function shrub(B,x,y,z,s=1){REAL.shrubs.push([x,y,z,s]);}
 const _rc=(r,g,b)=>({r,g,b});
-// 舗装：頂点色に「車線の始まりの位置」を入れて、描画側で轍（わだち）を付ける。r,g：左右の車線群の始まり（m/8）、b：境目（m/64）
-function buildRoadMesh(B,r){const step=2.5;const sh0=r.sh[0],sh1=r.sh[1];
-  const fLo=(s)=>r._edges(1,s).outer-sh0,fHi=(s)=>r._edges(1,s).inner+sh1,bLo=(s)=>r._edges(-1,s).inner-sh1,bHi=(s)=>r._edges(-1,s).outer+sh0;
-  const medPaint=['none','line','yellow','zebra'].includes(r.med.kind);const wF=r.nF*r.w,wB=r.nB*r.w;
-  if(r.nF&&r.nB&&medPaint){const mid=sh0+wF+r.med.w;roadStripST(B,'road',r,0,r.len,fLo,bHi,_rc(sh0/8,mid/8,(sh0+wF+r.med.w/2)/64),0,8,step);}
-  else{if(r.nF)roadStripST(B,'road',r,0,r.len,fLo,fHi,_rc(sh0/8,sh0/8,1),0,8,step);if(r.nB)roadStripST(B,'road',r,0,r.len,bLo,bHi,_rc(sh1/8,sh1/8,1),0,8,step);
-    for(const p of r.patches)if(p.kind==='turnR')roadStripST(B,'road',r,p.s0,p.s1,(s)=>Math.min(fHi(s),bLo(s)),(s)=>Math.max(fHi(s),bLo(s)),_rc(0,0,1),0.002,8,step);}
-  if(r.nF&&r.nB&&!medPaint)buildMedian(B,r,fHi,bLo,step);
-  for(const side of[-1,1]){const w=r.walk[side<0?0:1];if(!w)continue;const edge=side<0?fLo:(r.nB?bHi:(s)=>r._edges(1,s).inner+sh1);const o=(d)=>(s)=>edge(s)+side*d;
-    const strip=(key,a,b,col,y,uv)=>roadStripST(B,key,r,0,r.len,side<0?o(b):o(a),side<0?o(a):o(b),col,y,uv,step);
-    strip('gutter',-0.42,0,0xffffff,0.004,1);// 街渠（コンクリートのL形側溝）
-    strip('curb',0,0.17,0xffffff,0.15,1);strip('walk',0.17,w,0xffffff,0.15,2.4);// 縁石の天端と歩道
-    if(w>=3.5)strip('tactile',w*0.52,w*0.52+0.3,0xffffff,0.154,0.3);// 視覚障害者誘導用ブロック（実際の敷設位置は未確認：配置は仮）
-    B.wall('curb',roadEdgePts(r,0,r.len,o(0),0,step),0.15,0xffffff,side<0?1:-1,1);}
-  buildRoadMarks(B,r,step);}
+// 道路1本の形（buildRoadMesh）・区画線・点字ブロックは 91c_road.js
 function buildNodePolyMesh(B,n){const y=n.y||0;B.poly('road',n.poly,y,_rc(0,0,0),8);
   for(const c of n.corners){B.poly('walk',c.pts,y+0.15,0xffffff,2.4);const pts=c.curb.map(q=>({x:q.x,y,z:q.z}));const a=pts[0],b=pts[pts.length-1];const cr=(b.x-a.x)*(n.z-a.z)-(b.z-a.z)*(n.x-a.x);B.wall('curb',pts,0.15,0xffffff,cr>0?1:-1,1);
     // 縁石の天端と街渠（内側・外側へずらした帯）
@@ -77,11 +63,15 @@ function buildStreetLights(B,opt={}){const col=0x6f757a;const cone=new THREE.Cyl
 function buildStreetTrees(B,opt={}){for(const r of NET.roads){if(opt.filter&&!opt.filter(r))continue;for(const side of[-1,1]){const w=r.walk[side<0?0:1];if(!w||w<2.4)continue;
       for(let s=r.startNode&&r.startNode.kind==='x'?18:8;s<r.len-(r.endNode&&r.endNode.kind==='x'?18:8);s+=opt.step||13){const[lo,hi]=r.tRange(s);const t=side<0?lo-1.05:hi+1.05;const P=r.pt(s,t);const a=-r.at(s).h;
         B.box('soil',P.x,0.155,P.z,1.05,0.03,1.6,0x4b3d2e,a);for(const[dx,dz,sx,sz]of[[0.56,0,0.1,1.75],[-0.56,0,0.1,1.75],[0,0.83,1.2,0.1],[0,-0.83,1.2,0.1]]){const c=Math.cos(a),q=Math.sin(a);B.box('curb',P.x+dx*c+dz*q,0.17,P.z-dx*q+dz*c,sx,0.08,sz,0xffffff,a);}
-        tree(B,P.x,P.z,0.95+R()*0.35,P.y+0.15);if(R()<0.8)shrub(B,P.x,0.17,P.z,0.42+R()*0.15);}}}}
+        REAL.trees.push([P.x,P.y+0.15,P.z,0.9+R()*0.22,r.type==='ART'?1:0]);if(R()<0.8)shrub(B,P.x,0.17,P.z,0.42+R()*0.15);}}}}
 // 歩道と建物の間（公開空地など）：歩道と同じ高さの舗装。実際の仕上げ・植栽は未確認のため、石張りと低い植え込みで仮に作る
 function realPlaza(B){const free=(x,z)=>{const q=locate(x,z);return!q||(q.kind!=='node'&&q.band==='off');};const Z=REAL_ZONE,g=2.5;
   const inDeckBand=()=>false;const BL=SHINJUKU.data.buildings.filter(b=>{const p=b.p[0];return p[0]>Z.x0-150&&p[0]<Z.x1+150&&p[1]>Z.z0-150&&p[1]<Z.z1+150;});const inBld=(p)=>BL.some(b=>polyHas(b.p,p.x,p.z,-1.8));const ok=new Map();const F=(i,j)=>{const k=i+','+j;let v=ok.get(k);if(v===undefined){v=free(i*g,j*g)&&!inDeckBand();ok.set(k,v);}return v;};
   for(let i=Math.floor((Z.x0-60)/g);i<(Z.x1+60)/g;i++){let run=null;for(let j=Math.floor((Z.z0-60)/g);j<=(Z.z1+60)/g;j++){const f=F(i,j)&&F(i+1,j)&&F(i,j+1)&&F(i+1,j+1);if(f&&run===null)run=j;if((!f||j+1>(Z.z1+60)/g||(j-run)>24)&&run!==null){B.ground('plaza',i*g,run*g,(i+1)*g,j*g,0.142,0xffffff,2.4);run=f?j:null;}}}
+  // 歩道・交差点の角とのすき間：細かい四角に分けて埋める（車道には出さない）
+  const carr=(x,z)=>{const q=locate(x,z);if(!q)return false;if(q.kind==='node')return q.node.poly?polyHas(q.node.poly,x,z,0.45):true;return q.band!=='off'&&q.band!=='walk';};
+  const sub=(x,z,s)=>{const c=[[x,z],[x+s,z],[x,z+s],[x+s,z+s]],f=c.map(p=>free(p[0],p[1])),n=f.filter(Boolean).length;if(n===4){B.ground('plaza',x,z,x+s,z+s,0.142,0xffffff,2.4);return;}if(s>0.32){for(const[i,j]of[[0,0],[1,0],[0,1],[1,1]])sub(x+i*s/2,z+j*s/2,s/2);return;}if(!c.some(p=>carr(p[0],p[1])))B.ground('plaza',x,z,x+s,z+s,0.139,0xffffff,2.4);};
+  for(let i=Math.floor((Z.x0-60)/g);i<(Z.x1+60)/g;i++)for(let j=Math.floor((Z.z0-60)/g);j<=(Z.z1+60)/g;j++){const n=(F(i,j)?1:0)+(F(i+1,j)?1:0)+(F(i,j+1)?1:0)+(F(i+1,j+1)?1:0);if(n>0&&n<4)for(const[u,v]of[[0,0],[1,0],[0,1],[1,1]])sub((i+u*0.5)*g,(j+v*0.5)*g,g/2);}
   for(const r of NET.roads)for(const side of[-1,1]){const w=r.walk[side<0?0:1];if(!w)continue;const e=(s)=>{const[lo,hi]=r.tRange(s);return side<0?lo-w:hi+w;};const ds=2.5;
     for(let s=0;s<r.len-0.1;s+=ds){const s2=Math.min(r.len,s+ds);for(let d=0;d<5;d+=2.5){const P=[r.pt(s,e(s)+side*(d+0.02)),r.pt(s2,e(s2)+side*(d+0.02)),r.pt(s2,e(s2)+side*(d+2.5)),r.pt(s,e(s)+side*(d+2.5))];if(!P.slice(2).every(p=>free(p.x,p.z)))break;
         const Y=P.map(p=>({x:p.x,y:0.148,z:p.z}));const uv=P.map(p=>[p.x/2.4,-p.z/2.4]);if(side<0)B.quad4('plaza',Y[3],Y[0],Y[1],Y[2],0xffffff,[uv[3],uv[0],uv[1],uv[2]]);else B.quad4('plaza',Y[0],Y[3],Y[2],Y[1],0xffffff,[uv[0],uv[3],uv[2],uv[1]]);}}}

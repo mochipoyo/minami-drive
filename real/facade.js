@@ -1,8 +1,9 @@
 // 建物の外壁：PLATEAU の外形と高さ（LOD1 相当）に、窓割り・窓の奥行き・ガラスの反射・室内をシェーダーで与える。
-// 外壁の色・窓割り・材質は実物の資料に基づかない「仮の見た目」。PLATEAU LOD2 のテクスチャが使えるようになったら差し替える（docs/real/02）
+// 実データ：外形・高さ・用途・階数（PLATEAU）。窓の段数は階数に合わせる。
+// 推定・演出：外壁の色・材質・窓の幅・汚れ・1階の店構え。建物ごとの割り当ては styleOf と NAMED（docs/real/07）。外観画像（PLATEAU LOD2）があれば real/plateau.js が差し替える
 import * as THREE from 'three';
 import { fx, varyings, GLSL_NOISE, rng } from '#shared';
-const FS = `flat varying vec4 vB; flat varying vec3 vWN; flat varying vec3 vCol; uniform float uDetail;
+const FS = `flat varying vec4 vB; flat varying vec2 vE; flat varying vec3 vWN; flat varying vec3 vCol; uniform float uDetail;
 ${GLSL_NOISE}
 float gWin=0.; float gSky=0.; float sasr=0.; vec3 gF0=vec3(.04);
 // 周期 P の帯 [a,b] を幅 w で平均した値（遠くでもちらつかない）
@@ -28,11 +29,15 @@ const MAPF = `#include <map_fragment>
   else if(st==2){bw=1.6;fh=3.85;dep=.2;R=vec4(.035,1.25+h1*.3,bw-.035,fh-.35);pr=.42;gF0=vec3(.10);}
   else if(st==3){bw=2.4+h1*.8;fh=3.9;dep=.55;R=vec4(.42,.55,bw-.42,fh-.25);}
   else if(st==4){bw=5.6+h1*1.;fh=2.95;dep=1.25;gh=3.6;R=vec4(.35,1.12,bw-.35,fh-.28);}
+  else if(st==6){bw=7.2;fh=3.1;dep=2.6;gh=3.4;R=vec4(.32,1.05,bw-.32,fh-.42);}                    // 立体駐車場：腰壁と開口
+  else if(st==7){bw=3.5+h1*.5;fh=3.1;dep=.3;R=vec4(bw*.5-1.02,.85,bw*.5+1.02,fh-.55);}               // ホテル：客室ごとの窓
+  else if(st==8){bw=3.6+h1;fh=3.6;dep=.14;R=vec4(.3,.7,bw-.3,fh-.7);cur=1.;}                         // 低層の店舗
+  else if(st==9){bw=1.5;fh=3.8;dep=.04;R=vec4(.035,.95,bw-.035,fh-.03);cur=1.;gF0=vec3(.17,.165,.155);pr=.22;tint=vec3(.62,.60,.56);} // 濃いガラスのカーテンウォール
   else{bw=2.7+h1*1.2;fh=3.3;dep=.16;R=vec4(.5,.95,bw-.5,fh-.55);}
-  float nb=max(1.,floor(L/bw+.5));float k=L/nb/bw;bw*=k;R.xz*=k;float top=st==0?1.6:1.1;float nf=max(1.,floor((H-gh-top)/fh+.3));float fk=(H-gh-top)/nf/fh;fh*=fk;R.yw*=fk;
+  float nb=max(1.,floor(L/bw+.5));float k=L/nb/bw;bw*=k;R.xz*=k;float top=st==0||st==9?1.6:1.1;float nf=vE.x>1.5?vE.x-1.:max(1.,floor((H-gh-top)/fh+.3));float fk=(H-gh-top)/nf/fh;fh*=fk;R.yw*=fk;
   float y=v-gh;vec2 id=vec2(floor(u/bw),floor(y/fh));vec2 q=vec2(mod(u,bw),mod(y,fh));float mask=1.;float lob=0.;
   if(y<0.){// 1階：ガラス張りのロビー・店舗（店名などは入れない）
-    float B=st==0||st==2||st==3||st==1?bw*max(1.,floor(6./bw+.5)):bw*max(1.,floor(3.6/bw+.5));B=min(B,L);bw=B;q=vec2(mod(u,bw),v);id=vec2(floor(u/bw),-1.);fh=gh;float cw=min(.45,bw*.12);R=vec4(cw,.32,bw-cw,gh-.95);dep=.5;lob=1.;}
+    float B=st<4||st==7||st==9?bw*max(1.,floor(6./bw+.5)):bw*max(1.,floor(3.6/bw+.5));B=min(B,L);bw=B;q=vec2(mod(u,bw),v);id=vec2(floor(u/bw),-1.);fh=gh;float cw=min(.45,bw*.12);R=vec4(cw,.32,bw-cw,gh-.95);dep=.5;lob=1.;if(st==6){R=vec4(cw,.02,bw-cw,gh-.5);dep=3.;}else if(vE.y>.5){R=vec4(cw*.6,.08,bw-cw*.6,min(gh-1.15,2.75));dep=.35;}}
   else if(y>nf*fh)mask=0.;
   // 機械室の階（ガラリ）
   float mech=(H>70.&&y>0.)?step(.985-.012*0.,h11(floor(y/fh/14.)+sd)*.0+step(abs(mod(floor(y/fh)+floor(h2*9.),17.)-8.),.1)):0.;
@@ -43,23 +48,32 @@ const MAPF = `#include <map_fragment>
   float d1=vn(vec2(u*.9,v*.07)+sd)*.6+vn(vec2(u*.13,v*.11)+sd*2.)*.4;vec3 pc=col*(.86+.24*d1);pc*=1.-.10*near*vn(vec2(u*9.,v*1.2));
   float jt=1.-(1.-band(u,0.,.022,bw,fw.x))*(1.-band(y,0.,.022,fh,fw.y));if(lob<.5&&st!=5)pc*=1.-.42*jt;pc*=mix(.62,1.,smoothstep(0.,.5,v));
   if(lob>.5)pc*=.82;
+  { // 窓台の下の雨だれ・屋上の笠木からの垂れ・足元の跳ね返り、タイル張りの目地
+    float un=max(0.,1.-fw.x*1.5);float str=vn(vec2(u*13.+sd,floor(y/fh)*7.))*vn(vec2(u*3.1,sd));float below=lob<.5?smoothstep(-1.1,0.,q.y-R.y)*step(q.y,R.y)*step(R.x-.1,q.x)*step(q.x,R.z+.1):0.;
+    pc*=1.-un*.42*str*below*(H<70.?1.:.45);pc*=1.-.34*smoothstep(3.2,0.,H-v)*vn(vec2(u*4.3,sd*3.))*(H<70.?1.:.4);pc*=1.-.30*smoothstep(.55,0.,v)*(.5+vn(vec2(u*2.,v*3.)));
+    if(st==4||st==7||(st==5&&h2>.4)||(st==8&&h2>.6)){float br=floor(v/.05);float bx=u+.05*mod(br,2.);float tn=max(0.,1.-max(fw.x,fw.y)*28.);float jx=1.-(1.-band(bx,0.,.007,.1,fw.x))*(1.-band(v,0.,.007,.05,fw.y));pc*=mix(.91,mix(.88+.2*h21(vec2(floor(bx/.1),br)),.62,jx),tn);pr=.42;}}
   vec2 g=q;float side=0.;vec3 nT=vec3(0.,0.,1.);float sun=1.;
   if(cov>0.&&near>.02){vec2 e=q+vt.xy/vt.z*dep;float ing=inr(e,R,vec2(.012)+fw*.5);side=(1.-ing)*near;
     if(side>.01){vec2 ov=max(R.xy-e,0.)+max(e-R.zw,0.);vec2 tt=vec2(vt.x>0.?(R.z-q.x):(q.x-R.x),vt.y>0.?(R.w-q.y):(q.y-R.y))/max(abs(vt.xy),1e-4);nT=tt.x<tt.y?vec3(-sign(vt.x),0.,0.):vec3(0.,-sign(vt.y),0.);}
     g=mix(q,clamp(e,R.xy,R.zw),near);
     if(S.z>.02){vec2 r=g+S.xy/S.z*dep;sun=mix(1.,inr(r,R,vec2(.02)+fw*.5),near);}}
+  float shut=0.,kd=0.;if(lob>.5&&vE.y>.5&&st!=6){kd=h21(id*3.3+sd);if(vE.y<1.5&&kd>.62)shut=kd>.80?2.:1.;if(vE.y>1.5&&kd>.45)shut=2.;}
   // ガラス
   float wd=h21(id+sd);float glass=cov;vec3 inside=vec3(.035,.038,.04);float bl=0.;vec3 bc=vec3(0.);
   if(glass>0.){vec2 rid=vec2(floor(id.x/(cur>.5||st==2?3.:1.)),id.y)+floor(sd*50.);float rw=cur>.5||st==2?3.:1.;vec2 rq=vec2(mod(id.x,rw)*bw+g.x,g.y);float lv=smoothstep(130.,50.,dist)*near;
+    if(st==6){float dk=smoothstep(R.y,R.w,g.y);inside=vec3(.018)+vec3(.30,.32,.33)*step(.84,dk)*band(u+vt.x/vt.z*3.,.3,1.5,3.6,fw.x)*.7+vec3(.035)*(1.-dk);glass=0.;pc=mix(pc,inside*.9,cov*(1.-side));}
     inside=mix(vec3(.045,.047,.05),room(rq,vt,vec2(bw*rw,fh),rid,lob>.5?9.:5.5)*(lob>.5?1.15:1.),lv*.98);
     if(lob>.5){// ロビーのサッシ（方立・無目）と奥の壁の石張り・柱
-      float fm=1.-(1.-band(g.x-R.x,0.,.05,max(1.,(R.z-R.x)/max(1.,floor((R.z-R.x)/1.5+.5))),fw.x))*(1.-band(g.y,2.5,2.57,1e3,fw.y));inside*=.8+.4*step(.5,h21(floor(vec2(u*.7+vt.x*2.,1.))));inside=mix(inside,vec3(.02),.0);sasr=fm;}
+      float fm=1.-(1.-band(g.x-R.x,0.,.05,max(1.,(R.z-R.x)/max(1.,floor((R.z-R.x)/1.5+.5))),fw.x))*(1.-band(g.y,2.5,2.57,1e3,fw.y));inside*=.8+.4*step(.5,h21(floor(vec2(u*.7+vt.x*2.,1.))));sasr=fm;if(vE.y>.5){float sh=step(.55,fract(g.y*1.6))*step(.25,h21(floor(vec2((u+vt.x*2.)*5.,g.y*1.6))+id));inside=inside*1.5+vec3(.32,.30,.26)*(.4+.6*sh*h21(floor(vec2((u+vt.x*2.)*9.,g.y*8.))+3.));}}
     float rb=h21(id*1.7+sd*3.);float down=lob>.5?0.:step(.46,wd)*mix(.12,1.,rb*rb);float edge=R.w-(R.w-R.y)*down;bl=smoothstep(edge-.02-fw.y,edge+.02+fw.y,g.y)*.88;if(max(fw.x,fw.y)>.6)bl=mix(bl,.27,.6);
     bc=mix(vec3(.50,.50,.47),vec3(.60,.59,.55),rb)*(.86+.14*step(.5,fract(g.y*9.))*near);}
   diffuseColor.rgb=mix(pc,mix(vec3(.010),bc*tint*.42,bl),glass*(1.-side));
   if(side>0.)diffuseColor.rgb=mix(diffuseColor.rgb,pc*.8,side*glass);
+  if(lob>.5&&vE.y>.5&&st!=6){ // 店構え：看板の帯（文字なし）・シャッター・壁と扉
+    float fa=step(R.w+.12,v)*step(v,gh-.12)*step(.12,q.x)*step(q.x,bw-.12);float hh=h21(id+sd*5.);vec3 fc=hh<.3?vec3(.50,.47,.40):hh<.5?vec3(.045,.07,.12):hh<.66?vec3(.17,.03,.025):hh<.82?vec3(.03,.10,.065):vec3(.07,.065,.06);if(shut<1.5&&vE.y<1.5){diffuseColor.rgb=mix(diffuseColor.rgb,fc*(.85+.2*d1),fa);gRough=.5;}
+    if(shut>.5&&glass>0.){if(shut<1.5){float lo=band(v,.0,.055,.075,fw.y);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.33,.335,.33)*(.55+.5*lo)*(.8+.3*d1),glass);}else{float dr=step(abs(q.x-bw*.5),.48)*step(v,2.12);vec3 dc=vec3(.10,.105,.11)*(.8+.4*step(.03,abs(abs(q.x-bw*.5)-.44)));diffuseColor.rgb=mix(diffuseColor.rgb,mix(pc,dc,dr),glass);}glass=0.;side=0.;bl=1.;}}
   if(mech>.5&&lob<.5&&y<nf*fh){float lo=band(v,.0,.11,.2,fw.y);diffuseColor.rgb=col*mix(.25,.6,lo);glass=0.;side=0.;gRough=.6;}
-  if(sasr>0.){diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.10,.10,.105),sasr*glass*(1.-side));glass*=1.-sasr;}
+  if(sasr>0.&&glass>0.){diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.10,.10,.105),sasr*glass*(1.-side));glass*=1.-sasr;}
   gWin=glass*(1.-side);totalEmissiveRadiance+=inside*tint*(1.-bl)*gWin*.8;gSunMul=mix(1.,mix(1.,sun,.96),gWin);
   gRough=mix(pr,.035,gWin);gMetal=(st==0||st==2)?.0:.0;
   // ガラス1枚ごとのわずかな傾きと波打ち
@@ -70,7 +84,7 @@ export function facadeMaterial(detail = 1) {
   const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, metalness: 0, envMapIntensity: 1 });
   return fx(m, (sh) => {
     sh.uniforms.uDetail = { value: detail };
-    varyings(sh, 'attribute vec4 bld; attribute vec3 bcol; flat varying vec4 vB; flat varying vec3 vWN; flat varying vec3 vCol;', 'vB=bld;vCol=bcol;vWN=normalize(normal);', FS);
+    varyings(sh, 'attribute vec4 bld; attribute vec3 bcol; attribute vec2 bex; flat varying vec4 vB; flat varying vec2 vE; flat varying vec3 vWN; flat varying vec3 vCol;', 'vB=bld;vE=bex;vCol=bcol;vWN=normalize(normal);', FS);
     sh.fragmentShader = sh.fragmentShader
       .replace('vec4 diffuseColor = vec4( diffuse, opacity );', 'vec4 diffuseColor = vec4( diffuse, opacity ); float gRough=.7,gMetal=0.; vec3 gN=vWN;')
       .replace('#include <map_fragment>', MAPF)
@@ -86,27 +100,42 @@ export function facadeMaterial(detail = 1) {
           radiance=mix(radiance,bc,oc*gSky*.92);}`);
   }, 'facade' + detail);
 }
-// 用途・高さ・乱数から形式と色を決める（仮の見た目）
+// 形式と色の割り当て。用途（PLATEAU のコード）・高さ・階数から建物の種類を決め、色は乱数（推定）
 const SRGB = (h) => new THREE.Color(h);
-const PAL = { glass: [0x8d959a, 0x7b858c, 0xa3a9ac, 0x6d757b], stone: [0xcfc8bb, 0xb9b2a6, 0xd9d5cb, 0xa79c8e, 0xc3c2bd, 0x8f8579], metal: [0xc4c8ca, 0xb2b8bb, 0xd6d8d7, 0x9aa1a5], apt: [0xd8d2c6, 0xc6bcae, 0xe0ddd4, 0xb0a595, 0xa58f7d], misc: [0xcfc9be, 0xbdb6ab, 0xdad6cc, 0xa89f94, 0xc7c3bc, 0x9d8b7c] };
-export function styleOf(b, r) { const h = b.h, u = b.u; const p = (a) => SRGB(a[(r() * a.length) | 0]); const k = r();
-  if (h >= 60) return k < 0.36 ? [0, p(PAL.glass)] : k < 0.62 ? [1, p(PAL.stone)] : k < 0.82 ? [3, p(PAL.stone)] : [2, p(PAL.metal)];
-  if (h >= 28) return u === '412' || u === '411' ? [4, p(PAL.apt)] : k < 0.3 ? [0, p(PAL.glass)] : k < 0.65 ? [2, p(PAL.metal)] : [1, p(PAL.stone)];
-  if (u === '412' || u === '411' || u === '415') return [4, p(PAL.apt)];
-  if (u === '421' || u === '422') return k < 0.5 ? [1, p(PAL.stone)] : [2, p(PAL.stone)];
-  return k < 0.25 ? [2, p(PAL.metal)] : [5, p(PAL.misc)]; }
+const PAL = { glass: [0x8d959a, 0x7b858c, 0xa3a9ac, 0x6d757b], stone: [0xcfc8bb, 0xb9b2a6, 0xd9d5cb, 0xa79c8e, 0xc3c2bd, 0x8f8579], metal: [0xc4c8ca, 0xb2b8bb, 0xd6d8d7, 0x9aa1a5], apt: [0xd8d2c6, 0xc6bcae, 0xe0ddd4, 0xb0a595, 0xa58f7d, 0x94705a], misc: [0xcfc9be, 0xbdb6ab, 0xdad6cc, 0xa89f94, 0xc7c3bc, 0x9d8b7c, 0x8d6f5d], park: [0xb9b8b2, 0xc9c7bf, 0xa5a6a3] };
+// 区間の中の主な超高層ビル：位置で見分けて、一般に知られている外観の特徴に近い形式と色を手で割り当てる（推定。寸法・色を測ったものではない）。y：竣工年（新宿区の資料）
+export const NAMED = [
+  { x: -597, z: -156, r: 26, h: 150, st: 9, c: 0x1b1c1d, y: 1974 }, { x: -456, z: -134, r: 26, h: 150, st: 1, c: 0x9b8468, y: 1979 }, { x: -464, z: -277, r: 24, h: 150, st: 3, c: 0xb39f86, y: 1978 },
+  { x: -397, z: -242, r: 26, h: 150, st: 3, c: 0xd6d1c6, y: 1976 }, { x: -720, z: -125, r: 40, h: 150, st: 1, c: 0x9fa6ab, y: 1974, tri: 1 }, { x: -681, z: -294, r: 30, h: 150, st: 1, c: 0xc2b1a0 },
+  { x: -552, z: 58, r: 40, h: 100, st: 7, c: 0xd9d3c6, y: 1971 }, { x: -462, z: -13, r: 20, h: 100, st: 2, c: 0xb4b9be, y: 1987 }, { x: -416, z: 19, r: 20, h: 100, st: 0, c: 0x87929a, y: 1992 }, { x: -531, z: 207, r: 24, h: 100, st: 9, c: 0x4c5257, y: 1990 }];
+// 建物の種類：tower ガラス・コンクリートの高層オフィス / apt タイル張りの集合住宅 / misc 雑居ビル / shop 商業・低層店舗 / hotel / park 立体駐車場 / public 文教・官公庁
+export function kindOf(h, u, area) { if (u === '431' && h < 40) return 'park'; if (u === '403') return 'hotel'; if (u === '411' || u === '412' || u === '414' || u === '415') return 'apt'; if (h >= 45) return 'tower'; if (u === '421' || u === '422') return 'public'; if (u === '402' || u === '404') return 'shop'; if (area < 700) return 'misc'; return 'office'; }
+export function styleOf(b, r) { const h = b.h, k = r(), p = (a) => SRGB(a[(r() * a.length) | 0]); switch (kindOf(h, b.u, b.area || 0)) {
+  case 'park': return [6, p(PAL.park)]; case 'hotel': return [7, p(PAL.stone)]; case 'apt': return [4, p(PAL.apt)];
+  case 'tower': return k < 0.40 ? [0, p(PAL.glass)] : k < 0.64 ? [1, p(PAL.stone)] : k < 0.82 ? [3, p(PAL.stone)] : [2, p(PAL.metal)];
+  case 'public': return k < 0.5 ? [1, p(PAL.stone)] : [2, p(PAL.stone)]; case 'shop': return h < 14 ? [8, p(PAL.misc)] : k < 0.35 ? [0, p(PAL.glass)] : k < 0.6 ? [2, p(PAL.metal)] : [5, p(PAL.misc)];
+  case 'misc': return k < 0.18 ? [2, p(PAL.metal)] : h < 9 ? [8, p(PAL.misc)] : [5, p(PAL.misc)]; default: return k < 0.3 ? [0, p(PAL.glass)] : k < 0.65 ? [2, p(PAL.metal)] : [1, p(PAL.stone)]; } }
+// 1階のつくり：0 ロビー、1 店舗が並ぶ、2 壁が多い（集合住宅の入口など）
+const groundOf = (k, h) => k === 'misc' || k === 'shop' ? 1 : k === 'apt' ? 2 : k === 'office' && h < 30 ? 1 : 0;
+// データの読み替え：三角形の超高層ビルは、低層の大屋根まで含む敷地の外形が最上部まで立ち上がっている（LOD1 の限界）。
+// 大屋根（高さ約25m・推定）と、延べ床面積から逆算した大きさの三角形の塔（一辺約78m・推定）に分ける
+function splitTri(b) { const P = b.p; let a = 0, x = 0, z = 0; for (let i = 0; i < P.length; i++) { const p = P[i], q = P[(i + 1) % P.length], c = p[0] * q[1] - q[0] * p[1]; a += c; x += (p[0] + q[0]) * c; z += (p[1] + q[1]) * c; } x /= 3 * a; z /= 3 * a; const e = P.map((p, i) => [Math.hypot(P[(i + 1) % P.length][0] - p[0], P[(i + 1) % P.length][1] - p[1]), i]).sort((m, n) => n[0] - m[0])[0][1], q = P[(e + 1) % P.length], t = Math.atan2(q[1] - P[e][1], q[0] - P[e][0]); const T = [], R = 43; for (let i = 0; i < 3; i++) for (const s of [-0.13, 0.13]) { const g = t + Math.PI / 2 + i * Math.PI * 2 / 3 + s; T.push([x + Math.cos(g) * R, z + Math.sin(g) * R]); } return [Object.assign({}, b, { h: 25, st: 2, roof: 1 }), Object.assign({}, b, { p: T })]; }
 // 建物を 260m 角のまとまりごとに1つの形にする
-export function buildBuildings(data, scene, matNear, matFar, focus) {
-  const cells = new Map(); const S = 260; let count = 0, tris = 0; const r = rng(20);
-  for (const b of data.buildings) { let P = b.p; if (P.length < 3) continue; const h = Math.max(2.6, b.h); let area = 0; for (let i = 0; i < P.length; i++) { const a = P[i], c = P[(i + 1) % P.length]; area += a[0] * c[1] - c[0] * a[1]; } if (area > 0) P = P.slice().reverse();
-    let cx = 0, cz = 0; for (const p of P) { cx += p[0]; cz += p[1]; } cx /= P.length; cz /= P.length; const key = Math.floor(cx / S) + ',' + Math.floor(cz / S); let g = cells.get(key); if (!g) cells.set(key, g = { p: [], n: [], u: [], b: [], c: [], cx: (Math.floor(cx / S) + 0.5) * S, cz: (Math.floor(cz / S) + 0.5) * S });
-    const [st, col] = styleOf({ h, u: b.u }, r), seed = r() * 97; count++;
-    const v = (x, y, z, nx, ny, nz, uu, vv, L) => { g.p.push(x, y, z); g.n.push(nx, ny, nz); g.u.push(uu, vv); g.b.push(seed, h, st, L); g.c.push(col.r, col.g, col.b); };
+export function buildBuildings(data, scene, matNear, matFar, focus, skip) {
+  const cells = new Map(); const S = 260; let count = 0, tris = 0; const r = rng(20), list = [], kinds = {}; const L0 = [];
+  data.buildings.forEach((b, i) => { if (b.p.length < 3 || (skip && skip.has(i))) return; let cx = 0, cz = 0; for (const p of b.p) { cx += p[0]; cz += p[1]; } cx /= b.p.length; cz /= b.p.length; const n = NAMED.find(n => b.h > n.h && Math.hypot(n.x - cx, n.z - cz) < n.r); if (n && n.tri) { const [lo, hi] = splitTri(b); L0.push([lo, { st: 0, c: 0x9aa3a8 }], [hi, n]); } else L0.push([b, n]); });
+  for (const [b, named] of L0) { let P = b.p; const h = Math.max(2.6, b.h); let area = 0; for (let i = 0; i < P.length; i++) { const a = P[i], c = P[(i + 1) % P.length]; area += a[0] * c[1] - c[0] * a[1]; } if (area > 0) P = P.slice().reverse(); area = Math.abs(area) / 2;
+    let cx = 0, cz = 0; for (const p of P) { cx += p[0]; cz += p[1]; } cx /= P.length; cz /= P.length; const key = Math.floor(cx / S) + ',' + Math.floor(cz / S); let g = cells.get(key); if (!g) cells.set(key, g = { p: [], n: [], u: [], b: [], c: [], e: [], cx: (Math.floor(cx / S) + 0.5) * S, cz: (Math.floor(cz / S) + 0.5) * S });
+    let [st, col] = styleOf({ h, u: b.u, area }, r); const seed = r() * 97; if (named) { st = named.st; col = SRGB(named.c); } count++;
+    // 階数（PLATEAU の属性）。1階あたり 2.5〜6m に収まらない値（棟続きの低層部など）は使わない
+    const kd = kindOf(h, b.u, area), gh = st === 4 ? 3.6 : st === 6 ? 3.4 : h > 45 ? 6.4 : 4.2, fl = b.st > 1 && b.st < 90 && (h - gh - 1.1) / (b.st - 1) > 2.5 && (h - gh - 1.1) / (b.st - 1) < 6 ? b.st : h < gh + 3.4 ? 1.01 : 0, gk = groundOf(kd, h); kinds[kd] = (kinds[kd] || 0) + 1;
+    list.push({ P, h, st, col, kd, area, cx, cz, seed, gh, gk, fl, u: b.u, roof: b.roof });
+    const v = (x, y, z, nx, ny, nz, uu, vv, L) => { g.p.push(x, y, z); g.n.push(nx, ny, nz); g.u.push(uu, vv); g.b.push(seed, h, st, L); g.c.push(col.r, col.g, col.b); g.e.push(fl, gk); };
     for (let i = 0; i < P.length; i++) { const a = P[i], c = P[(i + 1) % P.length]; const dx = c[0] - a[0], dz = c[1] - a[1], L = Math.hypot(dx, dz); if (L < 0.05) continue; const nx = -dz / L, nz = dx / L; // 外向き
       for (const [q, y, uu] of [[a, 0, 0], [c, 0, L], [c, h, L], [a, 0, 0], [c, h, L], [a, h, 0]]) v(q[0], y, q[1], nx, 0, nz, uu, y, L); }
     // パラペット（立ち上がり）の内側に屋根。ひと回り低くする
     const v2 = P.map(p => new THREE.Vector2(p[0], p[1])); let T = []; try { T = THREE.ShapeUtils.triangulateShape(v2, []); } catch (e) { T = []; } const ry = h > 12 ? h - 0.9 : h;
     for (const t of T) { const [a, c, d] = t.map(i => P[i]); const cr = (c[0] - a[0]) * (d[1] - a[1]) - (c[1] - a[1]) * (d[0] - a[0]); for (const q of cr > 0 ? [a, d, c] : [a, c, d]) v(q[0], ry, q[1], 0, 1, 0, 0, 0, 1); } }
-  const out = []; for (const g of cells.values()) { const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.Float32BufferAttribute(g.p, 3)); G.setAttribute('normal', new THREE.Float32BufferAttribute(g.n, 3)); G.setAttribute('uv', new THREE.Float32BufferAttribute(g.u, 2)); G.setAttribute('bld', new THREE.Float32BufferAttribute(g.b, 4)); G.setAttribute('bcol', new THREE.Float32BufferAttribute(g.c, 3));
+  const out = []; for (const g of cells.values()) { const G = new THREE.BufferGeometry(); for (const [k, a, n] of [['position', g.p, 3], ['normal', g.n, 3], ['uv', g.u, 2], ['bld', g.b, 4], ['bcol', g.c, 3], ['bex', g.e, 2]]) G.setAttribute(k, new THREE.Float32BufferAttribute(a, n));
     const near = Math.hypot(g.cx - focus.x, g.cz - focus.z) < 520; const m = new THREE.Mesh(G, near ? matNear : matFar); m.castShadow = near; m.receiveShadow = true; m.userData.far = !near; m.matrixAutoUpdate = false; scene.add(m); out.push(m); tris += g.p.length / 9; }
-  return { meshes: out, count, tris }; }
+  return { meshes: out, count, tris, list, kinds }; }

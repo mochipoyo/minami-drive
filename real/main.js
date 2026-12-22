@@ -4,6 +4,7 @@ import { U } from '#shared';
 import { createSky } from '#sky';
 import { setAniso } from '#textures';
 import { createCity } from '#city';
+export { loadManifest } from '#plateau';
 import { createActors, createCockpit } from '#actors';
 // 画質：prMax 画面の細かさの上限、sh 影のマップ、shR 影の範囲（m）、ao 陰（アンビエントオクルージョン）、msaa、mir ミラーの細かさ
 export const QUALITY = {
@@ -76,5 +77,5 @@ export function create({ canvas, quality, legacy, map, mirrorEls, mini }) {
       if (tw) { gl.endQuery(ext.TIME_ELAPSED_EXT); tw = false; } else if (tq && gl.getQueryParameter(tq, gl.QUERY_RESULT_AVAILABLE)) { if (!gl.getParameter(ext.GPU_DISJOINT_EXT)) S.gpu = gl.getQueryParameter(tq, gl.QUERY_RESULT) / 1e6; gl.deleteQuery(tq); tq = null; }
       S.calls = renderer.info.render.calls; S.tris = renderer.info.render.triangles; S.cpu = performance.now() - now; S.frames++; },
     stats() { const a = S.ft.slice().sort((x, y) => x - y), av = a.reduce((x, y) => x + y, 0) / (a.length || 1); const dbg = gl.getExtension('WEBGL_debug_renderer_info'); return { fps: +(1000 / av).toFixed(1), frameMs: +av.toFixed(1), worstMs: +((a[Math.floor(a.length * 0.95)] || 0).toFixed(1)), gpuMs: S.gpu === null ? null : +S.gpu.toFixed(1), cpuMs: +S.cpu.toFixed(1), calls: S.calls, triangles: S.tris, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, res: `${Math.round(W * pr)}x${Math.round(H * pr)}`, quality: q, gpu: dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER), buildMs: Math.round(buildMs) }; } };
-  setTime(13.6); return api;
+  setTime(13.6); city.ready.then(n => { api.plateau = n; if (n) bakeStatic(); }).catch(e => { api.plateau = 'error: ' + e.message; console.error('PLATEAU の建物を読み込めませんでした', e); }); return api;
 }

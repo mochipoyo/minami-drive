@@ -1,0 +1,4 @@
+__pycache__/
+# PLATEAU の元データと変換結果は大きいので、リポジトリに入れない
+assets/real/plateau/
+*_citygml_*.zip

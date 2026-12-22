@@ -49,6 +49,7 @@ def main():
         + f'<script>window.THREE||document.write(\'<script src="{base.THREE_JS_FALLBACK}"><\\/script>\')</script>\n'
         + '<script type="module">delete window.__THREE__;/* 古い three.js と並べて使うので、二重読み込みの警告を消す */import("#main").then(m=>{window.REALGFX=m;window.dispatchEvent(new Event("realgfx"));})'
         + '.catch(e=>{window.REALGFX={error:String(e&&e.message||e)};window.dispatchEvent(new Event("realgfx"));});</script>\n'
+        + f'<script>window.REAL_PLATEAU={str((ROOT / "assets/real/plateau/manifest.json").exists()).lower()};/* 変換した PLATEAU の建物があるときだけ読む */</script>\n'
         + '<script>\n(function(){\n' + js + '\n})();\n</script>\n</body>\n</html>\n'
     )
     (ROOT / 'real.html').write_text(html, encoding='utf-8')

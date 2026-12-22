@@ -7,6 +7,7 @@ npm init -y >/dev/null; npm i three@0.187.0 esbuild@0.25.10 >/dev/null
 cat > entry.js <<'J'
 export * from 'three';
 export { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+export { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 export { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 J
 npx esbuild entry.js --bundle --minify --format=esm --legal-comments=none \
