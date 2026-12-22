@@ -1,0 +1,20 @@
+/* 西新宿 REAL のページだけの見た目（ほかは既存の src/head.html のまま） */
+#realStats{position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9;background:rgba(10,13,16,.82);color:#dfe8e3;font:12px/1.55 ui-monospace,Menlo,Consolas,monospace;padding:8px 11px;border-radius:8px;white-space:pre;max-width:min(420px,70vw);overflow:hidden}
+#realStats button{font:inherit;margin-top:4px;background:#2c363d;color:#fff;border:0;border-radius:5px;padding:4px 9px}
+#realCmp{position:fixed;inset:0;z-index:15;touch-action:none}
+#realCmp .frame{position:absolute;overflow:hidden}
+#realCmp .old{position:absolute;inset:0;overflow:hidden;border-right:2px solid #fff}
+#realCmp .old img{position:absolute;left:0;top:0;display:block;max-width:none}
+#realCmp .tag{position:absolute;top:10px;padding:4px 10px;border-radius:6px;background:rgba(10,13,16,.78);color:#fff;font-size:13px;font-weight:700}
+#realCmp .bar{position:absolute;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 20px)}
+#realCmp .bar button,#realCmp .bar select{font:700 13px var(--f-ui);background:rgba(13,17,21,.88);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:8px;min-height:40px;padding:0 13px}
+#realCmp .bar button[aria-pressed=true]{background:#fff;color:#111}
+#realCmp .knob{position:absolute;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,.4);pointer-events:none}
+.realEntry{display:grid;gap:8px;margin:6px 0 12px}
+.realEntry button{display:block;text-align:left;background:#fff;border:1.5px solid var(--paper-ink);border-radius:8px;padding:12px 14px;color:var(--paper-ink)}
+.realEntry button:hover{background:var(--paper-2)}
+.realEntry b{display:block;font-size:16px}
+.realEntry span{display:block;font-size:12.5px;line-height:1.55;color:#4d5d55;margin-top:2px}
+body.real .overlay{background:linear-gradient(90deg,rgba(10,13,16,.72),rgba(10,13,16,.28))}
+body.touch #realStats{left:auto;right:12px;bottom:auto;top:calc(58px + env(safe-area-inset-top,0px));font-size:9.5px;padding:5px 7px;pointer-events:none}
+body.touch #realStats button{pointer-events:auto}
