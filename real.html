@@ -375,8 +375,25 @@ body.touch .shoutBtn kbd{display:none}
 body.real .overlay{background:linear-gradient(90deg,rgba(10,13,16,.72),rgba(10,13,16,.28))}
 body.touch #realStats{left:auto;right:12px;bottom:auto;top:calc(58px + env(safe-area-inset-top,0px));font-size:9.5px;padding:5px 7px;pointer-events:none}
 body.touch #realStats button{pointer-events:auto}
+.realEntry.two{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.realEntry.two button{padding:10px 12px}.realEntry.two b{font-size:14.5px}
+.rk{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:9px;color:#fff;vertical-align:1px;margin-right:6px;white-space:nowrap}
+.rk.law{background:#b53427}.rk.teach{background:#2f7d5b}.rk.game{background:#6b5b95}
+.rule{border-bottom:1px solid #cfd6d0;padding:7px 0}.rule summary{cursor:pointer;font-weight:700;font-size:14.5px;line-height:1.5}.rule summary small{display:block;font-weight:400;color:#4d5d55;font-size:12px}
+.rule dl{display:grid;grid-template-columns:7.5em 1fr;gap:4px 10px;margin:8px 0;font-size:13px;line-height:1.55}.rule dt{font-weight:700;color:#33413a}.rule dd{margin:0;overflow-wrap:anywhere}
+.rtab{width:100%;border-collapse:collapse;font-size:13px}.rtab th,.rtab td{text-align:left;border-bottom:1px solid #cfd6d0;padding:5px 6px}
+.rev .revTop{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.rev .tot{display:flex;align-items:baseline;gap:4px}.rev .tot small{font-weight:700}.rev .tot b{font:700 52px/1 var(--f-num)}
+.cats{display:grid;gap:9px}.cat{display:grid;grid-template-columns:8.2em 1fr 2.4em;gap:2px 10px;align-items:center;font-size:14px}.cat>span{font-weight:700}.cat>b{text-align:right;font:700 19px/1 var(--f-num)}.cat small{grid-column:1/-1;color:#4d5d55;font-size:12px;line-height:1.45}
+.cat .bar{height:9px;background:#dbe0da;border-radius:5px;overflow:hidden}.cat .bar i{display:block;height:100%;background:#2c5f8a;border-radius:5px}
+#revMap{width:100%;height:auto;border:1px solid #cfd6d0;border-radius:8px;display:block}
+.issues{list-style:none;margin:12px 0;padding:0;display:grid;gap:10px}.iss{display:grid;grid-template-columns:30px 1fr;gap:8px;border:1px solid #cfd6d0;border-radius:8px;padding:10px;background:#fff}
+.iss .num{width:28px;height:28px;border-radius:50%;background:#6b5b95;color:#fff;font-weight:700;display:grid;place-items:center}.iss.law .num{background:#c0392b}.iss.teach .num{background:#2f7d5b}
+.iss p{margin:5px 0;font-size:13.5px;line-height:1.6}.iss i{font-style:normal;font-weight:700;display:block;font-size:12px;color:#4d5d55}.iss .pt{color:#4d5d55}.iss .rp{margin-top:8px}
+#rpBar{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:16;width:min(640px,calc(100vw - 20px));box-sizing:border-box;background:rgba(10,13,16,.88);color:#eef2f0;border-radius:12px;padding:10px 14px;font-size:13px}
+#rpBar .rpT span{display:block;font-size:12.5px;color:#c9d2ce;font-variant-numeric:tabular-nums}#rpBar input{width:100%;margin:8px 0}#rpBar .rpB{display:flex;gap:6px;flex-wrap:wrap}
+#rpBar button{font:700 13px var(--f-ui);background:#2c363d;color:#fff;border:0;border-radius:8px;min-height:40px;padding:0 12px}#rpBar button[aria-pressed=true]{background:#fff;color:#111}
 </style>
-<script type="importmap">{"imports":{"three":"./assets/lib/three-r187/three.min.js","#actors":"./real/actors.js?v=95c46d66","#city":"./real/city.js?v=861244fc","#details":"./real/details.js?v=fe7fc7df","#facade":"./real/facade.js?v=9c343a5e","#main":"./real/main.js?v=9db1fc42","#plateau":"./real/plateau.js?v=89fae7aa","#shared":"./real/shared.js?v=f0741b0c","#sky":"./real/sky.js?v=9a7dc796","#textures":"./real/textures.js?v=92ee0810"}}</script>
+<script type="importmap">{"imports":{"three":"./assets/lib/three-r187/three.min.js","#actors":"./real/actors.js?v=034070b4","#city":"./real/city.js?v=7a58b67f","#cockpit_live":"./real/cockpit_live.js?v=910eeb7f","#details":"./real/details.js?v=fe7fc7df","#facade":"./real/facade.js?v=9c343a5e","#main":"./real/main.js?v=96fa90fe","#plateau":"./real/plateau.js?v=89fae7aa","#shared":"./real/shared.js?v=c9b7d953","#sky":"./real/sky.js?v=db16ccc2","#textures":"./real/textures.js?v=92ee0810"}}</script>
 </head>
 <body class="real">
 <canvas id="gl" aria-label="運転画面"></canvas>
@@ -6278,6 +6295,7 @@ function resizeView(){let w=window.innerWidth,h=window.innerHeight;const cv=$('g
 let mirPhase=0;
 function renderAll(showMirrors){if(!REAL.gfx)return;const list=[];const camOn=MIR.cam.el&&!MIR.cam.el.hidden;
   if(REAL.compare){realPlaceCompare();REAL.gfx.render({mirrors:[],update:['rear','L','R'],cockpit:true});return;}
+  if(REAL.rp){replayFrame();const ck=RP.view==='cockpit';mirPhase++;REAL.gfx.render({mirrors:[],update:ck?[['rear','L','R'][mirPhase%3]]:[],cockpit:ck,player:!ck});return;}// 違反の直前の再生
   mirPhase++;if(showMirrors){for(const k of['rear','L','R'])if(MIR[k].el&&!MIR[k].el.hidden)list.push(k);}if(camOn)list.push('cam');
   const upd=list.filter(k=>k==='cam'||(k==='rear')===(mirPhase%2===0)&&(k==='rear'||(k==='L')===(mirPhase%4===1)));
   if(REAL.free){const c=REAL.free;camera.position.set(c.x,c.y,c.z);camera.lookAt(c.tx,c.ty,c.tz);const f0=camera.fov;camera.fov=c.fov||50;camera.updateProjectionMatrix();REAL.gfx.render({mirrors:[],update:[],cockpit:false,player:!!c.player});camera.fov=f0;camera.updateProjectionMatrix();return;}// 確認用の自由な視点
@@ -6385,6 +6403,7 @@ function pedGeo(kind,top,bottom,hair){const K=PEDKIND[kind],s=K.h/1.7,skin=0xd9a
   if(K.shirt)P.push({g:'box',x:0,y:1.33*s,z:-0.118*s,sx:0.07*s,sy:0.16*s,sz:0.02,c:0xf2f2f2,rx:0.12});
   if(K.hat)P.push({geo:GEO.sph,m:M(0,1.65,0.01,0.11,0.08,0.115),c:K.hat},{geo:GEO.cyl,m:M(0,1.63,-0.03,0.13,0.015,0.15),c:K.hat});
   if(K.bag)P.push({geo:GEO.sph,m:M(0,1.2,0.17,0.16,0.21,0.1),c:K.bag});
+  if(K.sack)P.push({geo:GEO.sph,m:M(0,1.18,0.18,0.15,0.23,0.1),c:K.sack});if(K.case)P.push({g:'box',x:0.36*s,y:0.36*s,z:0.12*s,sx:0.22*s,sy:0.56*s,sz:0.36*s,c:K.case},{g:'box',x:0.34*s,y:0.78*s,z:0.06*s,sx:0.02,sy:0.3*s,sz:0.02,c:0x888c90});
   if(K.cane)P.push({geo:GEO.cyl6,m:M(0.3,0.44,-0.16,0.012,0.88,0.012),c:0x5a3d22});return mergeParts(P);}
 function legGeo(kind,bottom){const s=PEDKIND[kind].h/1.7;const L=lathe([[0.001,-0.76],[0.05,-0.75],[0.055,-0.6],[0.062,-0.4],[0.08,-0.1],[0.085,0],[0.001,0.04]],10);
   const S=(x,y,z,a,b,c)=>new THREE.Matrix4().compose(new V3(x*s,y*s,z*s),new THREE.Quaternion(),new V3(a*s,b*s,c*s));return mergeParts([{geo:L,m:S(0,0,0,1,1,1),c:bottom},{geo:GEO.sph,m:S(0,-0.775,-0.045,0.05,0.045,0.125),c:0x1a1a1a}]);}
@@ -6615,19 +6634,28 @@ const REAL_QN={auto:'自動',ultra:'最高',high:'高',mid:'中',low:'低'};
 function showMenu(){STAGE.running=false;STAGE.menu=true;$('hud').hidden=true;applyMirrors();$('eew').hidden=true;$('phone').hidden=true;const b=BEST.r1;
   ov(`<div class="card" role="dialog" aria-label="西新宿 REAL"><header><div><div class="eyebrow">リアル日本ドライブ</div><h1>西新宿 REAL</h1></div><div class="plate">試作版</div></header>
   <div class="body"><p class="lede">東京・西新宿の高層ビル街、約600mの試験区間です。建物は国土交通省 PLATEAU の実在の形と外観画像、道路の形・車線数は地図データから作っています。1〜2階の店構え・舗装・植栽・標識の位置などは推定です。</p>
-  <div class="realEntry"><button data-i="0"><b>教習：高層ビル街の右折レーン${b?`　<small>最高 ${b.score}点</small>`:''}</b><span>${esc(STAGES[0].desc)}</span></button>
-  <button data-i="1"><b>自由走行</b><span>${esc(STAGES[1].desc)}</span></button><button id="bCmp"><b>画質の比較</b><span>運転席の同じ位置・同じ向きから、もとのゲームと見比べる</span></button></div>
-  <div class="btnRow"><button class="ghost" id="bSet">設定（画質：${REAL_QN[REAL.q]}）</button><button class="ghost" id="bHelp">操作方法</button><button class="ghost" id="bAbout">出典・注意</button><a class="ghost" style="text-decoration:none;color:inherit" href="index.html">もとのゲームへもどる</a></div>
-  <p class="small">記録はもとのゲームとは別に保存されます。</p></div></div>`);
-  document.querySelectorAll('.realEntry [data-i]').forEach(e=>e.onclick=()=>showIntro(+e.dataset.i));$('bCmp').onclick=()=>realCompare(true);$('bSet').onclick=()=>showSettings(showMenu);$('bHelp').onclick=()=>showHelp(showMenu);$('bAbout').onclick=showAbout;}
+  <h3 class="hh">コースを走る</h3><div class="realEntry">${realBtn('r1')}${realBtn('r5')}${realBtn('r2')}</div>
+  <h3 class="hh">危険な場面を1つずつ練習</h3><div class="realEntry two">${STAGES.filter(s=>s.cat==='haz').map(s=>realBtn(s.id)).join('')}</div>
+  <h3 class="hh">車の動きを練習・画質</h3><div class="realEntry two">${realBtn('r3')}<button id="bCmp"><b>画質の比較</b><span>もとのゲームと見比べる</span></button></div>
+  <div class="btnRow"><button class="ghost" id="bSet">設定（画質：${REAL_QN[REAL.q]}）</button><button class="ghost" id="bRules">ルールと判定</button><button class="ghost" id="bHelp">操作方法</button><button class="ghost" id="bAbout">出典・注意</button><a class="ghost" style="text-decoration:none;color:inherit" href="index.html">もとのゲームへもどる</a></div>
+  <p class="small">評価はゲーム独自です。運転免許の技能試験の採点基準とは別のものです。記録はもとのゲームとは別に保存されます。</p></div></div>`);
+  document.querySelectorAll('.realEntry [data-i]').forEach(e=>e.onclick=()=>showIntro(+e.dataset.i));$('bCmp').onclick=()=>realCompare(true);$('bSet').onclick=()=>showSettings(showMenu);$('bHelp').onclick=()=>showHelp(showMenu);$('bAbout').onclick=showAbout;$('bRules').onclick=()=>showRules(showMenu);}
+function realBtn(id){const i=STAGES.findIndex(s=>s.id===id),s=STAGES[i],b=BEST[id];return`<button data-i="${i}"><b>${esc(s.name.replace('西新宿 REAL：',''))}${b&&s.scoring!==false?`　<small>最高 ${b.total||b.score}点${b.pass?'・合格':''}</small>`:''}</b><span>${esc(s.desc)}</span></button>`;}
+// 開始前：天気・交通量・シード番号を選ぶ
+function showIntro(i){const s=STAGES[i];const chips=(id,list,cur)=>`<div class="envPick" role="radiogroup">${list.map(e=>`<button class="tab" data-${id}="${e[0]}" aria-selected="${e[0]===cur}"><b>${e[1]}</b></button>`).join('')}</div>`;const dens=realDens()[0];
+  ov(`<div class="card"><header><div><div class="eyebrow">西新宿 REAL</div><h2>${esc(s.name.replace('西新宿 REAL：',''))}</h2></div></header><div class="body"><p class="lede">${esc(s.intro)}</p><p class="small">天気・時間帯</p>${chips('env',REAL_ENV,REAL.env||'day')}${s.fixTraffic?'':`<p class="small">交通量</p>${chips('den',REAL_DENS,dens)}`}
+  <ul class="vlist">${s.points.map(t=>`<li class="good">${esc(tx(t))}</li>`).join('')}</ul><label class="opt" for="sSeed"><span>シード番号（空欄なら毎回変わる）<br><small style="font-weight:400;color:#4d5d55">同じ番号を入れると、同じ状況を再現します</small></span><input id="sSeed" inputmode="numeric" pattern="[0-9]*" maxlength="6" style="width:7em;font:inherit;padding:8px" value="${REAL.nextSeed||''}"></label>
+  <p class="small">${LIM_EST}。</p>${isTouch()?`<p class="small">左下のハンドルを指で回し、右下のペダルを押して運転します。スマホは横向きが操作しやすくなります。</p>`:''}<div class="btnRow"><button class="go" id="bGo">運転をはじめる</button><button class="ghost" id="bBack">もどる</button><button class="ghost" id="bHelp2">操作方法</button></div></div></div>`);
+  const sel=(id,f)=>document.querySelectorAll(`[data-${id}]`).forEach(b=>b.onclick=()=>{f(b.dataset[id]);document.querySelectorAll(`[data-${id}]`).forEach(q=>q.setAttribute('aria-selected',q===b));});sel('env',v=>{REAL.env=v;store('env',v);});sel('den',v=>store('dens',v));
+  $('bGo').onclick=()=>{const n=parseInt($('sSeed').value,10);REAL.nextSeed=n>0?n:null;SFX.init();try{SFX.ctx&&SFX.ctx.resume&&SFX.ctx.resume();}catch(e){}SFX.setOn(SETTINGS.sound);closeOv();startStage(i);};$('bBack').onclick=()=>showMenu();$('bHelp2').onclick=()=>showHelp(()=>showIntro(i));}
 function showAbout(){ov(`<div class="card"><header><h2>出典・注意</h2></header><div class="body"><ul class="vlist"><li class="good"><b>実在のデータをもとにした部分</b>道路の位置・車線数・信号の有無（OpenStreetMap）、建物の形・高さ・上の階の外観（国土交通省 PLATEAU 新宿区 2025。航空写真による画像を加工）、太陽の位置（緯度と10月15日の時刻から計算）</li>
-  <li class="info"><b>仮の見た目の部分</b>建物の1〜2階の外壁と店構え・柱・庇、遠くの建物の外壁、歩道の舗装、街路樹の本数と種類、街路灯・ガードパイプ・標識・点字ブロック・マンホールの位置、補修跡、議事堂通りの橋の高さ（6.2m は推定）</li><li><b>再現していない部分</b>地形の高低差、中央通りの地下車道、現在の店の並び。独自に作った看板・店名は架空です（建物の外観画像には、撮影時の実在の看板が写っている所があります。提携・後援を示すものではありません）</li></ul>
+  <li class="info"><b>仮の見た目の部分</b>建物の1〜2階の外壁と店構え・柱・庇、遠くの建物の外壁、歩道の舗装、街路樹の本数と種類、街路灯・ガードパイプ・標識・点字ブロック・マンホールの位置、補修跡、議事堂通りの橋の高さ（6.2m は推定）</li><li><b>再現していない部分</b>地形の高低差（坂道は、架空の練習路だけにあります）、中央通りの地下車道、現在の店の並び。独自に作った看板・店名は架空です（建物の外観画像には、撮影時の実在の看板が写っている所があります。提携・後援を示すものではありません）</li></ul>
   <p class="small">${REAL_CREDITS}。出典のデータを加工して作成しています。実際の運転では、現地の標識・標示と最新の公式情報に従ってください。</p><p class="small"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap の著作権</a>　<a href="https://www.mlit.go.jp/plateau/site-policy/" target="_blank" rel="noopener">PLATEAU サイトポリシー</a></p><div class="btnRow"><button class="go" id="bOk">もどる</button></div></div></div>`);$('bOk').onclick=()=>showMenu();}
 function showSettings(back){const row=(id,l,v)=>`<label class="opt" for="${id}"><span>${l}</span><input type="checkbox" id="${id}" ${v?'checked':''}></label>`;
   ov(`<div class="card"><header><h2>設定</h2></header><div class="body"><label class="opt" for="sQual"><span>画質（変えるとページを読み込み直します）<br><small style="font-weight:400;color:#4d5d55">重いときは「中」か「低」に。画面の細かさは動きに合わせて自動で変わります</small></span><select id="sQual">${REAL_Q.map(k=>`<option value="${k}">${REAL_QN[k]}</option>`).join('')}</select></label>
   ${row('sStat','計測の表示（FPS・描画負荷）',!!store('stats'))}${row('sSound','効果音',SETTINGS.sound)}${row('sVoice','教官の音声案内（ブラウザの読み上げ）',SETTINGS.voice)}${row('sMir','ミラーを表示',SETTINGS.mirrors)}${row('sSide','狭い画面でもサイドミラーを表示',SETTINGS.sideOnPhone)}
-  <label class="opt" for="sTouch"><span>タッチ操作パネル</span><select id="sTouch"><option value="auto">自動</option><option value="on">表示</option><option value="off">非表示</option></select></label><div class="btnRow"><button class="go" id="bOk">保存してもどる</button></div></div></div>`);$('sQual').value=REAL.q;$('sTouch').value=SETTINGS.touch;
-  $('bOk').onclick=()=>{SETTINGS.sound=$('sSound').checked;SETTINGS.voice=$('sVoice').checked;SETTINGS.mirrors=$('sMir').checked;SETTINGS.sideOnPhone=$('sSide').checked;SETTINGS.touch=$('sTouch').value;store('mdk_settings',SETTINGS);SFX.setOn(SETTINGS.sound);VOICE.on=SETTINGS.voice;applyTouch();applyMirrors();store('stats',$('sStat').checked);realStats($('sStat').checked);
+  <label class="opt" for="sTouch"><span>タッチ操作パネル</span><select id="sTouch"><option value="auto">自動</option><option value="on">表示</option><option value="off">非表示</option></select></label>${row('sSway','車体の傾き（酔いやすいときは切る）',REAL.sway!==false)}<div class="btnRow"><button class="go" id="bOk">保存してもどる</button><button class="ghost" id="bPad">コントローラー</button></div></div></div>`);$('sQual').value=REAL.q;$('sTouch').value=SETTINGS.touch;
+  $('bPad').onclick=()=>showPad(()=>showSettings(back));$('bOk').onclick=()=>{REAL.sway=$('sSway').checked;store('sway',REAL.sway);SETTINGS.sound=$('sSound').checked;SETTINGS.voice=$('sVoice').checked;SETTINGS.mirrors=$('sMir').checked;SETTINGS.sideOnPhone=$('sSide').checked;SETTINGS.touch=$('sTouch').value;store('mdk_settings',SETTINGS);SFX.setOn(SETTINGS.sound);VOICE.on=SETTINGS.voice;applyTouch();applyMirrors();store('stats',$('sStat').checked);realStats($('sStat').checked);
     const q=$('sQual').value;if(q!==REAL.q){store('quality',q);const u=new URL(location.href);u.searchParams.delete('q');if(u.toString()===location.href)location.reload();else location.href=u.toString();return;}back();};}
 // ---- 計測の表示 ----
 let realStatT=null;
@@ -6645,8 +6673,595 @@ function realCompare(on,i=0){let e=$('realCmp');if(!on){if(e)e.remove();REAL.com
   const set=(k)=>{REAL.compare.i=k;e.querySelector('img').src=`docs/real/compare/before_${REAL_CAMS[k].id}.jpg`;e.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===k));};e.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>set(+b.dataset.c));e.querySelector('select').onchange=(v)=>REAL.gfx.setTime(+v.target.value);e.querySelector('[data-x]').onclick=()=>realCompare(false);
   e.querySelector('[data-save]').onclick=()=>{realPlaceCompare();REAL.gfx.render({mirrors:[],update:['rear','L','R'],cockpit:true});$('gl').toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`nishishinjuku_real_${REAL_CAMS[REAL.compare.i].id}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);});};
   const f=e.querySelector('.frame');let dn=false;const mv=(v)=>{const r=f.getBoundingClientRect();REAL.compare.x=clamp((v.clientX-r.left)/r.width,0,1);realCompareLayout();};f.onpointerdown=(v)=>{dn=true;f.setPointerCapture(v.pointerId);mv(v);};f.onpointermove=(v)=>{if(dn)mv(v);};f.onpointerup=f.onpointercancel=()=>{dn=false;};set(i);resizeView();}
-// URL の指定：?q=high（画質）・?stats=1（計測）・?cam=c1（比較を開く）・?stage=r1（すぐ始める）
-function realParams(){const u=new URLSearchParams(location.search);if(u.get('stats')==='1'||store('stats'))realStats(true);const c=REAL_CAMS.findIndex(x=>x.id===u.get('cam'));if(c>=0)realCompare(true,c);const s=STAGES.findIndex(x=>x.id===u.get('stage'));if(s>=0)showIntro(s);}
+// URL の指定：?q=high（画質）・?stats=1（計測）・?cam=c1（比較を開く）・?stage=r1（開始画面を開く）・?seed=123（シード番号）
+function realParams(){const u=new URLSearchParams(location.search);if(u.get('stats')==='1'||store('stats'))realStats(true);const c=REAL_CAMS.findIndex(x=>x.id===u.get('cam'));if(c>=0)realCompare(true,c);const n=parseInt(u.get('seed'),10);if(n>0)REAL.nextSeed=n;const s=STAGES.findIndex(x=>x.id===u.get('stage'));if(s>=0)showIntro(s);}
+
+// ===== src/real/93_vehicle.js : 車両の動き（REAL だけ。もとのゲームの 07_player.js は変えない） =====
+// 想定：日本の一般的な小型乗用車（右ハンドル・前輪駆動・オートマ）。特定の車種ではなく、下の値はすべてゲーム用に決めた仮定
+const CAR={wb:2.5,frontOH:0.83,track:1.48,// ホイールベース・前オーバーハング（全長 3.99m の残りが後ろ）・左右の車輪の間隔（m）
+  steerMax:0.58,ratio:16.2,// 前輪の最大の切れ角（rad）と、ハンドルの角度との比（いっぱいで約1.5回転）
+  latMax:6.5,under:0.0017,// 操作でかけられる横向きの加速度の上限（m/s²）と、速度による曲がりにくさ（s²/m²）
+  mu:{dry:0.75,wet:0.5},// 路面との摩擦係数（乾いた舗装・ぬれた舗装）
+  acc:3.0,pw:45,creep:0.62,creepV:1.85,brk:8.2,roll:0.12,aero:0.00036,pb:5.0,
+  gear:[3.6,2.05,1.42,1.0,0.76,0.6],fd:4.1,tyre:0.3,idle:720};
+// 重心ではなく車体の中央を位置の基準にする（既存と同じ）。後輪の車軸は、中央からこれだけ後ろ
+const rearAxle=(p)=>p.L/2-(p.L-CAR.wb-CAR.frontOH);
+const wetRoad=()=>ENV.mode==='rain';
+const roadMu=()=>wetRoad()?CAR.mu.wet:CAR.mu.dry;
+// ハンドルをいっぱいに切ったとき（またはある切れ角のとき）の、車輪・車体の角が通る円の半径（m）
+function turnRadii(st){const d=Math.max(1e-4,Math.abs(st)),R=CAR.wb/Math.tan(d),t=CAR.track/2,p=PLAYER,out=R+p.W/2,ro=p.L-CAR.wb-CAR.frontOH;
+  return{rearIn:R-t,rearOut:R+t,frontIn:Math.hypot(R-t,CAR.wb),frontOut:Math.hypot(R+t,CAR.wb),bodyOut:Math.hypot(out,CAR.wb+CAR.frontOH),bodyRear:Math.hypot(out,ro),bodyIn:R-p.W/2,
+    inDiff:Math.hypot(R-t,CAR.wb)-(R-t),outDiff:Math.hypot(R+t,CAR.wb)-(R+t),tail:Math.hypot(out,ro)-out};}
+// 停止距離の計算値（空走 tr 秒＋制動 v²/2μg）
+const stopDist=(kmh,mu=roadMu(),tr=1.0)=>{const v=kmh/3.6;return v*tr+v*v/(2*mu*9.8);};
+// 速さに応じた、操作で切れる前輪の角度の上限（切れ角そのものではなく、曲がりにくさを含めて横向きの加速度で決める）
+const steerCap=(v)=>Math.min(CAR.steerMax,Math.atan(CAR.latMax*CAR.wb*(1+CAR.under*v*v)/Math.max(v*v,0.01)));
+const legacyCap=(v)=>Math.min(CAR.steerMax,Math.atan(6.5*CAR.wb/Math.max(v*v,0.01)));
+resetPlayer=((f)=>function(...a){f(...a);Object.assign(PLAYER,{wb:CAR.wb,bp:0,th:0,vg:1,shiftT:0,pitch:0,roll:0,pv:0,rv:0,aLat:0,yaw:0,slip:0,absT:0,abs:false,wiper:0,rpm:CAR.idle});})(resetPlayer);
+function updatePlayer(dt){const p=PLAYER;p.t+=dt;const fine=STAGE.fine;
+  // ---- 入力（キーボード・タッチ・ゲームパッド・ハンドル型コントローラー：94_input.js） ----
+  const I=DRV.read(dt,p);INPUT.acc=I.acc;INPUT.brk=I.brk;let steer;
+  if(INPUT.auto){INPUT.acc=INPUT.auto.acc;INPUT.brk=INPUT.auto.brk;p.steerIn=INPUT.auto.steer;steer=Math.atan(Math.tan(INPUT.auto.steer*legacyCap(p.v))*(1+CAR.under*p.v*p.v));}
+  else{p.steerIn=I.steer;steer=I.direct?I.steer*CAR.steerMax:I.steer*steerCap(p.v);}
+  steer=clamp(steer,-CAR.steerMax,CAR.steerMax);p.steerRate=(steer-(p.steer||0))/Math.max(dt,1e-3);p.steer=steer;p.swA=steer*CAR.ratio;
+  // ウインカーの自動キャンセル（既存と同じ条件）
+  if(p.blink){const sd=p.blink==='L'?-1:1;const turned=wrapA(p.h-(p.blinkH0!==undefined?p.blinkH0:p.h))*sd;const w=steer/steerCap(p.v);if(w*sd>0.3&&turned>0.9)p.blinkSteerPeak=1;if(p.blinkSteerPeak&&w*sd<0.12){p.blink=null;onPlayerAction('blinkAuto');}}
+  // ---- 前後の動き ----
+  let grade=0;const q0=p.loc;if(q0&&q0.kind==='road'){const al=Math.cos(wrapA(p.h-q0.road.at(q0.s).h));grade=q0.road.gradeAt(q0.s)*Math.sign(al||1);}p.grade=grade;
+  const mu=p.muNow=roadMu(),v0=p.v,av=Math.abs(p.v),g=9.8;
+  p.th+=(INPUT.acc-p.th)*Math.min(1,dt/0.12);p.bp+=(INPUT.brk-p.bp)*Math.min(1,dt/(INPUT.brk>p.bp?0.07:0.05));// アクセル・ブレーキの効き始めの遅れ
+  if(p.frozen||p.gear==='P'){p.v=0;p.abs=false;}
+  else{const dir=p.gear==='R'?-1:1;const fwdV=p.v*dir;let F=0;
+    if(p.engine&&!p.engineFault){const lim=Math.min(CAR.acc,CAR.pw/Math.max(av,1)),k=INPUT.auto?p.th*lerp(2.8,0.75,clamp(av/33,0,1)):Math.pow(p.th,0.95)*lim;
+      F=dir*k*(p.shiftT>0?0.55:1);if(p.gear==='R'&&p.v<-4.5)F=0;
+      if(fwdV<CAR.creepV)F=dir*Math.max(Math.abs(F),CAR.creep*clamp((CAR.creepV-fwdV)/0.6,0,1));}// クリープ：アクセルを踏まなくても、ごくゆっくり進む
+    const coast=1-Math.min(1,p.th/0.12);const eb=av>2.5?coast*(0.28+0.18*CAR.gear[p.vg-1]/2)*clamp((av-2.5)/2,0,1):0;// エンジンブレーキ
+    // タイヤが前後に使える力：曲がっている分だけ減る（摩擦の円）
+    const gn=g*Math.cos(Math.atan(grade)),muL=Math.sqrt(Math.max(0.04,1-Math.pow(Math.min(0.98,Math.abs(p.aLat)/(mu*gn)),2)));
+    const want=p.bp*CAR.brk;const cap=mu*gn*muL;p.abs=want>cap+0.05&&av>1.5;p.absT=p.abs?p.absT+dt:0;
+    F=clamp(F,-cap,cap);const hold=Math.min(want,cap)+(p.pbrake?CAR.pb:0)+CAR.roll,res=hold+eb+CAR.aero*av*av;const G=F-g*Math.sin(Math.atan(grade));
+    let v=p.v+G*dt;if(Math.abs(p.v)<0.02&&Math.abs(G)<=hold)v=0;else if(Math.abs(v)<=res*dt)v=Math.abs(G)>hold?v*0.5:0;else v-=Math.sign(v)*res*dt;
+    if(p.v!==0&&v*p.v<0&&Math.abs(G)<=hold)v=0;p.v=v;}
+  p.a=(p.v-v0)/Math.max(dt,1e-3);
+  // ---- 曲がる動き：後輪の車軸を基準にした自転車モデル。前輪より後輪が内側を通る（内輪差）・後ろの角が外へ振れる ----
+  let yr=p.v/(CAR.wb*(1+CAR.under*p.v*p.v))*Math.tan(steer);const grip=Math.sqrt(Math.max(0.1,Math.pow(mu*g*0.95,2)-Math.pow(Math.min(Math.abs(p.a),mu*g*0.9),2)));
+  p.slip=0;if(Math.abs(p.v*yr)>grip){const k=grip/Math.abs(p.v*yr);p.slip=1-k;yr*=k;}// 曲がりきれず外へふくらむ
+  p.yaw=yr;p.aLat=p.v*yr;const nh=p.h+yr*dt;const b=rearAxle(p),f0=fwd(p.h),fm=fwd((p.h+nh)/2),f1=fwd(nh);
+  const nx=p.x-f0.x*b+fm.x*p.v*dt+f1.x*b,nz=p.z-f0.z*b+fm.z*p.v*dt+f1.z*b;const hit=bodyHit(nx,nz,nh);
+  if(!hit){p.x=nx;p.z=nz;p.h=wrapA(nh);}
+  else{onCurb(hit,nx,nz);if(hit.solid){p.v=0;}
+    else if(!bodyHit(nx,p.z,p.h)){p.x=nx;p.v*=0.6;}else if(!bodyHit(p.x,nz,p.h)){p.z=nz;p.v*=0.6;}else if(!bodyHit(p.x,p.z,nh)){p.h=wrapA(nh);p.v*=0.3;}else p.v*=-0.15;}
+  p.odo+=Math.abs(p.v*dt);if(p.v<0)p.revDist=(p.revDist||0)-p.v*dt;
+  const q=locate(p.x,p.z,p.y);p.loc=q;if(q)p.y+=((q.kind==='road'?q.road.yAt(q.s):q.y||0)-p.y)*Math.min(1,dt*12);
+  // ---- 見る方向（既存と同じ） ----
+  const lL=INPUT.lookL||p.t<(INPUT.lookUntilL||0),lR=INPUT.lookR||p.t<(INPUT.lookUntilR||0);const rev=p.gear==='R';
+  const lk=rev&&lL?-2.6:rev&&lR?2.45:(lL?-1.25:0)+(lR?1.35:0)+INPUT.dragLook+(DRV.look||0);p.lookYaw+=(lk-p.lookYaw)*Math.min(1,dt*7);
+  if(p.lookYaw<-0.9)p.lastLook.L=p.t;if(p.lookYaw>0.9)p.lastLook.R=p.t;if(Math.abs(p.lookYaw)>2.0)p.lastLook.B=p.t;
+  // ---- 車体の傾き：ばねとダンパー（ブレーキで前が沈み、曲がると外へ傾く） ----
+  if(REAL.sway!==false){const n=Math.max(1,Math.ceil(dt/0.017)),h=dt/n;for(let i=0;i<n;i++){p.pv+=(115*(clamp(p.a,-8,4)*0.0052-p.pitch)-8.5*p.pv)*h;p.pitch+=p.pv*h;p.rv+=(130*(clamp(p.aLat,-8,8)*0.0075-p.roll)-9.5*p.rv)*h;p.roll+=p.rv*h;}}else p.pitch=p.roll=p.pv=p.rv=0;
+  // ---- 灯火 ----
+  p.blinkT+=dt;const blink=(p.blinkT%0.8)<0.4;p.braking=INPUT.brk>0.05||(p.v===0&&p.gear!=='P'&&!p.pbrake&&INPUT.acc<0.02);
+  setCarLights(p.model,{brake:p.braking,turnL:p.blink==='L'||p.hazard,turnR:p.blink==='R'||p.hazard,head:p.lights,blink,rev:p.gear==='R'});
+  p.model.grp.position.set(p.x,p.y,p.z);p.model.grp.rotation.set(Math.atan(p.grade||0)+p.pitch,-p.h,p.roll,'YXZ');
+  // ---- 変速とエンジンの回転（メーターと音） ----
+  const wheel=av/(CAR.tyre*2*Math.PI)*60*CAR.fd;if(p.gear==='D'){const up=lerp(1750,5200,Math.pow(p.th,1.3)),dn=lerp(1050,2600,p.th);p.shiftT-=dt;const r=wheel*CAR.gear[p.vg-1];if(p.shiftT<-0.5){if(p.vg<6&&r>up){p.vg++;p.shiftT=0.22;}else if(p.vg>1&&r<dn&&wheel*CAR.gear[p.vg-2]<up*0.95){p.vg--;p.shiftT=0.18;}}}else{p.vg=1;p.shiftT=-1;}
+  const on=p.gear==='D'||p.gear==='R';const conv=on?Math.max(CAR.idle+p.th*1500,wheel*(p.gear==='R'?3.4:CAR.gear[p.vg-1])+p.th*220):CAR.idle+INPUT.acc*2600;p.rpm+=(Math.min(6500,p.engineFault?0:conv)-p.rpm)*Math.min(1,dt*(p.shiftT>0?14:7));}
+// ---- 当たり判定：車幅と全長の長方形。角だけでなく側面も調べる（左折で、前と後ろの角の間に縁石の角が入る場合） ----
+const BODYPTS=[[1,1],[1,-1],[-1,1],[-1,-1],[0.62,1],[0.62,-1],[0.2,1],[0.2,-1],[-0.2,1],[-0.2,-1],[-0.62,1],[-0.62,-1],[1,0],[-1,0]];
+function bodyHit(x,z,h){const p=PLAYER,f=fwd(h),r=rightV(h),l=p.L/2-0.05,w=p.W/2-0.05;for(const[a,b]of BODYPTS){const cx=x+f.x*l*a+r.x*w*b,cz=z+f.z*l*a+r.z*w*b;if(!isDrivable(cx,cz,p.y))return{x:cx,z:cz};}
+  for(const o of NET.obst){if(!o.solid)continue;if(Math.abs(o.x-x)>8||Math.abs(o.z-z)>8)continue;if(obbOverlap({x,z,h,L:p.L,W:p.W},o))return{x:o.x,z:o.z,solid:true,obj:o};}return null;}
+// ---- 視点：車体と一緒に傾く。坂では車の向きに合わせる ----
+placeCams=((f)=>function(dt){f(dt);const p=PLAYER,gr=Math.atan(p.grade||0);if(viewMode==='cockpit'){const t=gr+(p.pitch||0),ro=p.roll||0,fw=fwd(p.h),rt=rightV(p.h),c=camera.position,ly=c.y-(p.y||0),dx=c.x-p.x,dz=c.z-p.z,lx=dx*rt.x+dz*rt.z,lz=-(dx*fw.x+dz*fw.z);
+      const y1=ly*Math.cos(t)-lz*Math.sin(t),z1=ly*Math.sin(t)+lz*Math.cos(t),x1=lx*Math.cos(ro)-ly*Math.sin(ro),y2=y1+lx*Math.sin(ro);c.set(p.x+rt.x*x1-fw.x*z1,(p.y||0)+y2,p.z+rt.z*x1-fw.z*z1);
+      camera.rotation.x+=gr+t;camera.rotation.z+=ro;}
+  MIR.rear.cam.rotation.x-=gr;MIR.L.cam.rotation.x-=gr;MIR.R.cam.rotation.x-=gr;})(placeCams);
+
+// ===== src/real/93b_env.js : 天気（晴れ・雨・薄暮）と音 =====
+ENVDEF.dusk=Object.assign({},ENVDEF.evening,{dark:true});// 日没後（10月15日の東京の日の入りは17時すぎ）：前照灯が必要な時間帯として扱う
+const REAL_ENV=[['day','昼・晴れ'],['rain','雨'],['dusk','薄暮（日没後）']];
+setEnv=((f)=>function(m){f(m);if(REAL.gfx&&REAL.gfx.setWeather&&REAL.gfx.weather!==m)REAL.gfx.setWeather(m==='rain'||m==='dusk'?m:'day');})(setEnv);
+rainMesh=null;buildRain=function(){rainMesh=null;};// 雨筋は新しい描画の側で作る
+// ---- 音：エンジンは4気筒の爆発の周期（回転数÷60×2）を基音にし、回転と踏み込みで音色を変える。録音素材は使わず、すべて合成 ----
+SFX.init=((f)=>function(){if(this.ctx)return;f.call(this);const c=this.ctx;if(!c||!this.master)return;try{this.engG.disconnect();this.wind.disconnect();}catch(e){}
+  const wave=(h)=>{const re=new Float32Array(h.length+1),im=new Float32Array(h.length+1);h.forEach((v,i)=>{im[i+1]=v;});return c.createPeriodicWave(re,im);};
+  const M=this.mix=c.createGain();M.gain.value=1;M.connect(this.master);
+  // 基音の半分（クランク1回転）を1倍とした倍音の強さ：2,4,6,8…倍が爆発の成分、奇数は気筒ごとのわずかなばらつき
+  this.o1=c.createOscillator();this.o1.setPeriodicWave(wave([0.10,1,0.09,0.55,0.05,0.30,0.03,0.17,0.02,0.10,0.01,0.06]));this.o2=c.createOscillator();this.o2.setPeriodicWave(wave([0.04,0.5,0.12,0.7,0.1,0.5,0.06,0.32,0.05,0.2]));this.o2.detune.value=7;
+  this.ef=c.createBiquadFilter();this.ef.type='lowpass';this.ef.Q.value=0.6;this.body=c.createBiquadFilter();this.body.type='peaking';this.body.frequency.value=145;this.body.gain.value=5;this.body.Q.value=0.9;this.eg=c.createGain();this.eg.gain.value=0;this.o2g=c.createGain();this.o2g.gain.value=0.2;
+  this.o1.connect(this.ef);this.o2.connect(this.o2g);this.o2g.connect(this.ef);this.ef.connect(this.body);this.body.connect(this.eg);this.eg.connect(M);this.o1.start();this.o2.start();
+  const nz=(type,f0,q,rate=1)=>{const s=c.createBufferSource();s.buffer=this.noiseBuf;s.loop=true;s.playbackRate.value=rate;const b=c.createBiquadFilter();b.type=type;b.frequency.value=f0;b.Q.value=q;const g=c.createGain();g.gain.value=0;s.connect(b);b.connect(g);g.connect(M);s.start();return{g,b};};
+  this.intake=nz('bandpass',420,0.8);this.road=nz('lowpass',190,0.5,0.7);this.tyre=nz('bandpass',900,0.45);this.air=nz('bandpass',520,0.35);this.wetN=nz('highpass',2600,0.4);this.roof=nz('bandpass',3400,0.6);this.skid=nz('bandpass',1250,5);})(SFX.init);
+SFX.relay=function(on){if(!this.ctx)return;this.noiseHit(0.018,on?0.16:0.11,on?5200:3600);this.tone(on?2350:1750,0.012,'triangle',on?0.045:0.035);};// 合図の作動音（リレーの「カチ・カチ」）：点灯と消灯に合わせる
+SFX.update=((f)=>function(dt){this.clickT=-1e9;f.call(this,dt);if(!this.ctx||!this.eg||!PLAYER)return;const t=this.ctx.currentTime,p=PLAYER,v=Math.abs(p.v),live=STAGE.running&&!STAGE.paused&&p.engine,th=p.th||0,wet=wetRoad();const S=(a,x,k=0.06)=>a.setTargetAtTime(x,t,k);
+  const f0=Math.max(300,p.rpm||0)/60;S(this.o1.frequency,f0);S(this.o2.frequency,f0);const load=0.25+0.75*th,r=clamp((p.rpm-700)/5000,0,1);S(this.ef.frequency,170+r*620+load*380);S(this.eg.gain,live?0.050+0.05*r+0.055*th:0,0.09);S(this.o2g.gain,0.12+0.5*th);
+  S(this.intake.g.gain,live?0.004+0.030*th*(0.3+r):0);S(this.intake.b.frequency,260+r*900);
+  S(this.road.g.gain,live?Math.min(0.30,v*0.0135):0,0.15);S(this.tyre.g.gain,live?Math.min(0.055,v*v*0.00012+v*0.0011):0,0.15);S(this.tyre.b.frequency,520+v*28,0.2);S(this.air.g.gain,live?Math.min(0.10,v*v*0.00022):0,0.2);
+  S(this.wetN.g.gain,live&&wet?Math.min(0.075,v*0.0052):0,0.2);S(this.roof.g.gain,live&&wet?0.035:0,0.4);S(this.skid.g.gain,live&&(p.abs||p.slip>0.04)&&v>1.5?0.05:0,0.03);
+  const bl=(p.blinkT%0.8)<0.4,act=live&&!STAGE.over&&(p.blink||p.hazard);if(act&&bl!==this.lastBl)this.relay(bl);this.lastBl=act?bl:null;
+  if(p.wipePh!==undefined&&p.wipePh!==null&&live){const k=p.wipePh<0.5?0:1;if(k!==this.wk){this.wk=k;this.noiseHit(0.22,0.05,700);}}})(SFX.update);
+
+// ===== src/real/94_input.js : 入力（キーボード・タッチ・ゲームパッド・ハンドル型コントローラー） =====
+// どの機器も同じ形 {acc 0〜1, brk 0〜1, steer −1〜1, direct} に直してから車に渡す。direct：ハンドルの角度をそのまま前輪の角度にする（ハンドル型）
+// ボタンは既存の act() を呼ぶ。新しい機器は SOURCES に足すだけで使える
+const PADBTN={0:'gear',1:'br',2:'bl',3:'hz',4:'lkL',5:'lkR',8:'view',9:'pause',10:'hn',12:'lt',13:'pb',14:'belt',15:'wp'};// 標準配置（A,B,X,Y,LB,RB,戻る,開始,L3,十字キー）
+const PADBTN_T='A：シフト／B：右の合図／X：左の合図／Y：ハザード／LB・RB：左右を見る／RT：アクセル／LT：ブレーキ／左スティック：ハンドル／十字キー 上：ライト・下：Pブレーキ・左：ベルト・右：ワイパー／L3：ホーン／BACK：視点／START：一時停止';
+const DRV={look:0,last:'key',pad:null,prev:{},cfg:null,
+  dead(v,d){const a=Math.abs(v);return a<d?0:Math.sign(v)*(a-d)/(1-d);},
+  // キーボードとタッチ：押している時間で少しずつ踏み込む・切る（既存と同じ速さ）
+  keys(dt,p){const kA=KEY.KeyW||KEY.ArrowUp||INPUT.touchAcc,kB=KEY.KeyS||KEY.ArrowDown||INPUT.touchBrk,fine=STAGE.fine;
+    const acc=kA?Math.min(fine?0.45:1,INPUT.acc+dt*(fine?0.7:1.6)):Math.max(0,INPUT.acc-dt*4),brk=KEY.Space?1:kB?Math.min(1,INPUT.brk+dt*(INPUT.brk<0.45?1.1:0.45)):Math.max(0,INPUT.brk-dt*5);
+    const t=(KEY.KeyA||KEY.ArrowLeft?-1:0)+(KEY.KeyD||KEY.ArrowRight?1:0);let s=p.steerIn;
+    if(t!==0)s=clamp(s+t*dt*(Math.sign(t)!==Math.sign(s)&&s!==0?3.2:(fine?1.0:1.6)),-1,1);
+    else if(!fine||Math.abs(p.v)>2.5){const back=dt*(Math.abs(p.v)<0.3?0.25:1.2+Math.abs(p.v)*0.12);s=Math.abs(s)<back?0:s-Math.sign(s)*back;}// 止まっている間は、ハンドルはほとんど戻らない
+    return{acc,brk,steer:s,direct:false,on:!!(kA||kB||KEY.Space||t)};},
+  axis(gp,m){if(!m)return 0;const raw=m.b!==undefined?(gp.buttons[m.b]?gp.buttons[m.b].value:0):gp.axes[m.a];if(raw===undefined)return 0;return clamp((raw-m.lo)/((m.hi-m.lo)||1),0,1);},
+  padOf(gp){const c=DRV.cfg&&DRV.cfg[gp.id];
+    if(c&&c.steer){const s=DRV.axis(gp,c.steer)*2-1;return{acc:DRV.dead(DRV.axis(gp,c.acc),0.03),brk:DRV.dead(DRV.axis(gp,c.brk),0.03),steer:DRV.dead(clamp(s*(c.gain||1),-1,1),0.004),direct:true,wheel:true};}// ハンドル型：設定で合わせた軸
+    if(gp.mapping!=='standard')return null;const x=DRV.dead(gp.axes[0]||0,0.1);
+    return{acc:gp.buttons[7]?gp.buttons[7].value:0,brk:gp.buttons[6]?gp.buttons[6].value:0,steer:Math.sign(x)*Math.pow(Math.abs(x),1.7),direct:false,look:DRV.dead(gp.axes[2]||0,0.25)*1.5};},
+  poll(){let list=[];try{list=(window.__pads||(navigator.getGamepads?navigator.getGamepads():[]));}catch(e){}let g=null;for(const x of list)if(x&&x.connected!==false&&(x.mapping==='standard'||(DRV.cfg&&DRV.cfg[x.id]))){g=x;if(DRV.cfg&&DRV.cfg[x.id])break;}DRV.pad=g;return g;},
+  buttons(gp,wheel){const map=(DRV.cfg&&DRV.cfg[gp.id]&&DRV.cfg[gp.id].btn)||(wheel?{}:PADBTN);for(const k in map){const b=gp.buttons[k],dn=!!(b&&(b.pressed||b.value>0.5)),was=!!DRV.prev[k];if(dn===was)continue;DRV.prev[k]=dn;const id=map[k];if(id==='view'){if(dn)toggleView();}else if(id==='pause'){if(dn)togglePause();}else act(id,dn);}},
+  read(dt,p){const k=DRV.keys(dt,p),gp=DRV.poll();DRV.look=0;let r=k;if(INPUT.touchSteer!==null){r.steer=INPUT.touchSteer;if(Math.abs(r.steer)>0.05)k.on=true;}
+    if(gp){const q=DRV.padOf(gp);if(q){const moved=q.acc>0.04||q.brk>0.04||Math.abs(q.steer)>0.04;if(k.on)DRV.last='key';else if(moved)DRV.last='pad';
+        if(DRV.last==='pad'){// スティックは、ハンドルを回せる速さに合わせて少し遅らせる
+          let s=q.steer;if(!q.direct){const mx=dt*3.4;s=p.steerIn+clamp(q.steer-p.steerIn,-mx,mx);}r={acc:q.acc,brk:q.brk,steer:s,direct:q.direct};DRV.look=q.look||0;}}}
+    return r;}};
+// ボタンは一時停止中も見る（再開できるように）
+function padTick(){const gp=DRV.poll();if(gp&&STAGE.running&&!STAGE.over)DRV.buttons(gp,!!(DRV.cfg&&DRV.cfg[gp.id]&&DRV.cfg[gp.id].steer));requestAnimationFrame(padTick);}
+DRV.cfg=store('pads')||{};if(typeof requestAnimationFrame!=='undefined')requestAnimationFrame(padTick);
+// ---- ワイパー（T キー・ボタン）：切 → 低速 → 高速 ----
+BTNS.push(['wp','ワイパー','T','切/低速/高速']);KEYMAP.KeyT='wp';CTL.kb.wp='Tキー';CTL.touch.wp='［ワイパー］ボタン';
+act=((f)=>function(id,down){if(id==='wp'){const p=PLAYER;if(!down||!p||!STAGE.running||STAGE.over||STAGE.paused)return;p.wiper=((p.wiper||0)+1)%3;SFX.click&&SFX.click();hudT=0;return;}f(id,down);})(act);
+updateHud=((f)=>function(dt){f(dt);const w=$('cb_wp'),p=PLAYER;if(w&&p){const show=wetRoad()||p.wiper>0;if(w.hidden===show)w.hidden=!show;w.classList.toggle('on',p.wiper>0);w.classList.toggle('hint',wetRoad()&&!p.wiper&&hintId===null);w.querySelector('small').textContent=['切','低速','高速'][p.wiper||0];}
+  const t=$('limitTag');if(t)t.textContent=limitTagText();})(updateHud);
+// ---- 設定：ゲームパッド・ハンドル型コントローラーの合わせ込み ----
+function showPad(back){const pads=()=>{let l=[];try{l=[...(window.__pads||(navigator.getGamepads?navigator.getGamepads():[]))].filter(Boolean);}catch(e){}return l;};let timer=null;const stop=()=>clearInterval(timer);
+  const draw=()=>{const l=pads();ov(`<div class="card"><header><h2>コントローラー</h2></header><div class="body">${l.length?`<ul class="vlist">${l.map((g,i)=>`<li class="${g.mapping==='standard'||DRV.cfg[g.id]?'good':'info'}"><b>${esc(g.id)}</b>${DRV.cfg[g.id]?'設定ずみ（ハンドル型）':g.mapping==='standard'?'標準のゲームパッドとして使えます':'このままでは使えません。下の「合わせる」で設定してください'}<br><button class="ghost" data-cal="${i}">ハンドル・ペダルを合わせる</button> ${DRV.cfg[g.id]?`<button class="ghost" data-del="${i}">設定を消す</button>`:''}</li>`).join('')}</ul>`:'<p class="lede">つないで、どれかのボタンを押すと、ここに出ます。</p>'}
+    <p class="small">標準のゲームパッド：${PADBTN_T}</p><p class="small">ハンドル型コントローラーは、入力の仕組みだけ用意しています。実機では確認できていません。力の反応（フォースフィードバック）には対応していません。</p><div class="btnRow"><button class="go" id="bOk">もどる</button></div></div></div>`);
+    $('bOk').onclick=()=>{stop();back();};document.querySelectorAll('[data-cal]').forEach(b=>b.onclick=()=>{stop();calib(pads()[+b.dataset.cal]);});document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{delete DRV.cfg[pads()[+b.dataset.del].id];store('pads',DRV.cfg);draw();});};
+  // 1つずつ動かしてもらい、いちばん大きく動いた軸（またはボタン）を採用する
+  const calib=(g0)=>{const id=g0.id,cfg={gain:1,btn:{}};const get=()=>pads().find(g=>g.id===id);const snap=()=>{const g=get();return g?[...g.axes,...g.buttons.map(b=>b.value)]:null;};const nA=g0.axes.length;
+    const steps=[['left','ハンドルを左いっぱいに回して'],['right','ハンドルを右いっぱいに回して'],['c0','ハンドルをまっすぐに戻し、ペダルから足を離して'],['acc','アクセルをいっぱいに踏み込んで'],['brk','ブレーキをいっぱいに踏み込んで']],got={};let i=0;
+    const ask=()=>{if(i>=steps.length){const ax=(a,b,need)=>{let k=-1,m=need;a.forEach((v,j)=>{const d=Math.abs(b[j]-v);if(d>m){m=d;k=j;}});return k<0?null:Object.assign(k<nA?{a:k}:{b:k-nA},{lo:a[k],hi:b[k]});};cfg.steer=ax(got.left,got.right,0.3);cfg.acc=ax(got.c0,got.acc,0.3);cfg.brk=ax(got.c0,got.brk,0.3);
+        if(cfg.steer&&cfg.acc&&cfg.brk){DRV.cfg[id]=cfg;store('pads',DRV.cfg);btns(0);}else{ov('<div class="card"><header><h2>うまく読み取れませんでした</h2></header><div class="body"><p class="lede">動かした軸が見つかりませんでした。もう一度お試しください。</p><div class="btnRow"><button class="go" id="bOk">もどる</button></div></div></div>');$('bOk').onclick=draw;}return;}
+      ov(`<div class="card"><header><h2>合わせる ${i+1} / ${steps.length}</h2></header><div class="body"><p class="lede">${steps[i][1]}、そのまま「次へ」を押してください。</p><div class="btnRow"><button class="go" id="bN">次へ</button><button class="ghost" id="bX">やめる</button></div></div></div>`);$('bN').onclick=()=>{const s=snap();if(!s){draw();return;}got[steps[i][0]]=s;i++;ask();};$('bX').onclick=draw;};
+    const names=[['bl','左の合図'],['br','右の合図'],['gear','シフト'],['lkL','左を見る'],['lkR','右を見る'],['pb','パーキングブレーキ']];
+    const btns=(k)=>{if(k>=names.length){store('pads',DRV.cfg);draw();return;}const s0=snap()||[];ov(`<div class="card"><header><h2>ボタン ${k+1} / ${names.length}</h2></header><div class="body"><p class="lede">「${names[k][1]}」に使うボタンを押してください。</p><div class="btnRow"><button class="ghost" id="bN">使わない</button></div></div></div>`);stop();timer=setInterval(()=>{const s=snap();if(!s)return;for(let j=nA;j<s.length;j++)if(s[j]>0.5&&(s0[j]||0)<0.5&&!cfg.btn[j-nA]){cfg.btn[j-nA]=names[k][0];stop();setTimeout(()=>btns(k+1),350);return;}},60);$('bN').onclick=()=>{stop();btns(k+1);};};
+    ask();};
+  draw();timer=setInterval(()=>{if($('ov').hidden||!document.querySelector('.card h2')||document.querySelector('.card h2').textContent!=='コントローラー'){return;}const n=pads().length;if(n!==draw.n){draw.n=n;draw();}},700);draw.n=pads().length;}
+
+// ===== src/real/95_traffic.js : 練習コース（架空）・交通の追加の動き・歩行者の種類 =====
+// 既存の交通（06a）：左側通行・車線の維持・車間・信号・一時停止・右折待ち・左折の巻き込み確認・進路変更・駐車車両をよける・バス停・緊急車両への対応 はそのまま使う
+// ---- 練習コース：坂道と、見通しの悪い交差点。REAL の区間には高低差・信号のない小さな交差点がないため、離れた場所に架空の道を作る ----
+const PR={x0:-770,z:720,cx:-535,cz:850,up:0.08};
+MAPS.real.def=((f)=>function(){const D=f.call(this);const pt=(id,x,z)=>D.nodes.push({id,x,z,kind:'portal'});pt('pa',PR.x0,PR.z);pt('pb',PR.x0+470,PR.z);
+  D.roads.push({id:'pr1',name:'練習路（架空）',group:'pr',type:'COL',from:'pa',to:'pb',path:[[PR.x0,PR.z],[PR.x0+470,PR.z]],nF:1,nB:1,w:3.0,sh:[0.6,0],center:'white',walk:[0,0],limit:40,practice:1,
+    feats:[{type:'xwalk',s:372,w:4}],prof:[[150,0],[210,4.8],[238,4.8],[298,0]],ySmooth:8});
+  D.nodes.push({id:'px',x:PR.cx,z:PR.cz,kind:'x',filR:3});const leg={N:[0,-62],S:[0,62],E:[62,0],W:[-62,0]};
+  for(const[a,b]of[['S','N'],['W','E']]){for(const[L,rev]of[[a,0],[b,1]]){const q=leg[L];pt('p'+L,PR.cx+q[0],PR.cz+q[1]);const P=[[PR.cx+q[0],PR.cz+q[1]],[PR.cx,PR.cz]];const d={id:'prx'+L,name:'練習路・裏通り（架空）',group:'prx',type:'RES',nF:1,nB:1,w:2.2,sh:[0.5,0],center:'none',walk:[0,0],limit:0,practice:1,feats:[]};if(rev)Object.assign(d,{from:'px',to:'p'+L,path:P.reverse()});else Object.assign(d,{from:'p'+L,to:'px',path:P});D.roads.push(d);}}
+  D.lots=(D.lots||[]).concat([{id:'PRL',poly:[[PR.x0+18,PR.z-68],[PR.x0+88,PR.z-68],[PR.x0+88,PR.z-3.5],[PR.x0+18,PR.z-3.5]]}]);// 広場（内輪差・最小回転半径を試す）
+  return D;})(MAPS.real.def);
+MAPS.real.after=((f)=>function(){f.call(this);const q=sjPose('東通り',-522,-120,'N');this.busStops=q?[{name:'東通り',road:q.road,dir:q.dir,s:q.s}]:[];})(MAPS.real.after);
+MAPS.real.build=((f)=>function(B,w){f.call(this,B,w);practiceBuild(B);})(MAPS.real.build);
+function practiceBuild(B){const r=NET.byId.pr1;{const L=NET.lots.find(l=>l.id==='PRL');B.poly('road',L.poly,0.004,_rc(0,0,0),8);const x=PR.x0+53,z=PR.z-36,ring=(R,w)=>{const A=[],D=[];for(let i=0;i<=72;i++){const a=i/72*Math.PI*2;A.push({x:x+Math.cos(a)*(R-w),y:0.03,z:z+Math.sin(a)*(R-w)});D.push({x:x+Math.cos(a)*(R+w),y:0.03,z:z+Math.sin(a)*(R+w)});}B.strip('mark',A,D,0xffffff);};ring(5.2,0.06);ring(9,0.06);// 半径 5.2m（いっぱいに切ったときの外側の前輪）と 9m の円
+    for(const[a,b,c,d]of[[18.3,-67.6,87.7,-67.4],[18.3,-67.6,18.5,-3.6],[87.5,-67.6,87.7,-3.6]])B.ground('mark',PR.x0+a,PR.z+b,PR.x0+c,PR.z+d,0.03,0xffffff,1);}B.ground('grass',PR.x0-60,PR.z-90,PR.x0+530,PR.z+45,-0.03,0xffffff,4);B.ground('grass',PR.cx-95,PR.cz-80,PR.cx+95,PR.cz+80,-0.03,0xffffff,4);
+  for(let s=140;s<308;s+=4)for(const sd of[-1,1]){const e=(q)=>{const[lo,hi]=r.tRange(q);return sd<0?lo:hi;};const a=r.pt(s,e(s)),b=r.pt(s+4,e(s+4)),c={x:b.x,y:-0.05,z:b.z},d={x:a.x,y:-0.05,z:a.z};if(sd<0)B.quad4('conc',a,b,c,d,0xffffff,[[0,0],[1,0],[1,1],[0,1]]);else B.quad4('conc',b,a,d,c,0xffffff,[[0,0],[1,0],[1,1],[0,1]]);
+      if((s/4|0)%2===0){const P=r.pt(s,e(s)+sd*0.18);B.cyl('metal',P.x,P.y+0.35,P.z,0.05,0.7,0xe8e8e2,6);}}
+  // 裏通りの角：塀と家（左右の見通しをさえぎる）。道の端から 0.9m 外側
+  const H=2.7;for(const sx of[-1,1])for(const sz of[-1,1]){const x=PR.cx+sx*(H+0.9),z=PR.cz+sz*(H+0.9);B.box('conc',x+sx*13,0.95,z,26,1.9,0.14,0xffffff);B.box('conc',x,0.95,z+sz*13,0.14,1.9,26,0xffffff);
+    B.box('def',x+sx*8.5,3.1,z+sz*8.5,11,6.2,11,[0xcfc6b4,0xb9bfc2,0xd8d2c6,0xa9a295][(sx+1)+(sz+1)/2]);B.box('def',x+sx*8.5,6.35,z+sz*8.5,11.8,0.3,11.8,0x4b4e52);B.box('def',x+sx*20,2.6,z+sz*9,8,5.2,12,0xc4bdaf);B.box('def',x+sx*9,2.6,z+sz*21,12,5.2,8,0xbfc3c0);}
+  // カーブミラー（南から来る車の正面右）
+  {const x=PR.cx+2.95,z=PR.cz-2.95;B.cyl('metal',x,1.4,z,0.045,2.8,0xe07a22,8);B.cyl('metal',x,2.95,z+0.03,0.34,0.05,0xe07a22,20,Math.PI/2);}}
+{const f=spawnLanes;spawnLanes=()=>f().filter(l=>!l.road.def.practice);}
+spawnTraffic=((f)=>function(n,o={}){const g=o.filter;return f(n,Object.assign({},o,{filter:(l)=>!l.road.def.practice&&(!g||g(l))}));})(spawnTraffic);
+// 信号の直前に走ったまま現れて止まれない、ということがないように、停止線までの距離で速さを抑える（置いた直後の車が赤信号をこえていた）
+const calmStart=(v)=>{const l=v.lane,n=l&&l.endNode();if(!n||n.kind!=='x')return;const d=stopLineU(l)-v.u-v.L/2;v.v=Math.min(v.v,d>2?Math.sqrt(2*2.2*(d-2)):0);if(d<1)v.place(l,Math.max(2,v.u-(1.5-d)));};
+recycleNear=((f)=>function(v){if(PLAYER&&PLAYER.z>500)return false;const r=f(v);if(r)calmStart(v);return r;})(recycleNear);
+spawnTraffic=((f)=>function(n,o){const k=VEH.length;f(n,o);for(let i=k;i<VEH.length;i++)calmStart(VEH[i]);})(spawnTraffic);
+buildWalkPaths=((f)=>function(){f();for(let i=WALKS.length-1;i>=0;i--)if(WALKS[i].r.def.practice)WALKS.splice(i,1);})(buildWalkPaths);
+// ---- 交通量 ----
+const REAL_DENS=[['low','少なめ',0.5],['mid','ふつう',1],['high','多め（渋滞ぎみ）',1.9]];
+const realDens=()=>{const k=store('dens');return(REAL_DENS.find(d=>d[0]===k)||REAL_DENS[1]);};
+// ---- 1台ごとの追加の動き ----
+// 譲り合い：合図を出して車線を変えたいプレイヤー・発進しようとするバスがいれば、おだやかな運転の車は少し間をあける
+function courtesy(v){if(v.kind!=='car'||v.conn||!v.lane||v.script||v.type==='amb')return null;const p=PLAYER,l=v.lane;let cap=null;
+  if(p&&STAGE.running&&v.aggr<0.62&&(p.blink==='L'||p.blink==='R')&&p.loc&&p.loc.kind==='road'&&p.loc.road===l.road&&J.dir===l.dir&&J.lane&&J.lane!==l&&p.t-(p.blinkStart||0)>1){const nb=J.lane.neighbor(p.blink==='R'?1:-1,J.s);if(nb===l){const d=(J.s-l.sOf(v.u))*l.dir-v.L/2-p.L/2;if(d>5&&d<26&&v.v>2)cap=Math.max(2.5,Math.min(v.v,p.v*0.86+0.6));}}
+  for(const o of VEH){if(o.type!=='bus'||o===v||o.hidden||o.conn||!o.lane||o.lane.road!==l.road||o.lane.dir!==l.dir||!(o.busDepT>0)||v.lane.idx>1)continue;const d=(o.lane.sOf(o.u)-l.sOf(v.u))*l.dir-o.L/2-v.L/2;if(d>-2&&d<24&&(o.lane===l||v.next&&v.next.need))cap=Math.min(cap===null?99:cap,Math.max(0,d*0.25));}
+  return cap;}
+// 緊急車両に譲るときの減速をおだやかにする（元の計算では、目標の速さが急に下がって強いブレーキになる）
+const softAmb=(v)=>AMB&&AMB.active&&v.type!=='amb'&&!v.conn&&!(v.ldGap<8+v.v*1.2);
+updateVeh=((f)=>function(v,dt){const v1=v.v,sa=softAmb(v);f(v,dt);if(sa&&!v.script&&!v.hidden){if(v.lastAcc<-3.4&&v.stopWhy!=='L152'&&v.stopWhy!=='L163'&&v.stopWhy!=='XW')v.lastAcc=-3.4;if(!v.decideOnly&&v.v<v1-3.4*dt&&v.stopWhy!=='L152'&&v.stopWhy!=='L163'&&v.stopWhy!=='XW')v.v=v1-3.4*dt;}})(updateVeh);
+// 救急車：左に寄った自車の横を抜けるあいだは右側の位置を保ち、間が足りなければ手前で待つ（自車が車線の外にいると「前の車」として見えず、寄ってくることがあった）
+updateVeh=((f)=>function(v,dt){const d0=v.d;f(v,dt);if(v.type!=='amb'||!v.active||v.conn||!v.lane||!PLAYER||!STAGE.running)return;const p=PLAYER,q=p.loc,l=v.lane;if(!q||q.kind!=='road'||q.road!==l.road)return;const s=l.sOf(v.u),fw=(q.s-s)*l.dir,lat=(q.t-l.tAt(q.s))*l.dir;if(fw<-(v.L+p.L)/2-1.5||fw>26)return;
+  const need=lat+p.W/2+v.W/2+0.55+Math.abs(Math.sin(wrapA(p.h-v.h)))*p.L/2;if(need<=0)return;const right=(l.road.tRange(s)[1]-l.tAt(s)*l.dir)-v.W/2-0.2;const goal=Math.min(need,l.dir>0?right:99);if(v.d<goal)v.d=Math.min(goal,Math.max(v.d,d0)+(v.v>0.5?0.9:0.25)*dt);
+  const gap=fw-(v.L+p.L)/2;if(v.d<need-0.25&&gap>-1&&gap<v.v*v.v/10+2.5)v.v=Math.max(0,v.v-7*dt);v.pose();})(updateVeh);
+updateVeh=((f)=>function(v,dt){const c=v.decideOnly||v.hidden?null:courtesy(v);if(c===null){f(v,dt);}else{const z=v.slowZone;v.slowZone=z?Math.min(z,Math.max(0.01,c)):Math.max(0.01,c);v.yielding=true;f(v,dt);v.slowZone=z;}if(v.type==='taxi'&&!v.decideOnly)taxiTick(v,dt);})(updateVeh);
+// 駐停車してよい場所か（交差点・曲がり角・横断歩道の前後5m、バス停の前後10m：第44条第1項）。ゲームの車は余裕を見て長めに避ける
+function stopSpotOK(r,s,dir,L,m=0){const a=s-L/2,b=s+L/2;const end=(n,leg,d)=>!n||n.kind!=='x'||d>5+m+(n.xwalk[leg]?n.xwW+1:0);if(!end(r.startNode,r.startLeg,a)||!end(r.endNode,r.endLeg,r.len-b))return false;
+  for(const f of r.feats)if(f.type==='xwalk'&&f.s!==undefined&&b>f.s-(f.w||4)/2-5-m&&a<f.s+(f.w||4)/2+5+m)return false;for(const q of(NET.map&&NET.map.busStops)||[])if(q.road===r&&q.dir===dir&&b>q.s-10-m&&a<q.s+10+m)return false;return true;}
+// タクシー：左端の車線で、止まってよい場所を見つけて客を乗せる・降ろす（左の合図→停車→右の合図→後ろを見て発進）
+function taxiTick(v,dt){if(v.evt||v.script||v.hidden||v.conn||!v.lane||v.lane.idx!==0||v.lc||!STAGE.running)return;v.hailT=(v.hailT===undefined?6+R()*30:v.hailT)-dt;if(v.hailT>0)return;v.hailT=20+R()*40;const l=v.lane,r=l.road;if(!r.walk[l.dir>0?0:1]||r.type!=='ART')return;
+  const su=v.u+Math.max(24,v.v*v.v/3.6+10);const s=l.sOf(su);if(su>l.len-24||!stopSpotOK(r,s,l.dir,v.L,8))return;if(NET.obst.some(o=>Math.hypot(o.x-v.x,o.z-v.z)<70))return;
+  const drop=R()<0.5,ped=PEDS.find(q=>q.mode==='off'&&!q.reserved&&(q.kind==='adult'||q.kind==='suit'));const P=edgePos(r,s,l.dir,-0.9);if(ped){ped.reserved=true;if(!drop){ped.set(P.x,P.z);ped.y=P.y+0.15;ped.mode='script';ped.script=()=>{ped.v=0;};ped.v=0;ped.h=wrapA(r.at(s).h+(l.dir>0?Math.PI/2:-Math.PI/2));ped.show(true);ped.mode='script';}}
+  let ph=0,t=0;v.taxi=drop?'drop':'pick';v.script=(o,h)=>{t+=h;const ld=leaderOnPath(o),rest=su-o.u,off=-(l.w/2-o.W/2-0.12);
+    if(ph===0){const a=Math.min(accIDM(o,l.limit*0.8,ld.gap,ld.vl),idm(o,l.limit*0.8,Math.max(rest,0.05),0,0.3));o.v=Math.max(0,o.v+a*h);if(rest<20)o.d+=clamp(off-o.d,-0.9*h*Math.min(1,o.v/2),0.9*h*Math.min(1,o.v/2));o.brake=a<-0.6||o.v<0.05;if((rest<0.6||t>14)&&o.v<0.25){ph=1;t=0;o.v=0;
+        if(ped){const door={x:o.x-rightV(o.h).x*(o.W/2+0.35),z:o.z-rightV(o.h).z*(o.W/2+0.35)};if(drop){ped.set(door.x,door.z);ped.y=(o.y||0)+0.15;ped.show(true);ped.mode='script';ped.script=(k,d2)=>{if(k.stepTo(P.x-rightV(o.h).x*1.4,P.z-rightV(o.h).z*1.4,1.1,d2)){k.show(false);k.reserved=false;}};}else ped.script=(k,d2)=>{if(k.stepTo(door.x,door.z,1.1,d2)){k.show(false);k.reserved=false;}};}}}
+    else if(ph===1){o.v=0;o.brake=true;if(t>9){ph=2;t=0;}}
+    else{let clear=true;for(const e of l.agents){if(e.o===o)continue;const g=o.u-e.u-o.L/2-(e.o.L||4)/2;if(e.u<o.u&&g<Math.max(6,(e.vv!==undefined?e.vv:e.o.v)*3))clear=false;}if(t<3||(!clear&&t<20)){o.v=0;o.brake=t<2.5;}else{o.v=Math.max(0,o.v+Math.min(1.2,accIDM(o,8,ld.gap,ld.vl))*h);o.d+=clamp(-o.d,-0.5*h,0.5*h);o.brake=false;if(Math.abs(o.d)<0.03||l.len-o.u<14){o.script=null;o.taxi=null;if(ped&&ped.reserved){ped.show(false);ped.reserved=false;}}}}
+    o.u+=o.v*h;if(o.u>=l.len-1){o.u=l.len-1;o.v=0;o.script=null;}o.pose();const bl=(performance.now()%800)<400;setCarLights(o.m,{brake:o.brake,turnL:ph<2,turnR:ph===1||ph===2,blink:bl,head:ENV.dark||wetRoad()});o.blink=ph===0?'L':ph===1?'H':'R';};}
+// バス停で待つ人：バスが止まったら乗る
+let busPax=[];
+function busPaxInit(){busPax=[];const b=(NET.map.busStops||[])[0];if(!b)return;for(let i=0;i<3;i++){const p=new Ped(pick(['suit','student','old','adult']));p.reserved=true;const P=edgePos(b.road,b.s-b.dir*(1.2+i*0.75),b.dir,-1.25);p.set(P.x,P.z,wrapA(b.road.at(b.s).h+(b.dir>0?Math.PI/2:-Math.PI/2)));p.y=P.y+0.15;p.show(true);p.mode='script';p.v=0;p.script=(k,dt)=>{const o=VEH.find(v=>v.type==='bus'&&v.busPh===2&&Math.hypot(v.x-k.x,v.z-k.z)<14);if(!o){k.v=0;return;}k.bt=(k.bt||0)+dt;if(k.bt<0.6+i*0.9){k.v=0;return;}const rt=rightV(o.h),f=fwd(o.h);if(k.stepTo(o.x-rt.x*(o.W/2+0.3)+f.x*3.2,o.z-rt.z*(o.W/2+0.3)+f.z*3.2,1.0,dt))k.show(false);};PEDS.push(p);busPax.push(p);}}
+// ---- 歩行者：高齢者・通学中の児童・観光客 ----
+PEDKIND.tourist={h:1.7,tops:[0xd9772b,0x2f8fb0,0xd8c24a,0xc94f5a,0x4d9a6a],bottoms:[0xb9a98a,0x6f7f8c,0x3f4a55],sack:0x37607a,case:0x8a2f3a};
+initPedVariants=((f)=>function(){f();const r=rng(131),K=PEDKIND.tourist;for(let i=0;i<3;i++){const top=pick(K.tops,r),bottom=pick(K.bottoms,r);const k0=K.case;if(i===2)K.case=0;const bg=pedGeo('tourist',top,bottom,pick([0xb08a55,0x3a2a1c,0x7a5a3a],r)),lg=legGeo('tourist',bottom);K.case=k0;const cap=24;const bodyIM=new THREE.InstancedMesh(bg,MAT.model,cap),legIM=new THREE.InstancedMesh(lg,MAT.model,cap*2);bodyIM.count=legIM.count=0;bodyIM.castShadow=legIM.castShadow=true;bodyIM.frustumCulled=legIM.frustumCulled=false;scene.add(bodyIM);scene.add(legIM);PEDVAR.push({kind:'tourist',bodyIM,legIM,cap,list:[]});}})(initPedVariants);
+spawnPeds=((f)=>function(n,o={}){f(Math.max(0,n-16),o);if(n<30||!WALKS.length)return;
+  const add=(kind,w,s,dir,spd)=>{const P=w.r.pt(s,w.t(s));const p=new Ped(kind);p.set(P.x,P.z);p.y=P.y+0.15;p.mode='walk';p.w=w;p.ws=s;p.dirW=dir;p.onWalk=true;if(spd)p.spd=spd;p.show(true);PEDS.push(p);return p;};const W=WALKS.filter(w=>!w.res&&w.b-w.a>60);if(!W.length)return;
+  for(let g=0;g<2;g++){const w=pick(W),s=w.a+12+R()*(w.b-w.a-24),d=R()<0.5?1:-1;add('adult',w,s,d,1.0);for(let i=1;i<5;i++)add('kid',w,clamp(s-d*i*1.15,w.a,w.b),d,1.0);}// 通学の列（大人1人と児童4人）
+  for(let g=0;g<3;g++){const w=pick(W),s=w.a+R()*(w.b-w.a),d=R()<0.5?1:-1;add('tourist',w,s,d,0.85);add('tourist',w,clamp(s-d*1.0,w.a,w.b),d,0.85);}})(spawnPeds);
+spawnCrosser=((f)=>function(X,from,kind){return f(X,from,kind==='adult'&&R()<0.3?'tourist':kind);})(spawnCrosser);
+// ---- 救急車が来たら止まる・タクシーの停車などの状態をまとめて数える（確認用） ----
+REAL.traffic=()=>({taxi:VEH.filter(v=>v.taxi).length,bus:VEH.filter(v=>v.busPh>0).length,yielding:VEH.filter(v=>v.yielding).length});
+
+// ===== src/real/96_hazard.js : 危険予測のできごと（9種類）・乱数シード・練習の教習 =====
+// 公平さ：相手が動き出すのは「制限速度以内で走っていて、気づいてから 1.2 秒でブレーキを踏めば手前で止まれる距離」が残っているときだけ。残っていなければ出てこない
+const HZ={seed:0,rng:Math.random,cur:[],log:[],react:1.2};
+const hr=()=>HZ.rng();const hpick=(a)=>a[Math.floor(hr()*a.length)%a.length];const hrange=(a,b)=>a+(b-a)*hr();
+const hzDec=()=>wetRoad()?3.6:5.5;// 見込む減速度（m/s²）。タイヤが出せる力の7割ほど
+const hzNeed=(v)=>v*HZ.react+v*v/(2*hzDec())+1.5;
+const hzV=()=>Math.min(Math.max(0,PLAYER.v),J.limit.v/KMH);// 制限速度をこえている分は見込まない
+// 見えた（動き出した）瞬間の記録：公平さの確認と、反応の評価に使う
+function hzReveal(e,d){const v=hzV();e.rv={t:J.t,d,v:PLAYER.v,need:hzNeed(v),ok:d>=hzNeed(v)-0.6};e.minGap=99;e.minTTC=99;e.react=PLAYER.v<J.limit.v/KMH*0.5?0:null;/* すでに制限速度の半分より遅ければ「先に減速していた」 */HZ.log.push({k:e.k,d:+d.toFixed(1),need:+e.rv.need.toFixed(1),v:+(PLAYER.v*KMH).toFixed(0),ok:e.rv.ok});danger();}
+function hzWatch(e,o,dt){const p=PLAYER;if(!e.rv||e.state==='done')return;if(e.react===null&&(INPUT.brk>0.08||(INPUT.acc<0.03&&p.v<e.rv.v-0.25)))e.react=J.t-e.rv.t;if(e.react===null&&p.v<0.5)e.react=0;
+  if(o){const g=distToOBB(p,o.x,o.z)-(o.R||(o.W||1.6)/2);if(p.v>1)e.minGap=Math.min(e.minGap,g);const f=fwd(p.h),dx=o.x-p.x,dz=o.z-p.z;const fw=dx*f.x+dz*f.z-p.L/2,lt=Math.abs(dx*f.z-dz*f.x);if(fw>0&&lt<p.W/2+1.1&&p.v>0.5)e.minTTC=Math.min(e.minTTC,fw/p.v);}}
+const hzOK=(e,ok=true)=>{if(e.state==='done')return;e.state='done';e.ok=ok&&!STAGE.over;e.tDone=J.t;if(e.ok){GOOD['hz_'+e.k]=HAZ[e.k].good;praise('hz_'+e.k);}};
+const HAZ={
+  parkedPed:{name:'駐車車両の陰からの歩行者',where:'road',good:'駐車車両の陰から出てきた人に対応した',tip:'止まっている車の前後は死角です。人が出てくるかもしれないと考え、速度を落とし、間隔をあけて通ります。',
+    place(c){const type=hpick(['van','truck','van','suv']);const s=c.s+c.dir*hrange(-8,8);const car=parkCar(c.r,s,c.dir,type,{inset:0.25,hazard:hr()<0.5});const kind=hpick(['adult','suit','old','kid','tourist']);const ped=new Ped(kind);PEDS.push(ped);ped.reserved=true;ped.mode='script';ped.script=()=>{ped.v=0;};
+      const cs=s+c.dir*(car.L/2+0.95),k=hrange(1.0,1.3),spd=kind==='old'?1.5:kind==='kid'?2.3:1.95,far=car.W+0.25+hrange(1.3,1.9);let inset=car.W-0.35;const put=()=>{const P=edgePos(c.r,cs,c.dir,inset);ped.x=P.x;ped.z=P.z;ped.y=P.y;};put();ped.h=wrapA(edgePos(c.r,cs,c.dir,0).h+Math.PI/2);ped.show(true);ped.mode='script';let hold=0;
+      return evAdd({k:'parkedPed',ph:0,ped,update(dt){const d0=distOnRoad(c.r,cs,c.dir),d=d0===null?null:d0-PLAYER.L/2;hzWatch(this,ped,dt);
+          if(this.ph===0&&d!==null){const nd=hzNeed(hzV());if(d>0&&PLAYER.v>1.4&&d<=nd*k+1.5){if(d>=nd){this.ph=1;hzReveal(this,d);}}if(d<-6)hzOK(this,true);}
+          else if(this.ph===1){danger();inset+=spd*dt;put();ped.v=spd;if(inset>=far){this.ph=2;}}
+          else if(this.ph===2){ped.v=0;danger();hold+=dt;if(hold>1.3){this.ph=3;ped.h=wrapA(ped.h+Math.PI);}}
+          else if(this.ph===3){danger();inset-=1.7*dt;put();ped.v=1.7;if(inset<=-0.45){this.ph=4;ped.v=0;ped.h=wrapA(ped.h+Math.PI);ped.onWalk=true;hzOK(this);}}},cleanup(){removeObstacle(car);ped.show(false);ped.reserved=false;}});}},
+  rightMoto:{name:'右折時の対向バイク',where:'node',turn:'R',good:'右折のとき、対向車の陰から来たバイクを先に通した',tip:'右折を待つ対向車の後ろは見えません。バイクが直進してくるかもしれないと考え、見えるまで待ちます。バイクは小さく、遠く・遅く見えがちです。',
+    place(c){const n=c.n,opp=OPP[c.leg],eo=n.legs[opp];if(!eo)return null;const r=eo.road,dir=eo.end==='end'?1:-1,ls=r.lanes(dir);const cR=NET.conns.find(q=>q.node===n&&q.from.road===r&&q.turn==='R');const cars=[];
+      if(cR){const v=new Veh('car',hpick(['truck','van','suv','bus']));v.evt=true;VEH.push(v);v.place(cR.from,cR.from.len-0.5);v.conn=cR;v.cu=Math.max(0.5,rightWaitS(cR)-v.L/2-0.6);v.d=0;v.pose();v.script=(o)=>{o.v=0;const bl=(performance.now()%800)<400;setCarLights(o.m,{brake:true,turnR:true,blink:bl,head:ENV.dark||wetRoad()});};cars.push(v);}
+      const m=new Veh('moto','moto');m.evt=true;m.forceTurn='S';m.vpref=1.0;m.noLC=true;const ml=ls[0],mv=hrange(9,11.5),md=hrange(44,58);let run=false;
+      return evAdd({k:'rightMoto',ph:0,m,cars,update(dt){const A=J.A,mine=A&&A.n===n&&A.L===c.leg,p=PLAYER;const sg=SIGS.get(n.k);if(run)hzWatch(this,m,dt);
+          if(this.ph===0&&mine&&A.dLine<46&&A.dLine>12&&sg&&sg.stateFor(c.leg)!=='G')sg.setPhase(grpOf(c.leg),'G',1.5);
+          if(this.ph===0&&((mine&&A.dEdge<11)||(J.N&&J.N.n===n))&&(!J.N||Math.abs(wrapA(p.h-J.N.h0))<0.35)){if(sg&&sg.stateFor(opp)!=='G')return;this.ph=1;run=true;m.place(ml,Math.max(2,ml.len-md));m.v=mv;VEH.push(m);if(sg&&sg.remain()<9)sg.t=Math.max(0,sg.cur[2]-9);const tm=(ml.len-m.u+8)/mv;HZ.log.push({k:'rightMoto',d:+(tm*mv).toFixed(1),need:+(3.5*mv).toFixed(1),v:+(p.v*KMH).toFixed(0),ok:tm>=3.5});this.rv={t:J.t,d:tm*mv,v:p.v,need:3.5*mv,ok:tm>=3.5};this.minGap=99;this.minTTC=99;this.react=p.v<2.5?0:null;danger();}
+          if(this.ph===1){danger();const f=fwd(m.h);const past=(p.x-m.x)*f.x+(p.z-m.z)*f.z<-4||m.hidden;if(past){this.ph=2;this.t2=0;cars.forEach(v=>v.script=null);hzOK(this,!J.log.some(l=>l.id==='yield37'));}}},cleanup(){m.remove();cars.forEach(v=>v.remove());}});}},
+  leftBike:{name:'左折時の自転車',where:'node',turn:'L',good:'左折の前に、左後ろの自転車を先に通した',tip:'左折の前は、左の合図を30m手前から出し、左に寄せて、ミラーと目で左後ろを確かめます。横に並んだ自転車は先に行かせます。',
+    place(c){const n=c.n,back=hrange(9,16),bv=hrange(4.6,6.2);const b=new Veh('bike','bike');b.evt=true;b.forceTurn='S';b.vpref=bv;let on=false;
+      return evAdd({k:'leftBike',ph:0,b,update(dt){const A=J.A,mine=A&&A.n===n&&A.L===c.leg,p=PLAYER;const sg=SIGS.get(n.k);if(on)hzWatch(this,b,dt);if(mine&&A.dLine<50&&A.dLine>14&&sg&&sg.stateFor(c.leg)!=='G')sg.setPhase(grpOf(c.leg),'G',1);
+          if(!on&&mine&&A.dEdge<46&&A.dEdge>24&&p.v<9.5){on=true;const l=A.road.lanes(A.dir)[0],u=l.uOf(p.loc.s);b.place(l,Math.max(1,u-back));b.v=bv;VEH.push(b);hzReveal(this,back);const e=HZ.log[HZ.log.length-1];e.ok=true;this.rv.ok=true;e.need=0;/* 左後ろから来る。3秒以上ミラーに映る */this.rv.need=0;}
+          if(on&&this.state!=='done'){danger();const f=fwd(b.h),ah=(b.x-p.x)*f.x+(b.z-p.z)*f.z;if(b.hidden||ah>p.L/2+2.5||(J.A&&J.A.n!==n&&!J.N))hzOK(this,!J.log.some(l=>l.id==='near'&&J.t-l.t<6));}},cleanup(){b.remove();}});}},
+  xwalkPed:{rl:2.5,name:'横断歩道で待つ歩行者',where:'xwalk',good:'信号のない横断歩道で、待っている人のために止まった',tip:'信号のない横断歩道に渡ろうとする人がいれば、手前で一時停止します（第38条第1項）。いないとはっきりしないときは、止まれる速度で近づきます。',
+    place(c){const X=c.X,kind=hpick(['old','kid','adult','tourist']),from=hr()<0.5?0:1;X.lock=true;let w=null;return evAdd({k:'xwalkPed',ph:0,X,update(dt){const p=PLAYER,dd=Math.hypot((X.a.x+X.b.x)/2-p.x,(X.a.z+X.b.z)/2-p.z)-p.L/2;if(this.ph===0&&dd<Math.max(52,hzNeed(hzV())*1.6)){this.ph=1;w=spawnCrosser(X,from,kind);if(w){w.waitT=1.0;w.reserved=true;if(kind==='kid'){const q=spawnCrosser(X,from,'kid');if(q)q.waitT=0.6;}}hzReveal(this,dd-2);this.ped=w;}
+          if(this.ph===1){hzWatch(this,null,dt);if(!X.peds.length){this.ph=2;X.lock=false;hzOK(this,!J.log.some(l=>l.id==='ped'));}else if(dd>0&&J.xwIn.has(X)&&p.v>2)hzOK(this,false);}},cleanup(){X.lock=false;if(w)w.reserved=false;}});}},
+  suddenStop:{name:'突然停止する前方車両',where:'road',good:'前の車の急な停止に、車間距離をとって対応した',tip:'前の車はいつ止まるか分かりません。止まれるだけの車間距離をとり、2〜3台先まで見て、早めにアクセルを戻します。',
+    place(c){const v=new Veh('car',hpick(['compact','taxi','kei','sedan']));v.evt=true;const l=c.r.lanes(c.dir)[0];let ph=-1,t=0;const wait=hrange(2,6),dec=hrange(5.0,6.2);const e=evAdd({k:'suddenStop',ph:0,v,update(dt){const p=PLAYER;
+          if(ph===-1){const ln=(p.lanesNow&&p.lanesNow.find(x=>x.kind==='main'&&x.road===c.r))||null;if(!ln)return;const u=ln.uOf(p.loc.s);if(p.v<3||ln.len-u<62)return;const at=u+Math.max(20,p.v*2.2+6)+(wetRoad()?9:0);if(ln.agents.some(q=>q.o!==p&&q.u>u&&q.u<at+9)){return;}v.place(ln,at);v.v=p.v;VEH.push(v);ph=0;t=0;return;}
+          if(ph>0)hzWatch(e,v,dt);},cleanup(){v.remove();}});
+      v.script=(o,dt)=>{t+=dt;const p=PLAYER,gap=Math.hypot(o.x-p.x,o.z-p.z)-p.L/2-o.L/2;const vl=c.r.speedLimit().v/KMH*0.8;
+        if(ph===0){const a=clamp((vl-o.v)*0.8,-1.2,gap>34?0:1.4);o.v=Math.max(0,o.v+a*dt);const vv=Math.min(p.v,c.r.speedLimit().v/KMH),need=vv*HZ.react+Math.max(0,vv*vv/(2*hzDec())-o.v*o.v/(2*dec))+2,rest=o.lane.len-o.u;if(t>wait&&gap>=need&&gap<need+22&&p.v>4&&rest>14){ph=1;t=0;hzReveal(e,gap);const q=HZ.log[HZ.log.length-1];q.need=+need.toFixed(1);q.ok=true;e.rv.ok=true;e.rv.need=need;}else if(rest<13){o.script=null;e.state='done';e.ok=true;e.skip=true;}}
+        else if(ph===1){danger();o.v=Math.max(0,o.v-dec*dt);if(o.v===0){ph=2;t=0;}}else if(ph===2){if(t>2.6){hzOK(e,!J.log.some(q=>q.id==='tail'&&J.t-q.t<8));o.script=null;}}
+        o.brake=ph>=1;o.u+=o.v*dt;if(o.u>=o.lane.len){o.u=o.lane.len-0.05;o.script=null;}o.pose();setCarLights(o.m,{brake:o.brake,head:ENV.dark||wetRoad()});};return e;}},
+  jamAhead:{rl:5,name:'交差点の先の渋滞',where:'node',turn:'S',good:'前が詰まっている交差点に入らずに待った',tip:'青信号でも、交差点の先に自分の車が入る場所がなければ、停止線の手前で待ちます（第50条第1項）。',
+    place(c){const n=c.n,L2=OPP[c.leg],eo=n.legs[L2];if(!eo)return null;const r=eo.road,dir=eo.end==='start'?1:-1,cars=[];const x0=(n.xwalk[L2]?n.xwW:0)+hrange(0.6,1.8);
+      for(const l of r.lanes(dir))for(let i=0;i<4;i++){const v=new Veh('car',hpick(['kei','compact','sedan','van','taxi','suv']));v.evt=true;const u=x0+v.L/2+i*6.6+hr()*0.7;if(u>l.len-10)break;v.place(l,u);v.v=0;v.script=(o)=>{o.v=0;setCarLights(o.m,{brake:true,head:ENV.dark||wetRoad()});};VEH.push(v);cars.push(v);}
+      let wait=0,tin=0;const hold=hrange(4,7);return evAdd({k:'jamAhead',ph:0,cars,update(dt){const A=J.A,p=PLAYER,mine=A&&A.n===n&&A.L===c.leg,sg=SIGS.get(n.k);
+          if(this.ph<2&&mine&&A.dLine<50&&A.dLine>3&&sg&&(sg.stateFor(c.leg)!=='G'||sg.remain()<4)&&A.dLine>8)sg.setPhase(grpOf(c.leg),'G',1);
+          if(this.ph===0&&mine&&A.dLine<58){this.ph=1;hzReveal(this,A.dLine);}
+          if(this.ph===1){if(this.react===null&&(INPUT.brk>0.08||p.v<1))this.react=J.t-this.rv.t;if(mine&&p.v<0.3&&A.dLine>-0.5&&A.dLine<16)wait+=dt;if(J.N&&J.N.n===n&&p.v<0.4){tin+=dt;if(tin>1.2){violate('box50','前が詰まっているのに交差点へ入り、中で止まりました。',30);rel(this,false);}}if(wait>hold)rel(this,true);}
+          function rel(e,ok){e.ph=2;cars.forEach((v,i)=>{v.script=null;v.aggr=0.9;});hzOK(e,ok);}},cleanup(){cars.forEach(v=>v.remove());}});}},
+  blindX:{name:'見通しの悪い交差点',where:'blind',good:'見通しの悪い交差点を徐行して、横から来た車・自転車に対応した',tip:'左右が見えない信号のない交差点では徐行します（第42条第1号）。止まれる速さで少しずつ進み、カーブミラーと目の両方で確かめます。',
+    place(c){const n=c.n,side=hr()<0.5?'L':'R',kind=hpick(['bike','bike','car']);const h0=legHeading[c.leg],h=wrapA(h0+(side==='L'?Math.PI/2:-Math.PI/2)),f=fwd(h),rt=rightV(h);const v=new Veh(kind==='bike'?'bike':'car',kind==='bike'?'bike':hpick(['kei','compact']));v.evt=true;v.offLane=true;const spd=kind==='bike'?hrange(3.6,4.6):hrange(4.2,5.6),off=kind==='bike'?-1.6:-1.15;let u=-(n.hx+v.L/2+hrange(7,9.5)),go=0;const pose=()=>{v.x=n.x+f.x*u+rt.x*off;v.z=n.z+f.z*u+rt.z*off;v.h=h;v.y=0;v.m.grp.position.set(v.x,0,v.z);v.m.grp.rotation.y=-h;};pose();v.hidden=false;VEH.push(v);
+      const e=evAdd({k:'blindX',ph:0,v,side,update(dt){const p=PLAYER,A=J.A,mine=A&&A.n===n&&A.L===c.leg;if(go)hzWatch(this,v,dt);if(!go&&mine&&A.dEdge<9.5&&A.dEdge>=hzNeed(Math.min(p.v,10/KMH))-0.8){go=1;hzReveal(this,A.dEdge);const q=HZ.log[HZ.log.length-1];this.rv.need=hzNeed(Math.min(p.v,10/KMH));q.need=+this.rv.need.toFixed(1);q.ok=this.rv.ok=A.dEdge>=this.rv.need-1;}
+          else if(!go&&J.N&&J.N.n===n){this.ph=9;}
+          if(this.ph===9&&!J.N){hzOK(this,!J.log.some(q=>q.id==='blind'));}
+          if(go&&u>n.hx+3)hzOK(this,!J.log.some(q=>q.id==='blind'||q.id==='leftPri'));},cleanup(){v.remove();}});
+      v.script=(o,dt)=>{const p=PLAYER;const inX=inNode(n,p.x,p.z,0.8);const ahead=u<-(n.hx-0.6);const tgt=!go?0:(inX&&ahead)?0:spd;const dv=clamp(tgt-o.v,-5*dt,2.6*dt);o.v=Math.max(0,o.v+dv);if(go&&go<2&&o.v<2){o.v=Math.max(o.v,2);go=2;}u+=o.v*dt;pose();if(o.kind==='car')setCarLights(o.m,{brake:tgt===0,head:ENV.dark||wetRoad()});if(u>60){o.v=0;}};return e;}},
+  ambulance:{rl:5,name:'救急車の接近',where:'road',good:'救急車に安全に進路を譲った',tip:'サイレンが聞こえたら、どこから来るかを確かめ、交差点を避けて左に寄り、一時停止します（交差点の付近でなければ、左に寄って進路を譲ります。第40条）。',
+    place(){const wait=hrange(3,7);let t=0,a=null;return evAdd({k:'ambulance',ph:0,update(dt){const p=PLAYER;if(this.ph===0){if(p.v>2)t+=dt;if(t>wait&&J.A&&J.A.dEdge>70){a=evAmbulance();if(a){this.ph=1;this.rv={t:J.t,d:110,v:p.v,need:0,ok:true};this.react=null;this.minGap=99;this.minTTC=99;HZ.log.push({k:'ambulance',d:110,need:0,v:+(p.v*KMH).toFixed(0),ok:true});}}}
+          else if(this.ph===1){if(this.react===null&&(p.blink==='L'||INPUT.brk>0.05))this.react=J.t-this.rv.t;if(a.passed||a.done){this.ph=2;hzOK(this,!J.log.some(q=>q.id==='emerg'));}}},cleanup(){}});}},
+  roadwork:{rl:4,name:'前方の道路工事',where:'road',good:'工事で狭くなった所を、早めの合図と確認で安全に通った',tip:'工事の看板が見えたら速度を落とし、3秒前に合図を出して、右後ろを確かめてから早めに車線を移ります。作業員が出てくることもあります。',
+    place(c){const s0=c.s,L=hrange(20,30),dir=c.dir,r=c.r,objs=[];const g=new THREE.Group();scene.add(g);const box=(s,ins,w,h,l,col,y=0,ry=0)=>{const P=edgePos(r,s,dir,ins);const m=new THREE.Mesh(GEO.box,lambert(col));m.scale.set(w,h,l);m.position.set(P.x,P.y+y+h/2,P.z);m.rotation.y=-P.h+ry;m.castShadow=true;g.add(m);return m;};
+      const cone=(s,ins)=>{const P=edgePos(r,s,dir,ins);const k=GEO.cone||(GEO.cone=new THREE.ConeGeometry(1,1,14));const m=new THREE.Mesh(k,lambert(0xe2511c));m.scale.set(0.15,0.7,0.15);m.position.set(P.x,P.y+0.38,P.z);m.castShadow=true;g.add(m);const b=new THREE.Mesh(GEO.box,lambert(0x202224));b.scale.set(0.38,0.05,0.38);b.position.set(P.x,P.y+0.03,P.z);b.rotation.y=-P.h;g.add(b);const w=new THREE.Mesh(k,lambert(0xf4f4f0));w.scale.set(0.105,0.16,0.105);w.position.set(P.x,P.y+0.46,P.z);g.add(w);};
+      const W=2.7;for(let i=0;i<=5;i++)cone(s0-dir*(2+i*3.2),W*(1-i/5.5));for(let u=0;u<=L;u+=3)cone(s0+dir*u,W);for(let u=4;u<L-3;u+=2.2){box(s0+dir*u,W-0.35,0.05,0.8,1.9,(u/2.2|0)%2?0xf2b21a:0xf4f4f0,0.15);}
+      box(s0+dir*(L*0.62),1.25,1.7,1.0,3.6,0xe7b321,0.45);box(s0+dir*(L*0.62-1.1),1.25,1.5,1.0,1.3,0x2a2d30,1.45);box(s0+dir*(L*0.62+2.6),1.25,0.3,2.3,0.3,0xe7b321,1.0);// 小型の建設機械（形は簡略）
+      // 看板（柄は独自）：約50m手前・約25m手前・工事の先頭
+      const tex=(t,sub)=>{const cv=cvs(256,320),x=cv.getContext('2d');x.fillStyle='#f3f1ea';x.fillRect(0,0,256,320);x.fillStyle='#15316e';x.fillRect(0,0,256,70);txt(x,'ご協力ください',128,36,28,'#fff',FONT_JP,'center','bold');txtFit(x,t,128,150,64,236,'#c5261d',FONT_JP,'center','bold');txtFit(x,sub,128,240,40,236,'#15316e',FONT_JP,'center','bold');return texFrom(cv);};
+      const sign=(s,t,sub)=>{const P=edgePos(r,s,dir,0.35);const m=new THREE.Mesh(new THREE.PlaneGeometry(0.9,1.12),new THREE.MeshLambertMaterial({map:tex(t,sub),side:THREE.DoubleSide}));m.position.set(P.x,P.y+0.72,P.z);m.rotation.y=-P.h;g.add(m);};sign(s0-dir*52,'道路工事中','この先 50m');sign(s0-dir*30,'左車線','通行できません');sign(s0-dir*18.5,'右へ','寄ってください');
+      const add=(s,ins,l,w,lab,ry=0)=>{const P=edgePos(r,s,dir,ins);const l0=r.lanes(dir)[0];const o={x:P.x,z:P.z,y:P.y,h:wrapA(P.h+ry),L:l,W:w,model:{grp:new THREE.Group()},label:lab,dLane:(P.t-l0.tC)*dir,road:r,s,dir,work:true};NET.obst.push(o);objs.push(o);};add(s0+dir*L/2,W/2,L,W-0.1,'工事の区画に接触しました。');add(s0-dir*8,W*0.30,12,W*0.6,'工事の区画に接触しました。');
+      const ps=[];for(let i=0;i<2;i++){const p=new Ped('adult');p.reserved=true;PEDS.push(p);const P=edgePos(r,s0+dir*(L*0.25+i*5),dir,1.0+i*0.6);p.set(P.x,P.z,wrapA(P.h+Math.PI*(i?0.5:0.9)));p.y=P.y;p.onWalk=true;p.show(true);p.onWalk=true;p.mode='script';p.v=0;p.script=()=>{p.v=0;};ps.push(p);}
+      return evAdd({k:'roadwork',ph:0,s0,update(){const d=distOnRoad(r,s0,dir);if(d===null)return;if(this.ph===0&&d<62&&d>0){this.ph=1;hzReveal(this,d-PLAYER.L/2-16);}if(this.ph===1){if(this.react===null&&(PLAYER.blink==='R'||(J.lane&&J.lane.idx>0)))this.react=J.t-this.rv.t;if(d<-L-3){this.ph=2;hzOK(this,!J.log.some(q=>['laneBlink','cutIn'].includes(q.id)&&J.t-q.t<20));}}},cleanup(){for(const o of objs){const i=NET.obst.indexOf(o);if(i>=0)NET.obst.splice(i,1);}scene.remove(g);g.traverse(m=>{if(m.material){if(m.material.map)m.material.map.dispose();m.material.dispose();}});ps.forEach(p=>{p.show(false);p.reserved=false;});}});}},
+};
+function hzPlace(k,c){const e=HAZ[k].place(c);if(e){e.k=k;HZ.cur.push(e);STAGE.lessonHint=HAZ[k].tip;}return e;}
+const roadCtx=(name,x,z,toward,ds=0)=>{const q=sjPose(name,x,z,toward);return{r:q.road,dir:q.dir,s:q.s+q.dir*ds};};
+const nodeCtx=(x,z,leg)=>({n:sjNodeAt(x,z),leg});
+// ---- 乱数シード：同じ番号なら、できごとの種類・位置・時機、はじめの車・人の配置、信号の位置が同じになる ----
+const sig0=new Map();
+loadMap=((f)=>function(id){f(id);if(NET.map&&NET.map.id==='real'){if(!sig0.size)for(const[k,s]of SIGS)sig0.set(k,[s.i,s.t]);}})(loadMap);
+startStage=((f)=>function(i){const ext=window.__seed;const sd=ext!==undefined?ext:(REAL.nextSeed||1+Math.floor(Math.random()*9999));REAL.nextSeed=null;REAL.seed=sd;HZ.seed=sd;HZ.rng=rng(sd*7919+17);HZ.cur=[];HZ.log=[];for(const[k,q]of sig0){const s=SIGS.get(k);if(s){s.i=q[0];s.t=q[1];s.hold=0;}}
+  const s=STAGES[i],d=realDens(),T=s.traffic0||(s.traffic0=s.traffic||MAPS.real.traffic);s.traffic=Object.assign({},T,{n:s.fixTraffic?T.n:Math.round((T.n||0)*d[2])});if(s.envSel!==false){const e=REAL.env||'day';s.env=e;s.envLabel=(REAL_ENV.find(q=>q[0]===e)||REAL_ENV[0])[1];}
+  TRAFFIC.recT=0;window.__seed=sd;try{f(i);}finally{if(ext===undefined)delete window.__seed;else window.__seed=ext;}REV.start();})(startStage);
+// ---- 教習 ----
+const drillEnd=(dist=22)=>{const e=HZ.cur[0];if(!e||STAGE.over)return;if(e.state!=='done'){if(PLAYER.odo>280||STAGE.time>150){STAGE.lessonHint=null;finishStage({off:true});}return;}/* 道を外れた・止まったまま：そこで終わる */if(e.o0===undefined){e.o0=PLAYER.odo;e.t0=STAGE.time;}if((PLAYER.odo-e.o0>dist&&!J.N)||STAGE.time-e.t0>16)finishStage({});};
+const navSay=(k,t,d=null)=>()=>{setNav(k,d,t);return true;};
+const HDRILL=[
+  {k:'parkedPed',start:()=>sjStart('東通り',-540,-200,'S'),ctx:()=>roadCtx('東通り',-526,-125,'S'),nav:['S','東通りを南へ。左側に止まっている車に注意']},
+  {k:'rightMoto',start:()=>sjStart('北通り',-645,-213,'E'),ctx:()=>nodeCtx(-551,-228,'W'),goal:()=>sjGoal('東通り',-520,-95,'S'),blink:'R'},
+  {k:'leftBike',start:()=>sjStart('東通り',-540,-200,'S'),ctx:()=>nodeCtx(-509,-43,'N'),goal:()=>sjGoal('中央通り',-425,-58,'E')},
+  {k:'xwalkPed',start:()=>sjStart('東京都道新宿副都心八号線',-300,-264,'S'),ctx:()=>({X:XWALKS.find(X=>X.node&&X.node===sjNodeAt(-337,-218)&&X.L==='N')}),nav:['S','この先の横断歩道に注意']},
+  {k:'suddenStop',start:()=>sjStart('東通り',-425,330,'N'),ctx:()=>roadCtx('東通り',-440,270,'N'),nav:['S','前の車について走りましょう']},
+  {k:'jamAhead',start:()=>sjStart('東通り',-540,-200,'S'),ctx:()=>nodeCtx(-509,-43,'N'),goal:()=>sjGoal('東通り',-484,95,'S')},
+  {k:'blindX',start:()=>practicePose('prxS',6,1),ctx:()=>({n:NET.nodeById.px,leg:'S'}),nav:['S','この先の交差点を直進（信号なし）'],practice:1},
+  {k:'ambulance',start:()=>sjStart('東通り',-425,330,'N'),ctx:()=>({}),nav:['S','東通りを北へ']},
+  {k:'roadwork',start:()=>sjStart('東通り',-425,330,'N'),ctx:()=>roadCtx('東通り',-447,248,'N'),nav:['S','この先の工事に注意']}];
+function practicePose(id,s,dir){const r=NET.byId[id],P=edgePos(r,s,dir,PLAYER.W/2+(r.type==='RES'?0.35:0.5));return{x:P.x,z:P.z,y:P.y,h:P.h};}
+for(const[i,d]of HDRILL.entries()){const H=HAZ[d.k];STAGES.push({id:'h'+(i+1),cat:'haz',map:'real',hz:d.k,name:H.name,desc:d.practice?'練習コース（架空の道）':'西新宿の道',env:'day',envLabel:'昼・晴れ',autoReady:true,startRules:false,fixTraffic:true,
+  intro:'この場面だけを、くり返し練習します。位置・時機・相手の種類は、シード番号で決まります。結果の画面から、同じ番号でもう一度走れます。',points:[H.tip,'相手が動き出すのは、制限速度以内で走り、気づいてすぐにブレーキを踏めば止まれる距離があるときだけです'],
+  traffic:d.practice?{n:0,bikes:0,peds:0}:{n:['jamAhead','rightMoto','leftBike'].includes(d.k)?4:6,bikes:0,peds:40,mix:MAPS.real.traffic.mix},startPose:d.start,goalPose:d.goal||(()=>null),way:[],
+  setup(){if(!d.practice)busPaxInit();if(d.nav)STAGE.navFn=navSay(...d.nav);const c=d.ctx();hzPlace(d.k,c);PLAYER.pbrake=false;STAGE.tick=()=>{if(AUTO.on)autoTune();drillEnd(d.goal?14:22);};}});}
+// 決められたコースの中に、シードで選んだできごとを3つ入れる
+STAGES.push({id:'r5',cat:'real',map:'real',name:'危険予測コース',desc:'約600mのコースで、何が起きるか分からない（できごと3つ）',env:'day',envLabel:'昼・晴れ',autoReady:true,intro:'北通り→東通り→ふれあい通り。途中で、危険な場面が3つ起きます。どこで何が起きるかはシード番号で変わります。',points:['「〜かもしれない」と考えて、早めにアクセルを戻す','同じシード番号なら、同じ場面を何度でも練習できる'],
+  startPose:()=>sjStart('北通り',-645,-213,'E'),goalPose:()=>sjGoal('ふれあい通り',-556,154,'W'),way:[],
+  setup(){busPaxInit();sjWay([-551,-228],[-478,140]);const slots=[()=>['rightMoto',nodeCtx(-551,-228,'W')],()=>{const k=hpick(['parkedPed','suddenStop','roadwork']);return[k,k==='roadwork'?roadCtx('東通り',-530,-140,'S'):roadCtx('東通り',-526,-125,'S')];},()=>['jamAhead',nodeCtx(-509,-43,'N')],()=>{const k=hpick(['parkedPed','roadwork'].filter(q=>!REAL.plan.includes(q)));return[k,roadCtx('東通り',-503,8,'S')];}];
+    const drop=Math.floor(hr()*slots.length);REAL.plan=[];slots.forEach((f,i)=>{const a=f();if(i===drop)return;REAL.plan.push(a[0]);hzPlace(a[0],a[1]);});STAGE.lessonHint=null;STAGE.tick=()=>{if(AUTO.on)autoTune();};}});
+// 運転操作の練習（架空の道）：坂道発進・下り坂・停止距離
+STAGES.push({id:'r3',cat:'real',map:'real',name:'運転操作の練習（架空の道）',desc:'内輪差・坂道発進・下り坂・停止距離・横断歩道',env:'day',envLabel:'昼・晴れ',autoReady:true,fixTraffic:true,traffic:{n:0,bikes:0,peds:0},intro:'車の動きを確かめるための、架空の一本道です。上り8％の坂で止まって発進し、下り坂では速度を抑えます。最後に停止位置に止めます。',points:['走り出してすぐ左の広場：ハンドルをいっぱいに切って回ると、内輪差を数字で確かめられる（上からの視点が見やすい）','坂道発進：ブレーキを離してからアクセルを踏むまでの間に車が下がる。パーキングブレーキをかけ、アクセルを軽く踏んでから解除すると下がりにくい','下り坂：アクセルを戻しただけでは速度が落ちない。早めにブレーキを','止まるたびに、実際の停止距離と計算上の値を表示します'],
+  startPose:()=>practicePose('pr1',14,1),goalPose:()=>goalFrom({road:NET.byId.pr1,s:440,dir:1}),way:[],
+  setup(){const X=XWALKS.find(X=>X.mid&&X.r===NET.byId.pr1);HZ.cur=[];if(X)hzPlace('xwalkPed',{X});STAGE.navFn=()=>{const p=PLAYER;if(!p.loc||p.loc.kind!=='lot')return false;const R=turnRadii(p.steer);setNav('S',null,Math.abs(p.steer)<0.03?'ハンドルを切ると、内輪差を表示します':`内輪差 ${R.inDiff.toFixed(2)}m・外輪差 ${R.outDiff.toFixed(2)}m（外側の前輪の半径 ${R.frontOut.toFixed(1)}m）`);return true;};let ph=0,v0=0,s0=0,tb=0,hill=0;STAGE.tick=()=>{const p=PLAYER;if(AUTO.on)autoTune();const q=p.loc;const s=q&&q.kind==='road'?q.s:0;
+      if(s>96&&s<128&&!hill){hill=1;coach('上り坂の途中で一度止まり、坂道発進をしてみましょう（看板はありません。登り始めたら止まります）。',7,1);}
+      if(hill===1&&p.v===0&&(p.grade||0)>0.05){hill=2;p.hillX=p.odo;REAL.hill={back:0,s0:s};coach('止まりました。ブレーキを離すと下がります。{pb}をかけてからアクセルを軽く踏み、解除して発進します。',8,1);}
+      if(hill===2){REAL.hill.back=Math.max(REAL.hill.back,REAL.hill.s0-s);if(s>REAL.hill.s0+4){hill=3;toast(REAL.hill.back<0.3?'good':'info','坂道発進',0,`後ろへ下がった距離 約${REAL.hill.back.toFixed(1)}m`);}}
+      if(ph===0&&p.braking&&INPUT.brk>0.3&&p.v>5){ph=1;v0=p.v;s0=p.odo;}else if(ph===1){if(INPUT.brk<0.1&&p.v>0.5)ph=0;else if(p.v===0){ph=0;const mu=p.muNow;toast('info','停止距離（制動距離）',0,`${Math.round(v0*KMH)}km/hから ${(p.odo-s0).toFixed(1)}m。全力でかけたときの計算値 ${(v0*v0/(2*mu*9.8)).toFixed(1)}m＋空走 約${v0.toFixed(1)}m（1秒）`);}}};}});
+// お手本の自動運転：矢印・合図の間だけ速度を抑える（r1 と同じ）
+// 交差点の先の渋滞・見通しの悪い交差点では、停止線の手前で待つ
+function autoHold(){const A=J.A;if(!A||J.N)return null;for(const e of HZ.cur){if(e.state==='done')continue;if(e.k==='jamAhead'&&e.ph===1&&A.dLine<45)return Math.max(0,A.dLine-1.2);if(e.k==='blindX'&&e.rv)return Math.max(0,A.dEdge-0.8);}
+  if(AUTO.pbSet&&PLAYER.pbrake){act('pb',true);AUTO.pbSet=false;}return null;}
+function autoTune(){const a=AUTO.agent;STAGE.autoStop=autoHold;if(!a){return;}const w=a.next&&!a.next.conn&&a.next.need&&a.lane&&!a.lc&&!a.next.need.includes(a.lane);AUTO.maxKmh=w?24:0;}
+
+// ===== src/real/97_rules.js : 交通ルールの一覧（法令・教習上の推奨・ゲーム独自の基準を分ける）と、足りなかった判定 =====
+// 確認日 2026-12-23。e-Gov の条文はページの仕組み上この作業環境から本文を直接読めなかったため、src の資料（教則・警察庁・都道府県警察）で内容を確かめ、根拠の場所として e-Gov の URL を付けている
+const LAWURL={'道路交通法':'https://laws.e-gov.go.jp/law/335AC0000000105','道路交通法施行令':'https://laws.e-gov.go.jp/law/335CO0000000270','標識令':'https://laws.e-gov.go.jp/law/335M50004002003','交通の方法に関する教則':'https://www.npa.go.jp/bureau/traffic/20241113kyousoku.pdf','—':''};
+const RSRC={K:['警察庁 交通の方法に関する教則（PDF）','https://www.npa.go.jp/bureau/traffic/20241113kyousoku.pdf'],S:['警察庁 運転免許技能試験に係る採点基準（令和8年2月4日。ゲームの点数には使っていない）','https://www.npa.go.jp/laws/notification/menkyo20260204_21.pdf'],B:['堺市（警察庁の資料を参照）自転車の右側を通過する場合','https://www.city.sakai.lg.jp/kurashi/bohan/kotsu/oinuki.html'],H:['兵庫県 生活道路における法定速度','https://web.pref.hyogo.lg.jp/kf13/press/20260528.html'],T:['警視庁 初心運転者標識等','https://www.keishicho.metro.tokyo.lg.jp/kotsu/mark/mark.html'],A:['警察庁 あおり運転','https://www.npa.go.jp/bureau/traffic/anzen/aori.html'],X:['警察庁 高速道路','https://www.npa.go.jp/bureau/traffic/highway/index.html'],N:['NEXCO西日本 高速道路の交通ルール','https://www.w-nexco.co.jp/safety_drive/highway_rule/rule/'],E:['e-Gov（本文はこの環境から直接読めず、未確認）','']};
+const RCHECK='2026-12-23',RBASE='1960-12-20（法律・施行令の施行日。この条項のいまの条文の施行日は未確認）';
+const RKIND={law:'法令上の義務',teach:'教習上の推奨',game:'ゲーム独自の基準'};
+// REAL で足した判定
+Object.assign(RULES,{
+  blinkShort:{t:'進路変更の合図が短い（3秒未満）',p:3,law:'道路交通法 第53条第1項／施行令 第21条',x:'進路を変えるときの合図は、変えようとする時の3秒前からです。合図を出してすぐに動くと、後ろの車が備えられません。'},
+  busYield:{t:'発進しようとするバスの進行を妨げた',p:10,law:'道路交通法 第31条の2',x:'停留所で客を乗り降りさせた路線バスが、発進のために合図をしているときは、急ブレーキや急ハンドルが必要になる場合を除いて、その進路を妨げてはいけません。'},
+  overtakeBan:{t:'追越し禁止の場所での追越し',p:10,law:'道路交通法 第30条',x:'交差点・踏切・横断歩道と、その手前30m以内では、追越しのために進路を変えたり、前の車の横を通り過ぎたりしてはいけません（優先道路を通っているときの交差点を除く）。'},
+  stopBan:{t:'駐停車禁止の場所での停止',p:5,law:'道路交通法 第44条第1項',x:'交差点・横断歩道とその端から5m以内、バス停から10m以内（運行時間中）などでは、法令の規定や警察官の命令、危険を防ぐための一時停止を除いて、止まってはいけません。'},
+  leftPri:{t:'交差点での左方車両の進行妨害',p:10,law:'道路交通法 第36条第1項',x:'信号も一時停止も優先道路もない、同じくらいの幅の道の交差点では、左から来る車の進行を妨げてはいけません。'},
+  slowPed:{t:'子ども・高齢者などのそばでの徐行・一時停止',p:10,law:'道路交通法 第71条第2号',x:'監護者が付き添わない子どもや、通行に支障のある高齢の歩行者などが車道にいるときは、一時停止か徐行をして、通行を妨げないようにします。'},
+  wetBrake:{t:'ぬれた路面での強すぎるブレーキ',p:5,law:'道路交通法 第24条（急ブレーキの禁止）',x:'ぬれた路面では止まるまでの距離が伸びます。タイヤの力を使い切るブレーキは、車が曲がらなくなる原因になります。早めに弱く踏み始めましょう。'}});
+// id|区分|法令名|条文|適用条件|例外条件|判定方法（ゲーム）|改善方法|テストケース|確認した資料|施行日（空欄は RBASE）
+const RULEDB=`speed|law|道路交通法|第22条・施行令第11条|指定された最高速度（標識・標示）か、なければ法定速度をこえて走った|緊急自動車など|上限を2km/hこえた状態が1.4秒続いたとき（2km/hと1.4秒はゲームの許容幅）|標識を見たらメーターを確かめ、上限より少し下で走る|上限ちょうど→減点なし／+2km/h→なし／+3km/hが2秒→あり|KH|2026-09-01（施行令第11条の生活道路30km/hの部分）
+speedBig|law|道路交通法|第22条・施行令第11条|同上で、こえ方が大きい|同上|上限を20km/h以上こえたとき（重大あつかいはゲームの区分）|速度が上がりやすい広い道ほど、こまめにメーターを見る|+19km/h→「速度超過」／+20km/h→こちら|KH|
+red|law|道路交通法|第7条・施行令第2条|赤信号で停止位置をこえた（右向き矢印では右折以外）|警察官等の手信号に従うとき・右向き矢印での右折|車の先端が停止線をこえた瞬間の信号が赤|黄で止まれる速度で近づき、停止線の手前で止まる|青で通過→なし／赤で停止線の手前に停止→なし／赤で通過→あり|K|
+yellow|law|道路交通法|第7条・施行令第2条|黄に変わったときに安全に止まれたのに、停止位置をこえた|停止位置に近く、安全に止まれないとき|黄に変わった時点の距離が「v²÷(2×3.5)＋0.6秒分＋1.5m」より遠いとき（この式はゲームの目安。法令に数値はない）|青が長く続いていたら、黄に変わると予想して近づく|黄に変わったとき遠い→あり／近い→なし|K|
+stopSign|law|道路交通法|第43条|一時停止の標識・標示のある交差点で、停止線の直前で止まらなかった|信号機等で交通整理が行われているとき|停止線の手前5.5m以内で0.25m/s未満になったかを見る（数値はゲーム）|完全に止まってから、少しずつ出て左右を見る|完全停止→なし／徐行のまま通過→あり|K|
+ped|law|道路交通法|第38条第1項|横断歩道を渡っている・渡ろうとしている人がいるのに、手前で止まらず進んだ|横断しようとする人がいないことが明らかなとき・歩行者用信号が赤|先端が横断歩道に入った瞬間に、渡っている人（近い側・向かってくる側）か、待っている人がいる|横断歩道の手前で「いないと言い切れるか」を確かめ、言い切れなければ減速|待つ人あり・停止→なし／待つ人あり・通過→あり／人なし→なし|K|
+xwPass|law|道路交通法|第38条第2項・第3項|横断歩道の手前で止まっている車の横を一時停止せずに抜けた／手前30m以内で前の車の前に出た|信号で横断が禁止されている横断歩道|信号のない横断歩道の手前30mで前の車（自転車などを除く）の前に出たとき|止まっている車がいたら、陰に人がいると考えて一時停止|30m以内で追い抜き→あり／40m手前→なし|K|
+blink|law|道路交通法|第53条第1項・施行令第21条|右左折の合図をしなかった・逆の合図をした|—|交差点に入ったときの合図の向きを見る|曲がると決めたら、減速より先に合図|合図あり→なし／なし・逆→あり|K|
+blinkLate|law|道路交通法|第53条第1項・施行令第21条|右左折の合図が、手前の側端から30mの地点に達したときより遅れた|—|24m未満で出したときに減点（24〜30mはゲームの許容幅。短い区間では区間の長さの6割）|ナビの「30m」より前に出す|30m→なし／24m→なし／20m→あり|K|
+laneBlink|law|道路交通法|第53条第1項・施行令第21条|進路変更の合図をしなかった・直前に出した|—|車線の境目をこえたとき、その向きの合図が2.0秒以上続いていない（2.0秒はゲームの区切り）|ミラー→合図→3秒→目で確認→ゆっくり移る|合図なし→あり／1秒→あり|K|
+blinkShort|law|道路交通法|第53条第1項・施行令第21条|進路変更の合図が、変えようとする時の3秒前より遅い|—|境目をこえた時点で合図が2.0秒以上3.0秒未満。動き始めはそれより前なので、3秒に足りていない|合図を出したら「1、2、3」と数えてから動く|2.5秒→あり／3.2秒→なし|K|
+leftPos|law|道路交通法|第34条第1項|左折で、あらかじめ左側端に寄らず、側端に沿わなかった|道路標識等で通る部分が指定されているとき|車線が複数なら左端以外から、1車線なら左の余りが1.4m（生活道路1.0m）より大きい（数値はゲーム）|30m手前から左に寄せ、曲がる間も左端に沿う|左端の車線→なし／2番目の車線→あり|K|
+rightPos|law|道路交通法|第34条第2項・第4項|右折で、あらかじめ中央に寄らず、中心の近くの内側を徐行しなかった|標識等で通る部分が指定されているとき（右折レーンなど）|右折レーン・右端の車線以外から曲がった、または交差点の手前から斜めに入った|早めに右端・右折レーンへ移り、中心の近くまで進んでから曲がる|右折レーンから→なし／直進の車線から→あり|K|
+turnFast|law|道路交通法|第34条|右左折で徐行しなかった|—|交差点の中の最高速度が20km/hをこえた（徐行は「直ちに停止できる速度」で、法令に数値はない。20km/hはゲームの上限）|曲がる前に十分に減速し、すぐ止まれる速さで|19km/h→なし／25km/h→あり|K|
+laneArrow|law|道路交通法|第35条第1項|矢印などで決められた方向以外へ進んだ|緊急自動車に譲るとき・道路の損壊などでやむを得ないとき|停止線での車線の矢印と、出た方向を比べる|矢印が見えたら、早めに行き先の車線へ|直進の車線から直進→なし／右折レーンから直進→あり|K|
+yield37|law|道路交通法|第37条|右折で、直進・左折する対向車の進行を妨げた|—|右折中の自分が原因で、対向車が強く減速した（4.2m/s²。数値はゲーム）|対向車が途切れ、陰に何もいないと見えてから曲がる|待ってから右折→なし／直前を横切る→あり|K|
+leftPri|law|道路交通法|第36条第1項|信号のない同じくらいの幅の道の交差点で、左から来る車の進行を妨げた|一時停止・優先道路・幅の広い道のとき|左から来る車が3秒以内に交差点へ着くときに、先に入った（3秒はゲーム）|手前で徐行し、左から来る車を先に通す|左から来る・待つ→なし／先に入る→あり|K|
+blind|law|道路交通法|第42条第1号|左右の見通しがきかない交差点で徐行しなかった|交通整理が行われているとき・優先道路を通っているとき|入ったときの速度が15km/hをこえた（15km/hはゲーム）|すぐ止まれる速さまで落とし、少しずつ頭を出す|12km/h→なし／15km/h→なし／18km/h→あり|K|
+slowZone|law|道路交通法|第42条|「徐行」の標識がある所などで徐行しなかった|—|10km/hをこえた（ゲームの目安）|すぐ止まれる速さまで落とす|8km/h→なし／14km/h→あり|K|
+box50|law|道路交通法|第50条第1項|前が詰まっていて交差点の中で止まるおそれがあるのに入った|—|前の車が止まっていて、交差点の中で自分も止まった（時間のしきい値はゲーム）|先に1台分の空きができるまで、停止線で待つ|停止線で待つ→なし／中で停止→あり|K|
+keepLeft|law|道路交通法|第17条第4項|中央から右の部分を走り続けた|障害物・工事などで左側だけでは通れないときなど（第17条第5項）|車線の外の右側に2.2秒以上いる（数値はゲーム）|よけ終わったら、すぐ左に戻る|左側を走る→なし／右側を3秒→あり|K|
+yellowLine|law|道路交通法|第17条第5項第4号・標識令|追越しのために、黄色の中央線の右側へはみ出した|障害物をよけるため、やむを得ないとき|自転車を抜くときに黄色の線をはみ出した|間隔がとれなければ、はみ出さずに速度を落とす|はみ出さない→なし／はみ出して追越し→あり|K|
+laneYellow|law|道路交通法|第26条の2第3項|黄色の線をこえて進路を変えた|緊急自動車に譲る・道路工事などでやむを得ないとき（よけたあと戻るときも）|車線の境目をこえた場所の線の色を見る。工事をよける場合は除く|線が黄色になる前に車線を決める|白の破線→なし／黄→あり|K|
+cutIn|law|道路交通法|第26条の2第2項|後ろの車に急ブレーキ・急ハンドルをさせるおそれのある進路変更をした|—|移ったあと4秒以内に、後ろの車が強く減速した（4.2m/s²。数値はゲーム）|右後ろの車がミラーで十分に離れているときだけ移る|広いすき間→なし／すぐ前へ割り込む→あり|K|
+overtakeBan|law|道路交通法|第30条|追越し禁止の場所（交差点・踏切・横断歩道とその手前30m以内など）で追越しをした|優先道路を通っているときの交差点|右へ移ってから8秒以内に、移る前に前にいた車の前へ、手前30m以内で出た（8秒はゲーム）|交差点が近いときは、前の車について行く|60m手前で完了→なし／20m手前で抜く→あり|K|
+passLeft|law|道路交通法|第28条第1項|前の車の左側を通って追い越した|右折のため中央に寄っている車など（第28条第2項）|左の車線へ移って前に出た（高速道路だけで判定）|追越しは右側から|右から→なし／左から→あり|K|
+laneHog|law|道路交通法|第20条第1項・第3項|車両通行帯のある道路で、右の通行帯を走り続けた|追越し・右左折の準備など|高速道路の追越車線に26秒以上いて、左が空いている（数値はゲーム）|追い越したら左へ戻る|10秒→なし／30秒→あり|K|
+busLane|law|道路交通法|第20条の2第1項|優先通行帯で、後ろから来た路線バスに譲らなかった|右左折のため・工事などでやむを得ないとき|バスが42m以内に近づいてから10秒以内に出ない（数値はゲーム）|後ろのバスに気づいたら、すぐ隣の車線へ|出た→なし／出ない→あり|K|
+busYield|law|道路交通法|第31条の2|合図をして発進しようとする路線バスの進路を妨げた|急ブレーキ・急ハンドルが必要になるとき|右の合図を出して1.5秒以上たったバスの横を、間隔1.6m未満で抜けて前に出た（数値はゲーム）|止まったバスの右の合図を見たら、速度を落として先に出す|待つ→なし／すぐ横を抜ける→あり／合図の直後で止まれない→なし|K|
+bike|law|道路交通法|第18条第3項|自転車などの右側を通るとき、間隔が十分でないのに、間隔に応じた安全な速度で進まなかった|歩道と車道の区別があり、十分な間隔があるとき|間隔が1.0m未満で30.5km/hをこえた。「1m程度」「20〜30km/h程度」は警察庁の目安で、法令の数値ではない|1m以上あける。無理なら後ろについて待つ|1.2m・40km/h→なし／0.8m・28km/h→なし／0.8m・35km/h→あり|B|2026-04-01
+pedSide|law|道路交通法|第18条第2項|歩行者のそばを、安全な間隔も徐行もなしに通った|—|間隔1m未満で15.5km/hをこえた（数値はゲーム）|歩行者がいたら、まず速度を落とす|1.3m→なし／0.7m・10km/h→なし／0.7m・25km/h→あり|K|
+slowPed|law|道路交通法|第71条第2号・第2号の2|車道にいる子ども・高齢者などのそばで、一時停止も徐行もしなかった|—|車道にいる子ども・高齢者の横を、間隔2m未満で20km/hをこえて通った（数値はゲーム）|急に動くかもしれないと考え、止まれる速さで|止まって待つ→なし／30km/hで通過→あり|K|
+rrNoStop|law|道路交通法|第33条第1項|踏切の直前で止まらなかった|信号機の青に従うとき|停止線の手前6m以内で止まったか|必ず止まり、自分の目と耳で確かめる|停止→なし／通過→あり|K|
+rrAlarm|law|道路交通法|第33条第2項|警報中・遮断中の踏切に入った|—|入った瞬間に警報機が動いている|鳴り始めたら入らない|警報なし→なし／警報中→あり|K|
+rrJam|law|道路交通法|第50条第2項|前が詰まっていて、踏切の中で止まるおそれがあるのに入った|—|踏切の先に自分の車が入る空きがない|向こう側の空きを見てから入る|空きあり→なし／なし→あり|K|
+rrLook|teach|交通の方法に関する教則|踏切の通り方|踏切で、左右を確かめずに入った|—|止まっている間に左右を見る操作をしたか|左右を見て、窓を開けて音も聞く|両方見る→なし／片方→あり|K|
+startLook|teach|交通の方法に関する教則|発進の仕方|発進の前に、後ろを目で確かめなかった|—|発進の8秒前までに右を見る操作をしたか（8秒はゲーム）|ミラーだけでなく、振り向いて死角を見る|確認あり→なし／なし→あり|KS|
+startBlink|law|道路交通法|第53条第1項・施行令第21条|道路の端から進路を変えて出るときに合図をしなかった|—|発進のときに右の合図が出ているか|合図→確認→発進の順に|合図あり→なし／なし→あり|K|
+lookLane|teach|交通の方法に関する教則|進路変更の安全確認|進路を変える前に、変える側を目で確かめなかった|—|境目をこえる前の6秒間に、その側を見る操作をしたか。総合の減点方式には入れず、「安全確認」の評価だけに使う|合図を出したら、その側を一度振り向く|見た→なし／見ない→評価が下がる|KS|
+lookTurn|teach|交通の方法に関する教則|右左折の安全確認|左折の前に、左後ろを目で確かめなかった|—|交差点に入る前の8秒間に、左を見る操作をしたか。「安全確認」の評価だけに使う|左に寄せる前と、曲がる直前の2回見る|見た→なし／見ない→評価が下がる|KS|
+tail|law|道路交通法|第26条|前の車が急に止まっても追突しない距離をとらなかった|—|車間が時間にして1.0秒未満のまま3秒続いた（法令・教則とも、一般道の数値は定めていない）|前の車と同じ目印を2秒以上あとに通る|2秒→なし／0.8秒が4秒→あり|K|
+hardBrake|law|道路交通法|第24条|危険を防ぐためではないのに急ブレーキをかけた|危険を防止するため、やむを得ないとき|6.3m/s²より強い減速が0.25秒続き、直前に危険な場面がない（数値はゲーム）|先を見て、早くから弱く踏む|弱いブレーキ→なし／理由のない全力→あり／飛び出しに全力→なし|K|
+wetBrake|law|道路交通法|第24条|同上（ぬれた路面）|同上|雨のとき、タイヤの力を使い切るブレーキ（ABSの作動）が0.4秒続き、直前に危険な場面がない|雨の日は、いつもの1.5〜2倍手前から踏み始める|弱いブレーキ→なし／理由なくABS作動→あり|K|
+emerg|law|道路交通法|第40条|緊急自動車に進路を譲らなかった|—|後ろ28m以内に近づいてから4秒以上、左に寄らず減速もしない、または交差点の中で止まった（数値はゲーム）|交差点を避けて左へ寄り、一時停止する|左に寄って停止→なし／そのまま走る→あり|K|
+horn|law|道路交通法|第54条第2項|必要のない警音器を鳴らした|警笛鳴らせの標識のある所・危険を防ぐためやむを得ないとき|近くに危険がないときに鳴らした|早めの減速で解決する|危険な場面→なし／何もない→あり|K|
+hornReq|law|道路交通法|第54条第1項|警笛鳴らせの標識の所で鳴らさなかった|—|標識の区間を鳴らさずに通った|標識を見たら一度鳴らす|鳴らす→なし／鳴らさない→あり|K|
+lights|law|道路交通法|第52条第1項・施行令第18条・第19条|夜間（日没から日の出まで）などに灯火をつけなかった|—|暗い時間帯・濃い霧で4秒以上消えたまま走った|日没の前から早めにつける|点灯→なし／消灯で5秒→あり|K|
+tunnelLight|law|道路交通法|第52条第1項・施行令第19条|暗いトンネルなどで灯火をつけなかった|—|トンネルに25m入ってから3秒消えたまま|入る前につける|点灯→なし／消灯→あり|K|
+belt|law|道路交通法|第71条の3第1項|座席ベルトを着けずに運転した|負傷など、やむを得ない理由があるとき|走り出したときに未装着|乗ったらまずベルト|装着→なし／未装着→あり|K|
+phone|law|道路交通法|第71条第5号の5|走行中に携帯電話を持って通話・画面を注視した|けが人の救護などで緊急やむを得ないとき|走行中に通知を開いた|止まってから見る|停止中→なし／走行中→あり|K|
+noEntry|law|道路交通法|第8条第1項|標識で禁止された方向・道路に入った|補助標識で除かれた車など|一方通行の道を逆向きに走った|入口の標識を確かめる|順方向→なし／逆方向→あり|K|
+dirBan|law|道路交通法|第8条第1項・標識令|指定方向外進行禁止に従わなかった|補助標識で除かれた車・時間|曲がった方向と標識を比べる|矢印の方向だけに進む|直進→なし／禁止の右折→あり|K|
+closedRoad|law|道路交通法|第8条第1項|通行止めなどの道路に入った|補助標識で除かれた車など|その道路に入った|標識と補助標識の両方を読む|入らない→なし／入る→あり|K|
+pedRoad|law|道路交通法|第8条第1項・第9条|歩行者用道路に入った|許可を受けた車など（徐行）|その道路に入った|標識を見て別の道へ|入らない→なし／入る→あり|K|
+stopBan|law|道路交通法|第44条第1項|駐停車禁止の場所で止まった|法令の規定・警察官の命令・危険防止のための一時停止、バス停でのバスなど|交差点・横断歩道の端から5m以内、バス停から10m以内で、信号・前の車・歩行者などの理由なく8秒以上止まった（8秒はゲーム）|止まるなら、禁止の場所を過ぎてから|赤信号で停止→なし／横断歩道の3m手前に理由なく10秒→あり|K|
+parkNG|law|道路交通法|第44条・第45条・第47条|駐車してはいけない場所・方法で止めた|標識等で許されているとき|駐車の教習で、止めた位置を調べる|標識と、交差点・横断歩道・出入口との距離を見る|駐車できる場所→なし／消火栓の近く→あり|K|
+walkStop|law|道路交通法|第17条第2項|歩道を横切る直前で止まらなかった|—|歩道の手前で止まったか|歩道の手前で止まり、左右の歩行者を見る|停止→なし／通過→あり|K|
+uturn|law|道路交通法|第25条の2第2項|転回禁止の区間で転回した|—|区間の中で向きを変えた|禁止の終わりか、別の道で|しない→なし／する→あり|K|
+minSpeedSign|law|道路交通法|第23条|標識の最低速度より遅く走った|法令の規定で減速・危険防止のためやむを得ないとき|標識の速度より遅い状態が続いた|流れに合わせる|40km/h→なし／25km/h→あり|K|
+minSpeed|law|道路交通法|第75条の4・施行令第27条の3|高速自動車国道の本線を50km/h未満で走った|渋滞・危険防止など|50km/h未満が6秒続き、前が詰まっていない|合流までに十分に加速する|60km/h→なし／40km/h→あり|KX|
+mergeYield|law|道路交通法|第75条の6第1項|本線の車の進行を妨げて入った|—|入ったあと5秒以内に後ろの車が強く減速した（数値はゲーム）|加速車線で流れの速さに合わせる|すき間に入る→なし／直前に入る→あり|KX|
+expStop|law|道路交通法|第75条の8第1項|高速道路で駐停車した|故障などで十分な幅の路肩に止める・料金所など|渋滞などの理由なく5秒以上止まった|止まるのは SA・PA で|渋滞で停止→なし／理由なし→あり|KX|
+expBack|law|道路交通法|第75条の5|本線で横断・転回・後退した|—|2m以上後退した|出口を過ぎたら次の出口へ|進む→なし／後退→あり|KX|
+exitPrep|law|道路交通法|第75条の7第2項|出口の手前で、出口に続く車線を通らなかった|—|左の車線に移ってから150m未満で減速車線に入った（150mはゲーム）|出口の案内を見たら左へ|300m前→なし／50m前→あり|K|
+tailExp|law|道路交通法|第26条|高速道路で必要な車間距離をとらなかった|—|車間が速度の数字の4割（m）未満のまま3秒（教則の目安は、乾いた路面で100km/hなら約100m）|車間確認の表示を使う|100m→なし／35m→あり|KN|
+passedSpeedUp|law|道路交通法|第27条第1項|追いつかれ、追越しが終わるまでに加速した|—|追い越されている間に加速した|そのままの速さで先に行かせる|そのまま→なし／加速→あり|K|
+yield27|law|道路交通法|第27条第2項|追いつかれても左に寄って譲らなかった|車両通行帯のある道路|後ろの車が追いついてから一定の間、左に寄らない|左に寄って先に行かせる|譲る→なし／譲らない→あり|K|
+beginnerMark|law|道路交通法|第71条第5号の4|初心者マークなどの車に幅寄せ・割り込みをした|危険防止のためやむを得ないとき|幅寄せ・近い割り込みをした|広くあけて待つ|離れる→なし／割り込む→あり|TK|
+aoriBrake|law|道路交通法|第24条|後ろの車への仕返しに急ブレーキをかけた|危険を防止するため、やむを得ないとき|あおられている間の強い減速|張り合わず、安全な場所へ|ゆるく減速→なし／急ブレーキ→あり|A|
+near|game|—|（根拠：道路交通法 第70条 安全運転の義務）|人・自転車・車に近づきすぎた|—|歩行者まで0.6m未満を10km/hより速く、自転車まで0.45m未満、後ろの車に急ブレーキを踏ませた、のどれか|1m以上あけるか、止まれる速さで|1m→なし／0.4m→あり|K|
+crash|game|—|（根拠：道路交通法 第70条・第72条）|事故を起こした|—|車体の長方形（車幅・全長）が重なった|事故のあとは止まり、けが人を助け、警察に知らせる|触れない→なし／重なる→中止|K|
+curb|game|—|—|縁石・塀に触れた|—|車体の角・側面が車道の外に出た|左折は内輪差を考え、後輪が角を過ぎてから切り足す|触れない→なし／触れる→あり|E|
+breakdownNG|game|—|（根拠：道路交通法 第75条の11・教則）|故障のときの行動を選びまちがえた|—|選択肢|停止表示器材・避難・通報の順に覚える|正しい選択→なし|X|
+aoriNG|game|—|（根拠：警察庁の案内）|あおり運転への対処を選びまちがえた|—|選択肢|避難・ロック・110番|正しい選択→なし|A|
+aoriQuizNG|game|—|（根拠：警察庁の案内）|ふり返りの選択をまちがえた|—|選択肢|解説を読み直す|正しい選択→なし|A|
+quakeBrake|teach|交通の方法に関する教則|大地震が発生したとき|地震のときに急ブレーキをかけた|—|揺れの間の強い減速|ハザードをつけ、ゆるやかに減速|ゆるやか→なし／急→あり|K|
+quakeStop|teach|交通の方法に関する教則|大地震が発生したとき|左側に安全に止めなかった|—|止まった位置（左端までの距離・交差点・踏切）|左に寄せて止める|左端→なし／交差点の中→あり|K|
+etcSpeed|game|—|（NEXCOの案内）|ETCレーンを速く通った|—|21.5km/hをこえた（案内は20km/h以下）|手前で十分に落とす|18km/h→なし／30km/h→あり|N|
+etcBar|game|—|（NEXCOの案内）|開閉バーに触れた|—|車体が重なった|20km/h以下で進入|触れない→なし|N|
+shoulder|game|—|（適用される条文は確認中）|高速道路の路肩を走った|故障など|10km/hをこえて2秒|路肩は緊急のため空ける|走らない→なし／走る→あり|X|
+lotSpeed|game|—|—|駐車場の中で速かった|—|15km/hをこえた|すぐ止まれる速さで|10km/h→なし／20km/h→あり|E|
+kiri|game|—|（技能試験の「切り返し」を参考）|切り返しが多い|—|2回目から数える|ハンドルを切る位置を決めておく|1回→なし／2回→あり|S|
+datsurin|game|—|（技能試験の「脱輪」を参考）|縁石に触れた|—|車体の角が触れた|止まってから戻す|触れない→なし|S|
+touch|game|—|（技能試験の「接触」を参考）|ポール・車に触れた|—|車体が重なった|近づいたら止まって見る|触れない→なし|S|
+backLook|teach|交通の方法に関する教則|後退するときの安全確認|後退の前に後ろを目で見なかった|—|後退の直前に、振り向く操作をしたか|止まって振り向いてから動く|見た→なし／見ない→あり|KS|`
+  .split('\n').map(l=>{const[id,kind,law,art,cond,exc,method,fix,test,src,since]=l.split('|');const R0=RULES[id]||{};
+    return{id,kind,law,art,url:LAWURL[law]||'',src:[...src].map(c=>RSRC[c]),checked:RCHECK,since:since||(kind==='law'?RBASE:'—'),cond,exc,method,reason:R0.x||(id==='lookLane'||id==='lookTurn'?'ミラーには映らない範囲（死角）があります。合図だけでは、すぐ横の自転車やバイクに気づけません。':''),fix,test,title:R0.t||(id==='lookLane'?'進路変更の前の目視':'左折の前の目視'),p:R0.p||0,major:!!R0.major};});
+const RDB={};for(const r of RULEDB)RDB[r.id]=r;
+// 西新宿の道路ごとの規制：地図データ（OpenStreetMap）と推定だけで、現地の標識では確かめていない
+const LIM_EST='制限速度・車線の区分・黄色の線は、地図データと推定で決めたもの（現地の標識・標示では未確認）';
+function limitTagText(){const r=J.road,L=J.limit;if(!r)return L.legal?'法定':'標識';if(r.def.practice)return r.limit?'標識(架空)':'法定';return L.legal?'法定(推定)':'標識(推定)';}
+function roadRules(){const by={};for(const r of NET.roads){if(r.def.practice)continue;const k=(r.name||'名前のない道')+'|'+r.limit+'|'+r.nF+'+'+r.nB;const e=by[k]=by[k]||{name:r.name||'名前のない道',limit:r.limit,lanes:[...new Set([r.nF,r.nB])].sort().join('〜'),yel:false,turn:false,len:0};e.len+=r.len;e.yel=e.yel||!!r.sepYellow;e.turn=e.turn||r.patches.some(p=>p.kind==='turnR');}return Object.values(by).sort((a,b)=>b.len-a.len);}
+// ---- 足りなかった判定 ----
+const RX={};
+judgeReset=((f)=>function(){f();Object.assign(RX,{lc:-99,ban:null,stopT:0,bus:new Map(),abs:0,ped:new Set(),nodeId:null,look:{lane:0,laneOK:0,turn:0,turnOK:0},miss:[]});})(judgeReset);
+// 工事をよけるために黄色の線をこえるのは違反ではない（第26条の2第3項の例外）
+violate=((f)=>function(id,note,cool){if(id==='laneYellow'&&NET.obst.some(o=>o.work&&Math.hypot(o.x-PLAYER.x,o.z-PLAYER.z)<70))return;if((id==='speed'||id==='speedBig')&&J.road&&!J.road.def.practice)note=(note||'')+'（この道路の上限は地図データによる推定）';
+  const n=J.log.length;f(id,note,cool);if(J.log.length>n){const l=J.log[J.log.length-1];Object.assign(l,{x:PLAYER.x,z:PLAYER.z,h:PLAYER.h,v:PLAYER.v,road:J.road?J.road.name:J.N?'交差点':''});REV.mark(l);}})(violate);
+function realJudge(dt){const p=PLAYER;if(!STAGE.running||STAGE.over||!J.started)return;
+  // 進路変更：合図の長さ（3秒）・目視・追越し禁止の場所
+  if(J.lastLaneChange.t>RX.lc){const c=J.lastLaneChange;RX.lc=c.t;const d=J.t-J.lastBlink.t,ok=p.blink===c.side&&J.lastBlink.side===c.side;if(ok&&d>=2.0&&d<3.0&&!(J.A&&J.A.dEdge<8))violate('blinkShort',`合図を出してから約${d.toFixed(1)}秒で車線をこえました。`,6);
+    RX.look.lane++;if(p.t-p.lastLook[c.side]<6)RX.look.laneOK++;else RX.miss.push({id:'lookLane',t:J.t,x:p.x,z:p.z,note:c.side==='R'?'右の車線へ移る前':'左の車線へ移る前'});
+    RX.ban=null;if(c.side==='R'&&c.from){const u=c.from.uOf(J.s);for(const e of c.from.agents)if(e.o!==p&&e.o.kind!=='bike'&&e.u>u&&e.u-u<28&&(e.o.v||0)>1.2){RX.ban={o:e.o,from:c.from,t:J.t};break;}}}
+  if(RX.ban){const b=RX.ban;if(J.t-b.t>8||b.o.hidden||b.o.lane!==b.from||!J.road||J.road!==b.from.road)RX.ban=null;else{const ah=b.from.uOf(J.s)+p.L/2-(b.o.u+b.o.L/2);if(ah>0){const A=J.A;const n=A&&A.n;if(A&&A.dEdge<30&&n&&n.kind==='x'&&!n.priority&&p.v>2)violate('overtakeBan',`交差点の約${Math.max(0,Math.round(A.dEdge))}m手前で、前の車を追い越しました。`,15);RX.ban=null;}}}
+  // 信号のない横断歩道の手前30m：前の車の前に出た
+  for(const X of XWALKS){if(X.sig||X.diag)continue;const q=p.loc;if(!q||q.kind!=='road'||q.road!==X.r||!J.dir)continue;const d=(X.s-J.s)*J.dir-p.L/2;if(d<0||d>30)continue;for(const l of X.r.lanes(J.dir)){if(l===J.lane)continue;for(const e of l.agents){if(e.o===p||e.o.kind==='bike')continue;const rel=l.uOf(J.s)+p.L/2-(e.u+(e.o.L||4)/2);const k=X.r.id+e.o.id;const was=RX.bus.get(k);if(was!==undefined&&was<=0&&rel>0&&p.v>1&&(p.v>(e.o.v||0)))violate('xwPass','信号のない横断歩道の手前で、前の車の前に出ました。',15);RX.bus.set(k,rel);}}}
+  // 発進しようとするバス
+  for(const o of VEH){if(o.type!=='bus'||o.hidden)continue;let st=RX.bus.get(o);if(o.busPh===3&&o.v<3){const f=fwd(o.h),r=rightV(o.h),dx=p.x-o.x,dz=p.z-o.z,fw=dx*f.x+dz*f.z,lt=dx*r.x+dz*r.z;if(!st){st={t:J.t,back:fw<-(o.L/2+p.L/2)?-(fw+o.L/2+p.L/2):-1,v:p.v};RX.bus.set(o,st);}
+      const can=st.back>st.v*1.0+st.v*st.v/(2*3.5);if(can&&!st.done&&J.t-st.t>1.5&&fw>o.L/2-1&&lt>0&&lt-o.W/2-p.W/2<1.6&&p.v>1.5){st.done=1;violate('busYield','バスが右の合図を出していたのに、すぐ横を通って前に出ました。',20);}}else if(st)RX.bus.delete(o);}
+  // 雨のとき：理由のない強すぎるブレーキ
+  if(wetRoad()&&p.abs){RX.abs+=dt;if(RX.abs>0.4&&J.t-J.dangerT>3.5){violate('wetBrake','',12);}}else RX.abs=0;
+  // 車道にいる子ども・高齢者のそば
+  for(const q of PEDS){if((q.kind!=='kid'&&q.kind!=='old')||q.onWalk||!q.vis||q.mode==='xwait'||RX.ped.has(q))continue;const dx=q.x-p.x,dz=q.z-p.z;if(Math.abs(dx)>6||Math.abs(dz)>6)continue;const Q=locate(q.x,q.z);if(!Q||Q.kind!=='road'||(Q.band!=='lane'&&Q.band!=='shoulder'))continue;const f=fwd(p.h),fw=dx*f.x+dz*f.z,lt=Math.abs(dx*f.z-dz*f.x);if(Math.abs(fw)<p.L/2&&lt-p.W/2-0.3<2&&p.v*KMH>20){RX.ped.add(q);violate('slowPed',`${q.kind==='kid'?'子ども':'高齢の歩行者'}の横を約${Math.round(p.v*KMH)}km/hで通りました。`,6);}}
+  // 理由のない停止（駐停車禁止の場所）
+  const A=J.A;if(p.v===0&&!STAGE.atGoal&&J.road&&J.dir&&!AMB&&!J.quake){const lg=playerLeader(p,14),n=A&&A.n;let why=!!lg.obj;if(n&&n.kind==='x'){if(n.signal&&A.dLine<40){const s=SIGS.get(n.k);why=why||s.stateFor(A.L)!=='G';}if(A.dEdge<30&&(crosswalkBusy(n,A.L)||pedsCrossingNode(n)))why=true;}
+      if(XWALKS.some(X=>X.r===J.road&&Math.abs(X.s-J.s)<25&&X.peds.length)||J.t-J.dangerT<6||HZ.cur.some(e=>e.state!=='done'&&e.rv))why=true;const s=J.s,r=J.road,near=!stopSpotOK(r,s,J.dir,p.L,0);if(!why&&near){RX.stopT+=dt;if(RX.stopT>8)violate('stopBan','信号や前の車などの理由がないのに、止まり続けました。',40);}else RX.stopT=0;}else RX.stopT=0;
+  // 交差点：左折の前の目視・左方優先
+  if(J.N&&RX.nodeId!==J.N.n){RX.nodeId=J.N.n;const N=J.N,n=N.n;RX.tn={t:J.t,L:p.t-p.lastLook.L};if(!n.signal&&N.L&&!n.stopLegs.length&&!n.priority&&Object.keys(n.legs).length>=3){const h=N.h0,rt=rightV(h);for(const o of VEH){if(o.hidden||!o.v)continue;const dx=o.x-n.x,dz=o.z-n.z,side=dx*rt.x+dz*rt.z;if(side>-1||side<-26)continue;const f=fwd(o.h),to=-(dx*f.x+dz*f.z);if(to<0||Math.abs(dx*f.z-dz*f.x)>4||Math.cos(wrapA(o.h-h-Math.PI/2))<0.7)continue;if((to-n.hx-o.L/2)/o.v<3&&(to-n.hx-o.L/2)/o.v>-0.5){violate('leftPri','左から来る'+(o.kind==='bike'?'自転車':'車')+'より先に入りました。',10);break;}}}}
+  if(!J.N&&RX.nodeId){RX.nodeId=null;const T=RX.tn;if(T&&p.loc&&p.loc.kind==='road'){const dh=wrapA(p.h-(RX.h0||p.h));if(dh<-0.8){RX.look.turn++;if(T.L<8)RX.look.turnOK++;else RX.miss.push({id:'lookTurn',t:J.t,x:p.x,z:p.z,note:'左折の前'});}}}
+  if(J.N)RX.h0=J.N.h0;}
+// ---- ルールの一覧の画面 ----
+function showRules(back){const sec=(k)=>RULEDB.filter(r=>r.kind===k).map(r=>`<details class="rule"><summary><span class="rk ${k}">${RKIND[k]}</span>${esc(r.title)}<small>${esc(r.law==='—'?r.art:r.law+' '+r.art)}</small></summary><dl><dt>ルールID</dt><dd>${r.id}</dd><dt>適用条件</dt><dd>${esc(r.cond)}</dd><dt>例外</dt><dd>${esc(r.exc)}</dd><dt>ゲームの判定</dt><dd>${esc(r.method)}</dd><dt>減点の理由</dt><dd>${esc(tx(r.reason))}</dd><dt>改善の方法</dt><dd>${esc(r.fix)}</dd><dt>減点（ゲーム独自）</dt><dd>${r.p?r.p+'点'+(r.major?'・重大':''):'点数なし（評価の参考）'}</dd><dt>テスト</dt><dd>${esc(r.test)}</dd><dt>施行日</dt><dd>${esc(r.since)}</dd><dt>確認日</dt><dd>${r.checked}</dd><dt>根拠</dt><dd>${r.url?`<a href="${r.url}" target="_blank" rel="noopener">${esc(r.law)}</a>　`:''}${r.src.map(s=>s[1]?`<a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a>`:esc(s[0])).join('　')}</dd></dl></details>`).join('');
+  const T=roadRules();ov(`<div class="card"><header><h2>交通ルールと判定</h2></header><div class="body"><p class="lede">「法律で決まっていること」と「このゲームが決めた数値」を分けて載せています。減点の点数は、すべてゲーム独自です。</p>
+  <p class="small">確認日 ${RCHECK}。e-Gov の条文は、作業した環境から本文を直接読めなかったため、警察庁の教則などで内容を確かめ、根拠の場所として e-Gov を示しています。実際の運転では、最新の公式情報と現地の標識に従ってください。</p>
+  <h3 class="hh">法令上の義務</h3>${sec('law')}<h3 class="hh">教習上の推奨</h3>${sec('teach')}<h3 class="hh">ゲーム独自の基準</h3>${sec('game')}
+  <h3 class="hh">この区間の道路の規制（推定）</h3><p class="small">${LIM_EST}。</p><table class="rtab"><thead><tr><th>道路</th><th>上限</th><th>片側の車線</th><th>交差点手前の黄色の線</th></tr></thead><tbody>${T.map(r=>`<tr><td>${esc(r.name)}</td><td>${r.limit||'—'}</td><td>${r.lanes}</td><td>${r.yel?'あり（推定）':'—'}</td></tr>`).join('')}</tbody></table><div class="btnRow"><button class="go" id="bOk">もどる</button></div></div></div>`);$('bOk').onclick=back;}
+
+// ===== src/real/98_review.js : 走行の記録・違反の直前10秒の再生・走行後の評価（100点満点のゲーム独自の評価） =====
+const REV={buf:[],clips:[],path:[],m:null,t:0,pt:0,on:false,
+  start(){this.buf=[];this.clips=[];this.path=[];this.t=0;this.pt=0;this.on=true;this.pend=[];this.m={t:0,mv:0,hwN:0,hwS:0,hwBad:0,brkN:0,brkHard:0,stopN:0,stopJerk:0,abs:0,stR:0,stN:0,lat:0,dev:0,devN:0,slip:0,curb:0,pedN:0,pedStop:0,maxV:0,dist:0,a0:0,v0:0};},
+  snap(){const p=PLAYER;return{t:J.t,p:{x:p.x,y:p.y,z:p.z,h:p.h,v:p.v,a:p.a,steer:p.steer,steerIn:p.steerIn,swA:p.swA,acc:INPUT.acc,brk:INPUT.brk,blink:p.blink,hz:p.hazard,lights:p.lights,rpm:p.rpm,vg:p.vg,gear:p.gear,pitch:p.pitch,roll:p.roll,grade:p.grade,bt:p.blinkT,look:p.lookYaw,wiper:p.wiper,belt:p.belt,pb:p.pbrake,abs:p.abs},
+      v:VEH.filter(o=>!o.hidden&&Math.abs(o.x-p.x)<110&&Math.abs(o.z-p.z)<110).map(o=>[o,o.x,o.y||0,o.z,o.h,o.v,(o.m.st>0?o.m.st:0)]),q:PEDS.filter(q=>q.vis&&q.mode!=='off'&&Math.abs(q.x-p.x)<70&&Math.abs(q.z-p.z)<70).map(q=>[q.var,q.kind,q.x,q.y,q.z,q.h,q.v,q.ph]),s:[...SIGS.values()].map(s=>[s.i,s.t])};},
+  // 違反の印：直前10秒＋その後1.5秒を切り出す
+  mark(l){if(this.clips.length>=14)return;const c={log:l,t:J.t,frames:this.buf.slice(),until:J.t+1.5};c.frames.push(this.snap());this.clips.push(c);l.clip=this.clips.length-1;this.pend.push(c);},
+  tick(dt){if(!this.on||!STAGE.running)return;const p=PLAYER,m=this.m;this.t+=dt;if(this.t>=1/12){this.t=0;const s=this.snap();this.buf.push(s);while(this.buf.length&&s.t-this.buf[0].t>10)this.buf.shift();for(const c of this.pend)c.frames.push(s);this.pend=this.pend.filter(c=>s.t<c.until);}
+    this.pt+=dt;const last=this.path[this.path.length-1];if(this.pt>0.25&&(!last||Math.hypot(last[0]-p.x,last[1]-p.z)>1.2)){this.pt=0;this.path.push([p.x,p.z,p.v*KMH]);}
+    if(!J.started||STAGE.over)return;const v=Math.abs(p.v);m.t+=dt;m.dist+=v*dt;m.maxV=Math.max(m.maxV,v);if(v>1)m.mv+=dt;
+    const lg=v>4&&!J.N?playerLeader(p,90):{};if(lg.obj&&lg.obj.kind!=='bike'&&lg.vl>1.5){const h=lg.gap/v;if(h<6){m.hwN+=dt;m.hwS+=Math.min(h,4)*dt;if(h<2)m.hwBad+=dt*(2-h);}}
+    const calm=J.t-J.dangerT>3.5;if(p.a<-3.4&&v>1&&calm){m.brkHard+=dt;}if(p.braking&&v>1)m.brkN+=dt;if(p.abs&&calm)m.abs+=dt;
+    if(m.v0>0.35&&v<=0.02){m.stopN++;const j=Math.max(...(m.last||[0]));if(j>1.9&&calm)m.stopJerk++;}m.last=(m.last||[]).concat(v>0.05&&v<1.2?-p.a:[]).slice(-8);if(v>3)m.last=[];m.v0=v;
+    if(v>4){const w=Math.abs(p.steerRate||0)*v;m.stR+=Math.min(w,8)*dt;m.stN+=dt;if(Math.abs(p.aLat)>3)m.lat+=dt;if(p.slip>0.05)m.slip+=dt;const l=J.lane;if(l&&!p.blink&&J.road&&J.road.type!=='RES'&&J.t-J.lastLaneChange.t>4&&!obstacleAheadLeft(p,20)){m.dev+=Math.abs(J.t2-l.tAt(J.s))*dt;m.devN+=dt;}}}};
+simStep=((f)=>function(dt){if(AUTO.on&&STAGE.running&&PLAYER.blink&&J.started){const d=J.t-J.lastBlink.t;if(d>1.1&&d<1.9)INPUT['lookUntil'+PLAYER.blink]=PLAYER.t+0.35;}/* お手本：合図のあと、移る側を目で見る */f(dt);if(STAGE.running){realJudge(dt);REV.tick(dt);}})(simStep);
+// ---- 評価：7項目（どれも100点満点・ゲーム独自）と総合 ----
+const CATS=[['rule','交通ルール遵守'],['look','安全確認'],['risk','危険予測'],['gap','車間距離'],['brake','ブレーキ操作'],['steer','ハンドル操作'],['ped','歩行者への配慮']];
+const CATOF={look:['startLook','rrLook','backLook','startBlink'],gap:['tail','tailExp'],brake:['hardBrake','wetBrake','aoriBrake','quakeBrake'],steer:['curb','datsurin','touch','kiri','keepLeft'],ped:['ped','pedSide','slowPed','pedRoad','walkStop','xwPass']};
+function realScore(){const m=REV.m,L=J.log,S={},why={};const sum=(ids)=>L.filter(l=>ids.includes(l.id)).length;const cl=(v)=>Math.round(clamp(v,0,100));const add=(k,t)=>{(why[k]=why[k]||[]).push(t);};
+  const crash=L.find(l=>l.id==='crash');
+  // 交通ルール：法令の違反だけを数える（重大は40点、そのほかは点数の1.5倍）
+  let r=100;for(const l of L){const d=RDB[l.id];if(d&&d.kind==='law')r-=RULES[l.id].major?40:RULES[l.id].p*1.5;}if(crash)r-=40;S.rule=cl(r);{const n=L.filter(l=>RDB[l.id]&&RDB[l.id].kind==='law').length;add('rule',n?`法令の違反にあたる運転 ${n}件`:'法令の違反にあたる運転なし');}
+  // 安全確認
+  {const k=RX.look,n=k.lane+k.turn,ok=k.laneOK+k.turnOK,e=sum(CATOF.look);const st=STAGE.startRules!==false?1:0;if(n+st===0&&!e)S.look=null;else{S.look=cl(100-e*20-(n?(n-ok)/n*60:0));add('look',n?`進路変更・左折の前の目視 ${ok}／${n}回`:'進路変更・左折はなし');}}
+  // 危険予測：できごとへの反応（動き出しから操作まで）と、残った余裕
+  {const ev=HZ.cur.filter(e=>e.rv);if(!ev.length&&!crash)S.risk=null;else{let s=0;for(const e of ev){let q=100;if(e.ok===false||(crash&&e.state!=='done'))q=20;else{const rl=HAZ[e.k].rl||1.2;if(e.react!==null&&e.react!==undefined&&e.react>rl)q-=Math.min(35,(e.react-rl)*25);if(e.minTTC<1.5)q-=(1.5-e.minTTC)*30;if(e.minGap<0.8)q-=(0.8-e.minGap)*40;if(e.react===null&&e.k!=='rightMoto')q-=25;}s+=q;add('risk',`${HAZ[e.k].name}：${e.react===null||e.react===undefined?'減速なし':e.react===0?'先に減速していた':'反応 '+e.react.toFixed(1)+'秒'}${e.minGap<90&&e.minGap>-1?`・いちばん近いとき ${Math.max(0,e.minGap).toFixed(1)}m`:''}`);}S.risk=cl((ev.length?s/ev.length:20)-sum(['near'])*10);if(crash)S.risk=Math.min(S.risk,20);}}
+  // 車間：2秒を目安に
+  if(m.hwN<4&&!sum(CATOF.gap))S.gap=null;else{const a=m.hwN?m.hwS/m.hwN:0;S.gap=cl(100-(m.hwN?m.hwBad/m.hwN*75:0)-sum(CATOF.gap)*15);add('gap',`前の車との間隔 平均 約${a.toFixed(1)}秒（目安2秒。法令の数値ではない）`);}
+  // ブレーキ
+  S.brake=cl(100-sum(CATOF.brake)*18-Math.min(35,m.brkHard*14)-(m.stopN?m.stopJerk/m.stopN*25:0)-Math.min(15,m.abs*10));add('brake',`理由のない強い減速 ${m.brkHard.toFixed(1)}秒・止まり際の衝撃 ${m.stopJerk}／${m.stopN}回`);
+  // ハンドル
+  {const w=m.stN?m.stR/m.stN:0,d=m.devN?m.dev/m.devN:0;S.steer=cl(100-sum(CATOF.steer)*15-Math.max(0,w-0.35)*45-Math.max(0,d-0.35)*70-Math.min(20,m.lat*4)-Math.min(20,m.slip*12));add('steer',`車線の中央からのずれ 平均 ${d.toFixed(2)}m${m.slip>0.1?'・曲がりきれず外へふくらんだ':''}`);}
+  // 歩行者
+  {const e=L.filter(l=>CATOF.ped.includes(l.id)).length,g=J.good.includes('pedYield')||HZ.cur.some(x=>x.k==='xwalkPed'&&x.ok);const near=L.filter(l=>l.id==='near'&&/歩行者/.test(l.note||'')).length;const hit=crash&&/歩行者|子ども/.test(crash.note);const met=e||g||near||hit||HZ.cur.some(x=>x.rv&&['parkedPed','xwalkPed'].includes(x.k));if(!met)S.ped=null;else{S.ped=hit?0:cl(100-e*35-near*20);add('ped',hit?'歩行者と接触した':e+near?`配慮が足りなかった場面 ${e+near}件`:'歩行者のために止まる・待つことができた');}}
+  // 総合：該当する項目の重みつき平均。重大な違反は59点、事故は30点を上限にする
+  const W={rule:3,look:1.5,risk:2,gap:1,brake:1,steer:1,ped:2};let a=0,b=0;for(const k in W)if(S[k]!==null&&S[k]!==undefined){a+=S[k]*W[k];b+=W[k];}let tot=b?a/b:0;if(J.major)tot=Math.min(tot,59);if(crash)tot=Math.min(tot,30);S.total=cl(tot);return{S,why};}
+// ---- 結果の画面 ----
+function issues(){const L=J.log.filter(l=>l.id!=='crash'||l.note).map(l=>({l,d:RDB[l.id],R:RULES[l.id],x:l.x,z:l.z,note:l.note,t:l.t,clip:l.clip,p:RULES[l.id].p,major:RULES[l.id].major}));for(const q of RX.miss)L.push({l:q,d:RDB[q.id],R:{t:RDB[q.id].title,x:RDB[q.id].reason},x:q.x,z:q.z,note:q.note,t:q.t,p:0});return L.sort((a,b)=>a.t-b.t);}
+function issueHtml(q,i){const d=q.d||{kind:'game',fix:'',method:'',art:''};return`<li class="iss ${d.kind}" data-n="${i}"><span class="num">${i+1}</span><div><b>${esc(tx(q.R.t))}</b> <span class="rk ${d.kind}">${RKIND[d.kind]}</span>${q.p?`<small class="pt">減点方式 −${q.p}${q.major?'・重大':''}</small>`:'<small class="pt">点数なし</small>'}
+  <p><i>何が問題</i>${esc(tx((q.note?q.note+' ':'')+(d.cond?d.cond+'。':'')))}</p><p><i>なぜ</i>${esc(tx(q.R.x||''))}</p><p><i>次はこうする</i>${esc(tx(d.fix||''))}</p><small class="law">${d.kind==='law'?`根拠：${esc(d.law+' '+d.art)}`:d.kind==='teach'?`根拠：${esc(d.law+' '+d.art)}（法律上の義務ではない）`:'ゲームが決めた基準（法律ではない）'}${d.method?`<br>ゲームの判定：${esc(d.method)}`:''}</small>${q.clip!==undefined?`<button class="ghost rp" data-clip="${q.clip}">直前の10秒を見る</button>`:''}</div></li>`;}
+function realResult(extra,reason){const s=STAGES[STAGE.idx],sc=s.scoring!==false;const{S,why}=realScore();const pass=!reason&&J.score>=70&&!J.major;REAL.last={S,why,n:J.log.length};
+  if(sc){const b=BEST[s.id];if(!b||J.score>b.score||(pass&&!b.pass))BEST[s.id]={score:J.score,pass:pass||(b&&b.pass),total:Math.max(S.total,(b&&b.total)||0)};store('mdk_best',BEST);}
+  const I=sc?issues():[];const bar=(k,t)=>{const v=S[k];return`<div class="cat"><span>${t}</span><div class="bar"><i style="width:${v===null||v===undefined?0:v}%"></i></div><b>${v===null||v===undefined?'—':v}</b><small>${esc((why[k]||['この走行では、評価する場面がなかった']).join('／'))}</small></div>`;};const t=Math.floor(STAGE.time);
+  const lesson=reason&&STAGE.lessonHint;
+  ov(`<div class="card rev"><header><div><div class="eyebrow">${reason?'運転を中止しました':'走行の評価（ゲーム独自・100点満点）'}</div><h2>${esc(reason?tx(reason):s.name)}</h2></div>${sc?`<span class="stamp ${pass?'':'ng'}">${reason?'中止':pass?'合格':'再<br>教習'}</span>`:''}</header><div class="body">
+  ${sc?`<div class="revTop"><div class="tot"><small>総合評価</small><b>${S.total}</b><span>／100</span></div><div class="small">走行 ${Math.floor(t/60)}分${t%60}秒・約${Math.round(REV.m.dist)}m${extra&&extra.prec!==undefined?`・停止位置との差 ${extra.prec.toFixed(2)}m`:''}<br>合格の判定は今までの減点方式：${J.score}点（70点以上・重大な違反なしで合格）</div></div>${lesson?`<p class="lede">${esc(tx(lesson))}</p>`:''}
+  <div class="cats">${CATS.map(c=>bar(...c)).join('')}</div><p class="small">点数と判定の数値は、すべてゲーム独自です。運転免許の技能試験の採点基準とは別のもので、合否の目安にはなりません。</p>`:'<p class="lede">自由走行（採点なし）</p>'}
+  <h3 class="hh">走った道と、気をつける地点</h3><canvas id="revMap" width="880" height="560" role="img" aria-label="走行の軌跡と違反の地点"></canvas><p class="small" id="revLeg">線の色：青＝ゆっくり、赤＝速い。番号は下の一覧と同じです。</p>
+  ${I.length?`<ol class="issues">${I.map(issueHtml).join('')}</ol>`:sc?'<p class="lede">減点された運転はありませんでした。</p>':''}
+  ${J.good.length?`<h3 class="hh">よかった運転</h3><ul class="vlist">${J.good.map(g=>`<li class="good"><b>${esc(GOOD[g])}</b></li>`).join('')}</ul>`:''}
+  ${reason?`<ul class="vlist"><li><b>事故のときの義務</b><br>${esc(RULES.crash.x)}<span class="law">${esc(RULES.crash.law)}</span></li></ul>`:''}
+  <p class="small">この走行のシード番号：<b>${REAL.seed}</b>（同じ番号なら、できごとの種類・位置・時機、はじめの車と人の配置が同じ。その後の動きは、あなたの運転に合わせて変わります）</p><p class="small">${LIM_EST}。</p>
+  <div class="btnRow"><button class="go" id="bSame">同じ状況でもう一度</button><button class="ghost" id="bAgain">別の状況で</button><button class="ghost" id="bRules">ルールと判定</button><button class="ghost" id="bMenu2">メニューにもどる</button></div></div></div>`);
+  drawRevMap(I);const again=(k)=>()=>{REAL.nextSeed=k?REAL.seed:null;closeOv();startStage(STAGE.idx);};$('bSame').onclick=again(true);$('bAgain').onclick=again(false);$('bMenu2').onclick=()=>showMenu();$('bRules').onclick=()=>showRules(()=>realResult(extra,reason));
+  document.querySelectorAll('.rp').forEach(b=>b.onclick=()=>replayOpen(+b.dataset.clip,()=>realResult(extra,reason)));document.querySelectorAll('.iss').forEach(e=>e.onmouseenter=()=>drawRevMap(I,+e.dataset.n));}
+function showResult(extra){realResult(extra,null);}
+function showCrash(reason){realResult({},reason);}
+// 地図：走った線（速さで色分け）と、番号つきの地点
+function drawRevMap(I,hi=-1){const c=$('revMap');if(!c||!REV.path.length)return;const x=c.getContext('2d'),W=c.width,H=c.height;const P=REV.path;const xs=P.map(p=>p[0]).concat(I.filter(q=>q.x!==undefined).map(q=>q.x)),zs=P.map(p=>p[1]).concat(I.filter(q=>q.z!==undefined).map(q=>q.z));let x0=Math.min(...xs),x1=Math.max(...xs),z0=Math.min(...zs),z1=Math.max(...zs);const w=Math.max(x1-x0,70),h=Math.max(z1-z0,45),S=Math.min((W-110)/w,(H-90)/h),cx=(x0+x1)/2,cz=(z0+z1)/2;const X=(a)=>W/2+(a-cx)*S,Z=(b)=>H/2+(b-cz)*S;
+  x.fillStyle='#eef0ea';x.fillRect(0,0,W,H);x.lineCap='butt';x.lineJoin='round';for(const r of NET.roads){const[lo,hi2]=r.tRange(r.len/2);x.strokeStyle='#c3c8c9';x.lineWidth=Math.max(3,(hi2-lo)*S);x.beginPath();for(let s=0;s<=r.len;s+=Math.max(2,r.len/40)){const q=r.pt(s,(lo+hi2)/2);s?x.lineTo(X(q.x),Z(q.z)):x.moveTo(X(q.x),Z(q.z));}const e=r.pt(r.len,(lo+hi2)/2);x.lineTo(X(e.x),Z(e.z));x.stroke();}
+  for(const n of NET.nodes)if(n.kind==='x'&&n.poly){x.fillStyle='#c3c8c9';x.beginPath();n.poly.forEach((q,i)=>i?x.lineTo(X(q[0]),Z(q[1])):x.moveTo(X(q[0]),Z(q[1])));x.fill();}
+  const seen=new Set();x.fillStyle='#5a676b';x.font='600 17px sans-serif';x.textAlign='center';for(const r of NET.roads){if(!r.name||seen.has(r.name))continue;const m=r.at(r.len/2),a=X(m.x),b=Z(m.z);if(a<40||a>W-40||b<24||b>H-24||r.len*S<90)continue;seen.add(r.name);x.save();x.translate(a,b);let t=m.h-Math.PI/2;while(t>Math.PI/2)t-=Math.PI;while(t<-Math.PI/2)t+=Math.PI;x.rotate(t);x.fillText(r.name,0,-((r.tRange(r.len/2)[1]-r.tRange(r.len/2)[0])*S/2+7));x.restore();}
+  x.lineCap='round';x.lineWidth=5;for(let i=1;i<P.length;i++){const k=clamp(P[i][2]/55,0,1);x.strokeStyle=`hsl(${215-215*k} 78% 46%)`;x.beginPath();x.moveTo(X(P[i-1][0]),Z(P[i-1][1]));x.lineTo(X(P[i][0]),Z(P[i][1]));x.stroke();}
+  const tag=(q,t,c2)=>{x.fillStyle=c2;x.beginPath();x.arc(X(q[0]),Z(q[1]),9,0,7);x.fill();x.fillStyle='#fff';x.font='700 11px sans-serif';x.textBaseline='middle';x.fillText(t,X(q[0]),Z(q[1])+1);x.textBaseline='alphabetic';};tag(P[0],'発','#2c5f8a');tag(P[P.length-1],'着','#2c5f8a');
+  const put=[];I.forEach((q,i)=>{if(q.x===undefined)return;let a=X(q.x),b=Z(q.z)-30;for(let k=0;k<8&&put.some(o=>Math.hypot(o[0]-a,o[1]-b)<30);k++)a+=31;put.push([a,b]);const col=!q.d||q.d.kind==='game'?'#6b5b95':q.d.kind==='teach'?'#2f7d5b':'#c0392b';x.strokeStyle=col;x.lineWidth=2;x.beginPath();x.moveTo(X(q.x),Z(q.z));x.lineTo(a,b+12);x.stroke();x.fillStyle=col;x.beginPath();x.arc(X(q.x),Z(q.z),4,0,7);x.fill();x.beginPath();x.arc(a,b,i===hi?19:15,0,7);x.fill();x.fillStyle='#fff';x.font='700 18px sans-serif';x.textBaseline='middle';x.fillText(String(i+1),a,b+1);x.textBaseline='alphabetic';});
+  x.fillStyle='#5a676b';x.font='700 15px sans-serif';x.fillText('北 ↑',W-34,26);}
+// ---- 再生：記録した位置を、実際の3Dの街の中で動かす ----
+const RP={on:false};
+function replayOpen(k,back){const c=REV.clips[k];if(!c||!c.frames.length)return;closeOv();const F=c.frames;const keep={peds:PEDS.slice(),veh:VEH.slice(),P:Object.assign({},PLAYER),view:viewMode,sig:[...SIGS.values()].map(s=>[s.i,s.t]),paused:STAGE.paused};
+  Object.assign(RP,{on:true,F,t:F[0].t,t0:F[0].t,t1:F[F.length-1].t,tv:c.t,play:true,rate:1,view:'chase',keep,shown:new Set(),last:performance.now()});REAL.rp=RP;STAGE.paused=true;for(const v of VEH)scene.remove(v.m.grp);PEDS.length=0;
+  let e=$('rpBar');if(!e){e=document.createElement('div');e.id='rpBar';document.body.appendChild(e);}
+  e.innerHTML=`<div class="rpT"><b>${esc(tx(RULES[c.log.id].t))}</b><span id="rpS"></span></div><input type="range" id="rpR" min="0" max="1000" value="0" aria-label="再生の位置"><div class="rpB"><button id="rpP">一時停止</button><button id="rpSl">ゆっくり</button><button data-v="cockpit">運転席</button><button data-v="chase" aria-pressed="true">後ろから</button><button data-v="top">上から</button><button id="rpX">閉じる</button></div>`;
+  const lb=()=>{$('rpP').textContent=RP.play?'一時停止':RP.t>=RP.t1-0.01?'もう一度':'再生';};$('rpP').onclick=()=>{if(!RP.play&&RP.t>=RP.t1-0.01)RP.t=RP.t0;RP.play=!RP.play;lb();};$('rpSl').onclick=(v)=>{RP.rate=RP.rate===1?0.4:1;v.target.setAttribute('aria-pressed',RP.rate!==1);};$('rpR').oninput=(v)=>{RP.play=false;RP.t=RP.t0+(RP.t1-RP.t0)*v.target.value/1000;lb();};
+  e.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{RP.view=b.dataset.v;e.querySelectorAll('[data-v]').forEach(q=>q.setAttribute('aria-pressed',q===b));RP.snap=true;});
+  RP.lb=lb;RP.close=()=>{replayClear();RP.on=false;REAL.rp=null;PEDS.length=0;PEDS.push(...keep.peds);for(const v of keep.veh)scene.add(v.m.grp);Object.assign(PLAYER,keep.P);viewMode=keep.view;[...SIGS.values()].forEach((s,i)=>{s.i=keep.sig[i][0];s.t=keep.sig[i][1];s.paint();});STAGE.paused=keep.paused;e.remove();back();};$('rpX').onclick=RP.close;RP.snap=true;}
+function replayClear(){for(const o of RP.shown||[])scene.remove(o.m.grp);if(RP.shown)RP.shown.clear();}
+function replayFrame(){const now=performance.now(),dt=Math.min(0.1,(now-RP.last)/1000);RP.last=now;if(RP.play){RP.t+=dt*RP.rate;if(RP.t>=RP.t1){RP.t=RP.t1;RP.play=false;RP.lb();}}replayPose(RP.t,dt);const s=$('rpS'),r=$('rpR');if(s){const d=RP.t-RP.tv,q=RP.cur;s.textContent=`${d<0?'違反の '+(-d).toFixed(1)+'秒前':d<0.15?'この瞬間':'違反の '+d.toFixed(1)+'秒後'}　${Math.round(Math.abs(q.v)*KMH)}km/h　アクセル${Math.round(q.acc*100)}％　ブレーキ${Math.round(q.brk*100)}％　合図${q.hz?'ハザード':q.blink==='L'?'左':q.blink==='R'?'右':'なし'}`;if(RP.play||document.activeElement!==r)r.value=Math.round((RP.t-RP.t0)/((RP.t1-RP.t0)||1)*1000);}}
+function replayPose(t,dt){const F=RP.F;let i=0;while(i<F.length-2&&F[i+1].t<=t)i++;const A=F[i],B=F[Math.min(i+1,F.length-1)],k=clamp((t-A.t)/((B.t-A.t)||1),0,1),L=(a,b)=>a+(b-a)*k,LH=(a,b)=>a+wrapA(b-a)*k;const a=A.p,b=B.p,p=PLAYER;for(const n of['x','y','z','v','a','steer','steerIn','swA','rpm','pitch','roll','grade','look'])p[n==='look'?'lookYaw':n]=L(a[n]||0,b[n]||0);p.h=LH(a.h,b.h);Object.assign(p,{blink:a.blink,hazard:a.hz,lights:a.lights,gear:a.gear,vg:a.vg,blinkT:L(a.bt,b.bt<a.bt?a.bt:b.bt),wiper:a.wiper,belt:a.belt,pbrake:a.pb,abs:a.abs});RP.cur={v:p.v,acc:L(a.acc,b.acc),brk:L(a.brk,b.brk),blink:a.blink,hz:a.hz};
+  const bl=(p.blinkT%0.8)<0.4;setCarLights(p.model,{brake:RP.cur.brk>0.05||Math.abs(p.v)<0.02,turnL:p.blink==='L'||p.hazard,turnR:p.blink==='R'||p.hazard,head:p.lights,blink:bl,rev:p.gear==='R'});p.model.grp.position.set(p.x,p.y,p.z);p.model.grp.rotation.set(Math.atan(p.grade||0)+p.pitch,-p.h,p.roll,'YXZ');
+  const nx=new Map(B.v.map(q=>[q[0],q])),now=new Set();for(const q of A.v){const o=q[0],r=nx.get(o)||q;const far=Math.hypot(r[1]-q[1],r[3]-q[3])>15?q:r;now.add(o);if(!RP.shown.has(o)){RP.shown.add(o);scene.add(o.m.grp);}o.m.grp.visible=true;o.m.grp.position.set(L(q[1],far[1]),L(q[2],far[2]),L(q[3],far[3]));o.m.grp.rotation.y=-LH(q[4],far[4]);if(o.m.st!==q[6]){const s=q[6];setCarLights(o.m,{head:!!(s&1),brake:!!(s&2),turnL:!!(s&4),turnR:!!(s&8),beacon:!!(s&48),blink:!(s&32),rev:!!(s&128)});}}
+  for(const o of[...RP.shown])if(!now.has(o)){scene.remove(o.m.grp);RP.shown.delete(o);}
+  PEDS.length=0;for(const q of A.q){const r=B.q.find(w=>w[0]===q[0]&&Math.hypot(w[2]-q[2],w[4]-q[4])<1.2)||q;PEDS.push({vis:true,mode:'replay',var:q[0],kind:q[1],x:L(q[2],r[2]),y:L(q[3],r[3]),z:L(q[4],r[4]),h:q[5],v:RP.play?q[6]*RP.rate:0,ph:q[7]+(t-A.t)*q[6]*5.2});}
+  [...SIGS.values()].forEach((s,j)=>{if(A.s[j]){s.i=A.s[j][0];s.t=A.s[j][1];s.paint();}});
+  const vm=viewMode;viewMode=RP.view;placeCams(RP.snap?10:Math.max(dt,0.001));if(RP.snap&&RP.view==='chase'){for(let n=0;n<3;n++)placeCams(10);}RP.snap=false;viewMode=vm;}
+
+// ===== src/real/99_glue.js : 仕上げ（既存の教習 r1・r2 への追加、事故の記録、確認用の入口） =====
+crash=((f)=>function(reason,o){if(STAGE.over)return;f(reason,o);const l=J.log[J.log.length-1];if(l&&l.id==='crash'){Object.assign(l,{x:PLAYER.x,z:PLAYER.z,h:PLAYER.h,v:PLAYER.v});REV.mark(l);}})(crash);
+for(const id of['r1','r2']){const s=STAGES.find(q=>q.id===id);s.setup=((f)=>function(){f&&f.call(this);busPaxInit();})(s.setup);}
+// ルールの文章：数値が法令のものか目安かを、はっきり分ける（REAL の表示だけ）
+RULES.turnFast.x='徐行は「直ちに停止できる速度」で進むことです（第2条第1項第20号）。法令に速度の数値はありません。このゲームでは、交差点の中で20km/hをこえると減点します。';
+RULES.tail.x='前の車が急に止まっても追突しない距離を保ちます。法令に秒数の定めはありません。目安として「2秒以上」がよく使われます。このゲームでは、1秒未満が3秒続くと減点します。';
+RULES.bike.x='自転車の右側を通るとき、十分な間隔がなければ、間隔に応じた安全な速度で進みます。法令に数値はなく、「1m程度」「20〜30km/h程度」は警察庁が示す目安です。';
+RULES.blinkLate.x='右左折の合図は、交差点の手前の側端から30mの地点に達したときに出します（施行令第21条）。このゲームでは24mより手前なら減点しません。';
+REAL.env=store('env')||'day';if(!REAL_ENV.some(e=>e[0]===REAL.env))REAL.env='day';REAL.sway=store('sway')!==false;
+Object.assign(REAL,{CAR,HZ,HAZ,RX,REV,RP,DRV,RULEDB,RDB,CATS,turnRadii,stopDist,steerCap,roadMu,hzNeed,stopSpotOK,realScore,replayOpen,replayPose,issues,bodyHit,updatePlayer,startStage:(i)=>startStage(i),violate:(...a)=>violate(...a),setEnv:(m)=>setEnv(m),PR,rearAxle,stopLineU,busPax:()=>busPax});
 
 })();
 </script>
