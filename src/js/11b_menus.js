@@ -24,6 +24,7 @@ function showMenu(cat){STAGE.running=false;STAGE.menu=true;$('hud').hidden=true;
   const extra=cat==='sign'&&typeof signMenuExtra==='function'?signMenuExtra():'';
   ov(`<div class="card" role="dialog" aria-label="教習原簿"><header><div><div class="eyebrow">教習原簿 ・ 2026年10月の交通ルール対応</div><h1>みなみ町ドライブ教習</h1></div><div class="plate">仮免許練習中</div></header>
     <div class="body"><p class="lede">架空の「みなみ町」、都会の「さくら区」、高速道路「みなみ自動車道」、自動車学校とスーパーの駐車場、標識の練習コースを運転して、交通ルールと危ない場面への対応を練習します。違反するとその場で知らせ、結果画面で条文つきの解説を確認できます。生活道路の法定速度30km/h（2026年9月1日施行）、自転車の側方通過（2026年4月1日施行）、妨害運転（あおり運転）の対象行為の追加（同日施行）にも対応しています。</p>
+    <a class="realLink" href="real.html"><b>リアル日本ドライブ「西新宿 REAL」<small>試作版</small></b><span>高層ビル街の約600mを、新しい描画で走る（別のページで開きます。記録は別に保存）</span></a>
     <div class="tabs" role="tablist" aria-label="教習の種類">${cats.map(c=>`<button role="tab" class="tab" data-k="${c.k}" aria-selected="${c.k===cat}"><b>${esc(c.t)}</b><small>${esc(c.sub)}</small></button>`).join('')}</div>
     ${rows?`<table class="genbo"><thead><tr><th>No.</th><th>教習項目</th><th style="text-align:right">最高点</th><th>判定</th></tr></thead><tbody>${rows}</tbody></table>`:''}${extra}
     <div class="btnRow"><button class="ghost" id="bHelp">操作方法</button><button class="ghost" id="bSet">設定</button><button class="ghost" id="bAbout">このゲームについて・出典</button></div>

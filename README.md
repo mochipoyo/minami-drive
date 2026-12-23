@@ -59,6 +59,10 @@ PC（キーボード）と、スマートフォン・タブレット（タッチ
 | 自由走行（採点なし） | みなみ町／みなみ自動車道／さくら区／東京・新宿 |
 | 特殊モード | 逆走車と突然の横断（前から逆走してくる車、横断歩道のない所を急に渡ってくる女性やお年寄りに対処する。起きる場所と順番は毎回変わる。この教習だけ「怒鳴る」ボタンが使える） |
 
+## リアル日本ドライブ「西新宿 REAL」（試作版）
+
+高層ビル街の約600mを、新しい描画で走る別ページ（`real.html`）です。メニューの一番上から開けます。交通・信号・採点・操作は同じ処理を使い、記録は別に保存します。資料は `docs/real/`（01 現状分析、02 アーキテクチャ、03 ロードマップ、04 素材とライセンス、05 起動手順）にあります。
+
 ## GitHub Pages で公開する
 
 1. GitHub で新しいリポジトリを作ります（公開範囲は Public）。
@@ -85,6 +89,12 @@ assets/lib/     3Dモデルの読み込み部品（three.js r128 の GLTFLoader 
 assets/ogp.jpg  SNS で共有したときに出る画像（OGP / Twitter Card。1200×630。差し替えたら build.py の OGP_VER を上げる）
 assets/maps/    東京・新宿駅周辺の地図データ（道路網・建物・線路・緑地。tools/shinjuku で生成。約1MB、起動後に裏で読み込み）
 build.py        src/ から index.html を作るスクリプト
+build_real.py   src/ と src/real/ から real.html（西新宿 REAL）を作るスクリプト
+real.html       西新宿 REAL のページ（自動生成）
+real/           西新宿 REAL の描画（three.js r187）
+src/real/       西新宿 REAL だけの処理（既存の処理への差し込み・地図・画面）
+docs/real/      西新宿 REAL の資料と比較画像
+tools/real/     PLATEAU の中身を調べるスクリプトなど
 src/head.html   画面の部品と見た目（CSS）
 src/js/         ゲームの処理（ファイル名の順につなげて index.html に入れます）
 tools/cars/     車の3Dモデルの生成（Blender の Python モジュール）と圧縮（gltfpack）
