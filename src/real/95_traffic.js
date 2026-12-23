@@ -1,7 +1,10 @@
 // ===== src/real/95_traffic.js : 練習コース（架空）・交通の追加の動き・歩行者の種類 =====
 // 既存の交通（06a）：左側通行・車線の維持・車間・信号・一時停止・右折待ち・左折の巻き込み確認・進路変更・駐車車両をよける・バス停・緊急車両への対応 はそのまま使う
 // ---- 練習コース：坂道と、見通しの悪い交差点。REAL の区間には高低差・信号のない小さな交差点がないため、離れた場所に架空の道を作る ----
-const PR={x0:-770,z:720,cx:-535,cz:850,up:0.08};
+const PR={x0:-770,z:1250,cx:-535,cz:1420,houses:[]};// 地図の建物の範囲（南北 ±910m）の外
+{const h=(x,z,w,d,hh,st)=>PR.houses.push({p:[[x-w/2,z-d/2],[x+w/2,z-d/2],[x+w/2,z+d/2],[x-w/2,z+d/2]],h:hh,st,u:'411'});const r=rng(512);
+  for(const sx of[-1,1])for(const sz of[-1,1]){h(PR.cx+sx*12.5,PR.cz+sz*12.5,11,11,6.6+r()*2,2);h(PR.cx+sx*26,PR.cz+sz*11.5,11,9,6.4+r()*3,2);h(PR.cx+sx*11.5,PR.cz+sz*26,9,11,6.4+r()*3,2);h(PR.cx+sx*40,PR.cz+sz*12,12,10,9.6,3);h(PR.cx+sx*12,PR.cz+sz*40,10,12,9.6,3);h(PR.cx+sx*54,PR.cz+sz*12,11,10,6.6,2);h(PR.cx+sx*12,PR.cz+sz*54,10,11,6.6,2);}
+  for(let x=PR.x0+110;x<PR.x0+470;x+=26+r()*12)for(const sd of[-1,1]){if(r()<0.2)continue;const w=13+r()*9;h(x,PR.z+sd*(24+r()*6),w,11+r()*4,6.5+Math.floor(r()*3)*3.1,2);}}
 MAPS.real.def=((f)=>function(){const D=f.call(this);const pt=(id,x,z)=>D.nodes.push({id,x,z,kind:'portal'});pt('pa',PR.x0,PR.z);pt('pb',PR.x0+470,PR.z);
   D.roads.push({id:'pr1',name:'練習路（架空）',group:'pr',type:'COL',from:'pa',to:'pb',path:[[PR.x0,PR.z],[PR.x0+470,PR.z]],nF:1,nB:1,w:3.0,sh:[0.6,0],center:'white',walk:[0,0],limit:40,practice:1,
     feats:[{type:'xwalk',s:372,w:4}],prof:[[150,0],[210,4.8],[238,4.8],[298,0]],ySmooth:8});
@@ -11,15 +14,15 @@ MAPS.real.def=((f)=>function(){const D=f.call(this);const pt=(id,x,z)=>D.nodes.p
   return D;})(MAPS.real.def);
 MAPS.real.after=((f)=>function(){f.call(this);const q=sjPose('東通り',-522,-120,'N');this.busStops=q?[{name:'東通り',road:q.road,dir:q.dir,s:q.s}]:[];})(MAPS.real.after);
 MAPS.real.build=((f)=>function(B,w){f.call(this,B,w);practiceBuild(B);})(MAPS.real.build);
-function practiceBuild(B){const r=NET.byId.pr1;{const L=NET.lots.find(l=>l.id==='PRL');B.poly('road',L.poly,0.004,_rc(0,0,0),8);const x=PR.x0+53,z=PR.z-36,ring=(R,w)=>{const A=[],D=[];for(let i=0;i<=72;i++){const a=i/72*Math.PI*2;A.push({x:x+Math.cos(a)*(R-w),y:0.03,z:z+Math.sin(a)*(R-w)});D.push({x:x+Math.cos(a)*(R+w),y:0.03,z:z+Math.sin(a)*(R+w)});}B.strip('mark',A,D,0xffffff);};ring(5.2,0.06);ring(9,0.06);// 半径 5.2m（いっぱいに切ったときの外側の前輪）と 9m の円
-    for(const[a,b,c,d]of[[18.3,-67.6,87.7,-67.4],[18.3,-67.6,18.5,-3.6],[87.5,-67.6,87.7,-3.6]])B.ground('mark',PR.x0+a,PR.z+b,PR.x0+c,PR.z+d,0.03,0xffffff,1);}B.ground('grass',PR.x0-60,PR.z-90,PR.x0+530,PR.z+45,-0.03,0xffffff,4);B.ground('grass',PR.cx-95,PR.cz-80,PR.cx+95,PR.cz+80,-0.03,0xffffff,4);
+function practiceBuild(B){const r=NET.byId.pr1;{const L=NET.lots.find(l=>l.id==='PRL');B.poly('road',L.poly,0.004,_rc(0,0,0),8);const x=PR.x0+53,z=PR.z-36,ring=(R,w)=>{const D=[],A=[];for(let i=0;i<=72;i++){const a=i/72*Math.PI*2;A.push({x:x+Math.cos(a)*(R-w),y:0.03,z:z+Math.sin(a)*(R-w)});D.push({x:x+Math.cos(a)*(R+w),y:0.03,z:z+Math.sin(a)*(R+w)});}B.strip('mark',D,A,0xffffff);};ring(5.2,0.06);ring(9,0.06);// 半径 5.2m（いっぱいに切ったときの外側の前輪）と 9m の円
+    for(const[a,b,c,d]of[[18.3,-67.6,87.7,-67.4],[18.3,-67.6,18.5,-3.6],[87.5,-67.6,87.7,-3.6]])B.ground('mark',PR.x0+a,PR.z+b,PR.x0+c,PR.z+d,0.03,0xffffff,1);}B.ground('grass',-1300,1000,300,1900,-0.04,0xffffff,4);
   for(let s=140;s<308;s+=4)for(const sd of[-1,1]){const e=(q)=>{const[lo,hi]=r.tRange(q);return sd<0?lo:hi;};const a=r.pt(s,e(s)),b=r.pt(s+4,e(s+4)),c={x:b.x,y:-0.05,z:b.z},d={x:a.x,y:-0.05,z:a.z};if(sd<0)B.quad4('conc',a,b,c,d,0xffffff,[[0,0],[1,0],[1,1],[0,1]]);else B.quad4('conc',b,a,d,c,0xffffff,[[0,0],[1,0],[1,1],[0,1]]);
       if((s/4|0)%2===0){const P=r.pt(s,e(s)+sd*0.18);B.cyl('metal',P.x,P.y+0.35,P.z,0.05,0.7,0xe8e8e2,6);}}
   // 裏通りの角：塀と家（左右の見通しをさえぎる）。道の端から 0.9m 外側
   const H=2.7;for(const sx of[-1,1])for(const sz of[-1,1]){const x=PR.cx+sx*(H+0.9),z=PR.cz+sz*(H+0.9);B.box('conc',x+sx*13,0.95,z,26,1.9,0.14,0xffffff);B.box('conc',x,0.95,z+sz*13,0.14,1.9,26,0xffffff);
-    B.box('def',x+sx*8.5,3.1,z+sz*8.5,11,6.2,11,[0xcfc6b4,0xb9bfc2,0xd8d2c6,0xa9a295][(sx+1)+(sz+1)/2]);B.box('def',x+sx*8.5,6.35,z+sz*8.5,11.8,0.3,11.8,0x4b4e52);B.box('def',x+sx*20,2.6,z+sz*9,8,5.2,12,0xc4bdaf);B.box('def',x+sx*9,2.6,z+sz*21,12,5.2,8,0xbfc3c0);}
+}
   // カーブミラー（南から来る車の正面右）
-  {const x=PR.cx+2.95,z=PR.cz-2.95;B.cyl('metal',x,1.4,z,0.045,2.8,0xe07a22,8);B.cyl('metal',x,2.95,z+0.03,0.34,0.05,0xe07a22,20,Math.PI/2);}}
+  {const x=PR.cx+2.95,z=PR.cz-2.95;B.cyl('metal',x,1.4,z,0.045,2.8,0xe07a22,8);const disc=(rad,t,dz,c)=>B.addGeo('metal',GEO.cyl,new THREE.Matrix4().compose(new V3(x-dz*0.35,2.85,z+dz),new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI/2+0.12,0,0.34)),new V3(rad,t,rad)),c);disc(0.4,0.05,0.05,0xe07a22);disc(0.35,0.05,0.075,0xc9d6dc);}}
 {const f=spawnLanes;spawnLanes=()=>f().filter(l=>!l.road.def.practice);}
 spawnTraffic=((f)=>function(n,o={}){const g=o.filter;return f(n,Object.assign({},o,{filter:(l)=>!l.road.def.practice&&(!g||g(l))}));})(spawnTraffic);
 // 信号の直前に走ったまま現れて止まれない、ということがないように、停止線までの距離で速さを抑える（置いた直後の車が赤信号をこえていた）
@@ -36,6 +39,8 @@ function courtesy(v){if(v.kind!=='car'||v.conn||!v.lane||v.script||v.type==='amb
   if(p&&STAGE.running&&v.aggr<0.62&&(p.blink==='L'||p.blink==='R')&&p.loc&&p.loc.kind==='road'&&p.loc.road===l.road&&J.dir===l.dir&&J.lane&&J.lane!==l&&p.t-(p.blinkStart||0)>1){const nb=J.lane.neighbor(p.blink==='R'?1:-1,J.s);if(nb===l){const d=(J.s-l.sOf(v.u))*l.dir-v.L/2-p.L/2;if(d>5&&d<26&&v.v>2)cap=Math.max(2.5,Math.min(v.v,p.v*0.86+0.6));}}
   for(const o of VEH){if(o.type!=='bus'||o===v||o.hidden||o.conn||!o.lane||o.lane.road!==l.road||o.lane.dir!==l.dir||!(o.busDepT>0)||v.lane.idx>1)continue;const d=(o.lane.sOf(o.u)-l.sOf(v.u))*l.dir-o.L/2-v.L/2;if(d>-2&&d<24&&(o.lane===l||v.next&&v.next.need))cap=Math.min(cap===null?99:cap,Math.max(0,d*0.25));}
   return cap;}
+// 停止線の手前でほとんど止まっている車は、黄に変わってから出ない（元の計算では、線まで0.5m以内だとそのまま出ていた）
+updateVeh=((f)=>function(v,dt){let hold=false;if(!v.decideOnly&&!v.conn&&v.lane&&v.v<0.8&&!v.script){const n=v.lane.endNode();if(n&&n.kind==='x'&&n.signal){const s=SIGS.get(n.k),d=stopLineU(v.lane)-v.u-v.L/2;hold=!!s&&d>-0.1&&d<3&&s.stateFor(v.lane.entryLeg())==='Y';}}const v0=v.v;f(v,dt);if(hold&&!v.conn)v.v=Math.min(v.v,Math.max(0,v0-3*dt));})(updateVeh);
 // 緊急車両に譲るときの減速をおだやかにする（元の計算では、目標の速さが急に下がって強いブレーキになる）
 const softAmb=(v)=>AMB&&AMB.active&&v.type!=='amb'&&!v.conn&&!(v.ldGap<8+v.v*1.2);
 updateVeh=((f)=>function(v,dt){const v1=v.v,sa=softAmb(v);f(v,dt);if(sa&&!v.script&&!v.hidden){if(v.lastAcc<-3.4&&v.stopWhy!=='L152'&&v.stopWhy!=='L163'&&v.stopWhy!=='XW')v.lastAcc=-3.4;if(!v.decideOnly&&v.v<v1-3.4*dt&&v.stopWhy!=='L152'&&v.stopWhy!=='L163'&&v.stopWhy!=='XW')v.v=v1-3.4*dt;}})(updateVeh);

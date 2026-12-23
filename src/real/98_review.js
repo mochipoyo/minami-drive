@@ -29,7 +29,7 @@ function realScore(){const m=REV.m,L=J.log,S={},why={};const sum=(ids)=>L.filter
   // ブレーキ
   S.brake=cl(100-sum(CATOF.brake)*18-Math.min(35,m.brkHard*14)-(m.stopN?m.stopJerk/m.stopN*25:0)-Math.min(15,m.abs*10));add('brake',`理由のない強い減速 ${m.brkHard.toFixed(1)}秒・止まり際の衝撃 ${m.stopJerk}／${m.stopN}回`);
   // ハンドル
-  {const w=m.stN?m.stR/m.stN:0,d=m.devN?m.dev/m.devN:0;S.steer=cl(100-sum(CATOF.steer)*15-Math.max(0,w-0.35)*45-Math.max(0,d-0.35)*70-Math.min(20,m.lat*4)-Math.min(20,m.slip*12));add('steer',`車線の中央からのずれ 平均 ${d.toFixed(2)}m${m.slip>0.1?'・曲がりきれず外へふくらんだ':''}`);}
+  {const w=m.stN?m.stR/m.stN:0,d=m.devN?m.dev/m.devN:0;S.steer=cl(100-sum(CATOF.steer)*15-Math.max(0,w-0.35)*45-Math.max(0,d-0.35)*70-Math.min(20,m.lat*4)-Math.min(20,m.slip*12));add('steer',`${m.devN>2?`車線の中央からのずれ 平均 ${d.toFixed(2)}m`:'直線を走った時間が短いため、ずれは評価していない'}${m.slip>0.1?'・曲がりきれず外へふくらんだ':''}`);}
   // 歩行者
   {const e=L.filter(l=>CATOF.ped.includes(l.id)).length,g=J.good.includes('pedYield')||HZ.cur.some(x=>x.k==='xwalkPed'&&x.ok);const near=L.filter(l=>l.id==='near'&&/歩行者/.test(l.note||'')).length;const hit=crash&&/歩行者|子ども/.test(crash.note);const met=e||g||near||hit||HZ.cur.some(x=>x.rv&&['parkedPed','xwalkPed'].includes(x.k));if(!met)S.ped=null;else{S.ped=hit?0:cl(100-e*35-near*20);add('ped',hit?'歩行者と接触した':e+near?`配慮が足りなかった場面 ${e+near}件`:'歩行者のために止まる・待つことができた');}}
   // 総合：該当する項目の重みつき平均。重大な違反は59点、事故は30点を上限にする

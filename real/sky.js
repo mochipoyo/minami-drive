@@ -29,7 +29,7 @@ void main(){float th=(vUv.x-.5)*6.2831853,ph=(vUv.y-.5)*3.1415927;vec3 d=vec3(co
     float n2=fb(p+w*.9+normalize(sun.xz)*.10);float lit=clamp(.5+(n-n2)*3.2,0.,1.);vec3 zen=sky(vec3(0.,1.,0.),sun)*20.;
     vec3 cc=mix(zen*1.6+vec3(.16),sc*.95+zen*.5,lit);cc=mix(cc,c,exp(-d.y*9.)*.75);c=mix(c,cc,cv*smoothstep(.02,.16,d.y)*.92);
     float ci=smoothstep(.45,.85,fb(vec2(p.x*.35+p.y*.12,p.y*1.5)+20.))*.22;c=mix(c,sc*.7+zen*.4,ci*smoothstep(.05,.3,d.y));}
-  if(over>0.){float h=fbO(d);c=mix(c,vec3(.60,.64,.69)*(.62+.38*smoothstep(-.05,.8,d.y))*(.82+.3*h)*(.10+.62*max(sun.y,0.)),over);}
+  if(over>0.){float h=fbO(d);c=mix(c,vec3(.545,.635,.755)*(.62+.38*smoothstep(-.05,.8,d.y))*(.82+.3*h)*(.10+.62*max(sun.y,0.)),over);}
   if(d.y<0.)c=mix(c,vec3(.16,.155,.145)*max(sun.y,.05)*.9,smoothstep(0.,-.03,d.y));
   gl_FragColor=vec4(c,1.);}`;
 export function createSky(renderer, scene) {

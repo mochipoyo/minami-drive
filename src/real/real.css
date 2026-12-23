@@ -35,3 +35,4 @@ body.touch #realStats button{pointer-events:auto}
 #rpBar{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:16;width:min(640px,calc(100vw - 20px));box-sizing:border-box;background:rgba(10,13,16,.88);color:#eef2f0;border-radius:12px;padding:10px 14px;font-size:13px}
 #rpBar .rpT span{display:block;font-size:12.5px;color:#c9d2ce;font-variant-numeric:tabular-nums}#rpBar input{width:100%;margin:8px 0}#rpBar .rpB{display:flex;gap:6px;flex-wrap:wrap}
 #rpBar button{font:700 13px var(--f-ui);background:#2c363d;color:#fff;border:0;border-radius:8px;min-height:40px;padding:0 12px}#rpBar button[aria-pressed=true]{background:#fff;color:#111}
+body.touch.wp #ctrlBar{grid-template-columns:repeat(6,minmax(0,1fr))}

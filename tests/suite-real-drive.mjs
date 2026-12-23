@@ -12,7 +12,7 @@ export default async function ({ browser, url, rep }) {
     window.T = { set(acc, brk, st = 0) { pad.buttons[7].value = acc; pad.buttons[6].value = brk; const a = Math.abs(st); pad.axes[0] = a ? Math.sign(st) * (Math.pow(a, 1 / 1.7) * 0.9 + 0.1) : 0; },
       start(env = 'day') { S.auto(false); R.setEnv('day'); R.env = env; window.__seed = 1; S.startStage(S.STAGES.findIndex(s => s.id === 'r3')); for (const e of S.EVS) e.cleanup && e.cleanup(); S.EVS.length = 0; T.set(0, 0); Object.assign(S.P, { belt: true, gear: 'D', pbrake: false }); S.J.started = true; },
       put(s, v, dir = 1) { const r = S.NET.byId.pr1, l = r.lanes(dir)[0], P = l.pos(l.uOf(s), 0); Object.assign(S.P, { x: P.x, z: P.z, y: P.y, h: P.h, v, a: 0, steer: 0, steerIn: 0, th: 0, bp: 0, aLat: 0, yaw: 0, frozen: false }); S.P.loc = S.locate(P.x, P.z, P.y); },
-      LX: -717, LZ: 684, // 広場の中央
+      LX: -717, LZ: 1214, // 広場の中央
       run(n, f) { for (let i = 0; i < n; i++) { S.step(1, 1 / 60); if (f && f(i) === false) break; } } }; });
   { const v = await page.evaluate(() => { T.start(); T.put(20, 0); T.run(600); const c = S0().v * 3.6; T.set(0, 0.6); T.run(60); return { creep: c, stop: S0().v }; function S0() { return window.__sim.P; } });
     ok('クリープ：アクセルを踏まなくても、時速5〜8kmでゆっくり進み、ブレーキで止まる', v.creep > 5 && v.creep < 8 && v.stop === 0, v); }

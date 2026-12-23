@@ -30,7 +30,7 @@ DRV.cfg=store('pads')||{};if(typeof requestAnimationFrame!=='undefined')requestA
 // ---- ワイパー（T キー・ボタン）：切 → 低速 → 高速 ----
 BTNS.push(['wp','ワイパー','T','切/低速/高速']);KEYMAP.KeyT='wp';CTL.kb.wp='Tキー';CTL.touch.wp='［ワイパー］ボタン';
 act=((f)=>function(id,down){if(id==='wp'){const p=PLAYER;if(!down||!p||!STAGE.running||STAGE.over||STAGE.paused)return;p.wiper=((p.wiper||0)+1)%3;SFX.click&&SFX.click();hudT=0;return;}f(id,down);})(act);
-updateHud=((f)=>function(dt){f(dt);const w=$('cb_wp'),p=PLAYER;if(w&&p){const show=wetRoad()||p.wiper>0;if(w.hidden===show)w.hidden=!show;w.classList.toggle('on',p.wiper>0);w.classList.toggle('hint',wetRoad()&&!p.wiper&&hintId===null);w.querySelector('small').textContent=['切','低速','高速'][p.wiper||0];}
+updateHud=((f)=>function(dt){f(dt);const w=$('cb_wp'),p=PLAYER;if(w&&p){const show=wetRoad()||p.wiper>0;if(w.hidden===show||document.body.classList.contains('wp')!==show){w.hidden=!show;document.body.classList.toggle('wp',show);}w.classList.toggle('on',p.wiper>0);w.classList.toggle('hint',wetRoad()&&!p.wiper&&hintId===null);w.querySelector('small').textContent=['切','低速','高速'][p.wiper||0];}
   const t=$('limitTag');if(t)t.textContent=limitTagText();})(updateHud);
 // ---- 設定：ゲームパッド・ハンドル型コントローラーの合わせ込み ----
 function showPad(back){const pads=()=>{let l=[];try{l=[...(window.__pads||(navigator.getGamepads?navigator.getGamepads():[]))].filter(Boolean);}catch(e){}return l;};let timer=null;const stop=()=>clearInterval(timer);
