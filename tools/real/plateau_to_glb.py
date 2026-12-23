@@ -8,7 +8,7 @@
   python3 tools/real/plateau_to_glb.py --selftest
 できるもの（assets/real/plateau/）:
   manifest.json        建物の一覧（ID・位置・高さ・階数・建築年・用途・使った LOD・外観画像の有無・置き換える建物の番号）
-  b_<列>_<行>.glb      120m 角ごとの建物（位置・法線・UV・外観画像）
+  pack0.bin など       120m 角ごとの建物の GLB（位置・法線・UV・外観画像）を並べたもの。--no-pack なら b_<列>_<行>.glb のまま
   terrain.json         --dem を付けたとき：道路の中心線に沿った標高（道路の勾配を作るための資料）
 ゲームは manifest.json があれば読み込み、同じ場所の仮の建物と差し替えます（real/plateau.js）。
 
@@ -18,6 +18,7 @@
 """
 import argparse
 import collections
+import hashlib
 import io
 import json
 import math
@@ -390,6 +391,26 @@ class Dem:
         return None
 
 
+def pack(out, limit=20 << 20):
+    """b_*.glb を20MBごとのファイル（pack*.bin）にまとめる。読み込みの回数が減る。中身は GLB をそのまま並べたもの"""
+    f = os.path.join(out, 'manifest.json'); man = json.load(open(f, encoding='utf-8')); bufs = [bytearray()]; h = hashlib.sha1()
+    for old in os.listdir(out):
+        if re.fullmatch(r'pack\d+\.bin', old):
+            os.remove(os.path.join(out, old))
+    for c in man['cells']:
+        p = os.path.join(out, c['file']); b = open(p, 'rb').read(); h.update(b)
+        if bufs[-1] and len(bufs[-1]) + len(b) > limit:
+            bufs.append(bytearray())
+        c.update(pack=f'pack{len(bufs) - 1}.bin', at=len(bufs[-1]), bytes=len(b)); bufs[-1] += b + b'\0' * (-len(b) % 4); os.remove(p)
+    for i, b in enumerate(bufs):
+        with open(os.path.join(out, f'pack{i}.bin'), 'wb') as g:
+            g.write(b)
+    man['build'] = h.hexdigest()[:8]
+    with open(f, 'w', encoding='utf-8') as g:
+        json.dump(man, g, ensure_ascii=False, separators=(',', ':'))
+    return len(bufs)
+
+
 def terrain(dem, out, data, box, log=print):
     """道路の中心線に沿った標高を 5m ごとに読み取る。返り値：(x, z, 標高) の一覧（立体交差の橋は、下の地面の高さになる点に注意）"""
     R, pts = {}, []
@@ -488,7 +509,7 @@ def selftest():
 
 
 def main():
-    ap = argparse.ArgumentParser(description='PLATEAU CityGML → GLB（西新宿 REAL）'); ap.add_argument('source', nargs='?'); ap.add_argument('--out', default=os.path.join(ROOT, 'assets', 'real', 'plateau')); ap.add_argument('--zone', default='-1000,-520,-150,440', help='x0,z0,x1,z1（m）。負の値で始まるので --zone=-1000,… と書く'); ap.add_argument('--lod', type=int, default=3, help='使う LOD の上限'); ap.add_argument('--texel', type=float, default=.14, help='外観画像の細かさの上限（m/画素）'); ap.add_argument('--atlas', type=int, default=2048); ap.add_argument('--dem', action='store_true', help='道路の標高も取り出す'); ap.add_argument('--sample', metavar='DIR', help='動作確認用の CityGML を作る'); ap.add_argument('--selftest', action='store_true'); a = ap.parse_args()
+    ap = argparse.ArgumentParser(description='PLATEAU CityGML → GLB（西新宿 REAL）'); ap.add_argument('source', nargs='?'); ap.add_argument('--out', default=os.path.join(ROOT, 'assets', 'real', 'plateau')); ap.add_argument('--zone', default='-1000,-520,-150,440', help='x0,z0,x1,z1（m）。負の値で始まるので --zone=-1000,… と書く'); ap.add_argument('--lod', type=int, default=3, help='使う LOD の上限'); ap.add_argument('--texel', type=float, default=.14, help='外観画像の細かさの上限（m/画素）'); ap.add_argument('--atlas', type=int, default=2048); ap.add_argument('--dem', action='store_true', help='道路の標高も取り出す'); ap.add_argument('--no-pack', action='store_true', help='b_*.glb のまま残す'); ap.add_argument('--sample', metavar='DIR', help='動作確認用の CityGML を作る'); ap.add_argument('--selftest', action='store_true'); a = ap.parse_args()
     if a.selftest:
         sys.exit(0 if selftest() else 1)
     if a.sample:
@@ -501,6 +522,7 @@ def main():
         box = (zone[0] - 80, zone[1] - 80, zone[2] + 80, zone[3] + 80); street = terrain(Dem(src, box), a.out, data, box)
         street = [q for q in street if q[3] not in ('議事堂通り', '都庁通り')]  # 橋の区間は地面と路面の高さが違うので、基準に使わない
     convert(src, a.out, zone, a.lod, a.texel, a.atlas, data['buildings'], street=street, focus=ins.ZONE)
+    print(f'{pack(a.out)} 個のファイル（pack*.bin）にまとめました') if not a.no_pack else None
     print(f'できました: {a.out}\n次: python3 build_real.py → ローカルサーバーで real.html を開く')
 
 

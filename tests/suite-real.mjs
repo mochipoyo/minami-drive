@@ -46,4 +46,9 @@ export default async function ({ browser, url, rep }) {
     const v = await page.evaluate(() => { const G = window.__real; G.gfx.setPixelRatio(1); G.compare(true, 1); window.__sim.render(); window.__sim.render(); const c = document.createElement('canvas'); c.width = 64; c.height = 36; const x = c.getContext('2d'); x.drawImage(document.getElementById('gl'), 0, 0, 64, 36); const d = x.getImageData(0, 0, 64, 18).data; let s = 0, s2 = 0; for (let i = 0; i < d.length; i += 4) { const l = (d[i] + d[i + 1] + d[i + 2]) / 3; s += l; s2 += l * l; } const n = d.length / 4; return { q: G.stats().quality, mean: s / n, sd: Math.sqrt(s2 / n - (s / n) ** 2) }; });
     rep.ok(S, `画質「${q}」で街並みが描ける`, v.q === q && v.mean > 40 && v.mean < 215 && v.sd > 18 && !errors.length, JSON.stringify(v) + errors.join(' / ')); await ctx.close();
   }
+  { // 建物データが読めないとき：推定の外壁の建物で埋める
+    const { ctx, page } = await openPage(browser, url + 'real.html?q=low', { initScripts: [{ fn: () => { window.__hold = true; const f = window.fetch; window.fetch = (u, o) => /pack\d+\.bin/.test(String(u)) ? Promise.reject(new Error('test')) : f(u, o); } }] }); await ready(page);
+    const r = await page.evaluate(async () => { if (!window.REAL_PLATEAU) return null; const n = await window.__real.gfx.city.ready; const B = window.__real.gfx.city.B; return { n, far: B.meshes.filter(m => m.userData.plateau).length, tri: B.meshes.reduce((s, m) => s + m.geometry.attributes.position.count / 3, 0), hidden: document.getElementById('loadMsg').hidden }; });
+    rep.ok(S, '建物データが読めなくても、仮の建物で遊べる', !r || (r.n === -1 && r.far === 0 && r.tri > 50000), JSON.stringify(r)); await ctx.close();
+  }
 }

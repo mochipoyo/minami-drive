@@ -3,14 +3,14 @@ MENU_CATS.length=0;MENU_CATS.push({k:'real',t:'リアル日本ドライブ',sub:
 const REAL_QN={auto:'自動',ultra:'最高',high:'高',mid:'中',low:'低'};
 function showMenu(){STAGE.running=false;STAGE.menu=true;$('hud').hidden=true;applyMirrors();$('eew').hidden=true;$('phone').hidden=true;const b=BEST.r1;
   ov(`<div class="card" role="dialog" aria-label="西新宿 REAL"><header><div><div class="eyebrow">リアル日本ドライブ</div><h1>西新宿 REAL</h1></div><div class="plate">試作版</div></header>
-  <div class="body"><p class="lede">東京・西新宿の高層ビル街、約600mの試験区間です。道路の形・車線数と建物の外形・高さは実在の地図データから、外壁・舗装・植栽の細かい見た目は仮で作っています。</p>
+  <div class="body"><p class="lede">東京・西新宿の高層ビル街、約600mの試験区間です。建物は国土交通省 PLATEAU の実在の形と外観画像、道路の形・車線数は地図データから作っています。1〜2階の店構え・舗装・植栽・標識の位置などは推定です。</p>
   <div class="realEntry"><button data-i="0"><b>教習：高層ビル街の右折レーン${b?`　<small>最高 ${b.score}点</small>`:''}</b><span>${esc(STAGES[0].desc)}</span></button>
   <button data-i="1"><b>自由走行</b><span>${esc(STAGES[1].desc)}</span></button><button id="bCmp"><b>画質の比較</b><span>運転席の同じ位置・同じ向きから、もとのゲームと見比べる</span></button></div>
   <div class="btnRow"><button class="ghost" id="bSet">設定（画質：${REAL_QN[REAL.q]}）</button><button class="ghost" id="bHelp">操作方法</button><button class="ghost" id="bAbout">出典・注意</button><a class="ghost" style="text-decoration:none;color:inherit" href="index.html">もとのゲームへもどる</a></div>
   <p class="small">記録はもとのゲームとは別に保存されます。</p></div></div>`);
   document.querySelectorAll('.realEntry [data-i]').forEach(e=>e.onclick=()=>showIntro(+e.dataset.i));$('bCmp').onclick=()=>realCompare(true);$('bSet').onclick=()=>showSettings(showMenu);$('bHelp').onclick=()=>showHelp(showMenu);$('bAbout').onclick=showAbout;}
-function showAbout(){ov(`<div class="card"><header><h2>出典・注意</h2></header><div class="body"><ul class="vlist"><li class="good"><b>実在のデータをもとにした部分</b>道路の位置・車線数・信号の有無（OpenStreetMap）、建物の外形と高さ（国土交通省 PLATEAU 新宿区 2025）、太陽の位置（緯度と10月15日の時刻から計算）</li>
-  <li class="info"><b>仮の見た目の部分</b>建物の窓割り・外壁の色と材質、1階のロビー、歩道の舗装、街路樹の本数と種類、街路灯・ガードパイプ・標識・点字ブロック・マンホールの位置、補修跡、議事堂通りの橋の高さ（6.2m は推定）</li><li><b>再現していない部分</b>地形の高低差、中央通りの地下車道、店名・企業名・ロゴ（実在のものは使っていません）</li></ul>
+function showAbout(){ov(`<div class="card"><header><h2>出典・注意</h2></header><div class="body"><ul class="vlist"><li class="good"><b>実在のデータをもとにした部分</b>道路の位置・車線数・信号の有無（OpenStreetMap）、建物の形・高さ・上の階の外観（国土交通省 PLATEAU 新宿区 2025。航空写真による画像を加工）、太陽の位置（緯度と10月15日の時刻から計算）</li>
+  <li class="info"><b>仮の見た目の部分</b>建物の1〜2階の外壁と店構え・柱・庇、遠くの建物の外壁、歩道の舗装、街路樹の本数と種類、街路灯・ガードパイプ・標識・点字ブロック・マンホールの位置、補修跡、議事堂通りの橋の高さ（6.2m は推定）</li><li><b>再現していない部分</b>地形の高低差、中央通りの地下車道、現在の店の並び。独自に作った看板・店名は架空です（建物の外観画像には、撮影時の実在の看板が写っている所があります。提携・後援を示すものではありません）</li></ul>
   <p class="small">${REAL_CREDITS}。出典のデータを加工して作成しています。実際の運転では、現地の標識・標示と最新の公式情報に従ってください。</p><p class="small"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap の著作権</a>　<a href="https://www.mlit.go.jp/plateau/site-policy/" target="_blank" rel="noopener">PLATEAU サイトポリシー</a></p><div class="btnRow"><button class="go" id="bOk">もどる</button></div></div></div>`);$('bOk').onclick=()=>showMenu();}
 function showSettings(back){const row=(id,l,v)=>`<label class="opt" for="${id}"><span>${l}</span><input type="checkbox" id="${id}" ${v?'checked':''}></label>`;
   ov(`<div class="card"><header><h2>設定</h2></header><div class="body"><label class="opt" for="sQual"><span>画質（変えるとページを読み込み直します）<br><small style="font-weight:400;color:#4d5d55">重いときは「中」か「低」に。画面の細かさは動きに合わせて自動で変わります</small></span><select id="sQual">${REAL_Q.map(k=>`<option value="${k}">${REAL_QN[k]}</option>`).join('')}</select></label>
