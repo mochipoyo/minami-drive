@@ -107,5 +107,5 @@ function boardMats(M, map, q) { const t = new THREE.CanvasTexture(map.boards.can
 export function createCity(ctx) { const { scene, legacy, map, q } = ctx; const M = groundMaterials(q); const near = facadeMaterial(q === 'low' ? 0 : 1), far = q === 'low' ? near : facadeMaterial(0); const focus = { x: (map.zone.x0 + map.zone.x1) / 2, z: (map.zone.z0 + map.zone.z1) / 2 };
   const pl = map.plateau, skip = new Set(pl ? pl.buildings.flatMap(b => b.replaces) : []); const DM = boardMats(M, map, q);
   const B = buildBuildings(map.data, scene, near, far, focus, skip); const D = buildDetails(scene, B.list, DM, map, q); B.detail = D; const trees = plantTrees(scene, map.trees, map.shrubs, q); if (map.deck && map.deck.length) buildDeck(scene, map.deck, M);
-  const ready = pl ? loadPlateau(scene, pl, near, q === 'low' ? 4 : 16).then(m => { B.meshes.push(...m); return m.length; }) : Promise.resolve(0);
+  const ready = pl ? loadPlateau(scene, pl, near, q === 'low' ? 4 : 16, { low: 0.36, mid: 0.5, high: 1, ultra: 1 }[q], q === 'low' ? 0 : 1).then(m => { B.meshes.push(...m); return m.length; }) : Promise.resolve(0);
   return { M, B, D, trees, ready }; }

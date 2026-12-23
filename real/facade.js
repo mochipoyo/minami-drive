@@ -80,14 +80,24 @@ const MAPF = `#include <map_fragment>
   vec2 wob=(h22(id+sd*9.)-.5)*.011+(vec2(vn(vec2(u,v)*.9+id*3.),vn(vec2(u,v)*.9+id*5.+9.))-.5)*.010;gN=normalize(N+(T*wob.x+vec3(0.,1.,0.)*wob.y)*gWin);
   if(side*glass>.5)gN=normalize(T*nT.x+vec3(0.,nT.y,0.)+N*nT.z+1e-4);gSky=gWin;
   }}`;
-export function facadeMaterial(detail = 1) {
+// photo：PLATEAU の外観画像。上の階は画像、1〜2階（隣の建物の写り込みやぼけが多い所）は画像の色に合わせた推定の外壁
+const PHF = `
+{ vec3 ph=phCol(texture2D(tP,vUP).rgb); float H=vB.y,cut=H>45.?10.4:H>9.?4.2:0.; float k=vWN.y>.5?1.:smoothstep(cut-.03,cut+.03,vRU.y); float wall=1.-smoothstep(.3,.6,abs(vWN.y)); float gl=wall*(1.-smoothstep(.05,.19,dot(ph,vec3(.3,.6,.1)))); float d=length(vWP-cameraPosition),nk=exp(-d*.018); ph*=1.+nk*.26*(vn(vRU*13.)+vn(vRU*41.)-1.);
+  float bnd=(1.-step(.5,vWN.y))*step(.1,cut)*(1.-smoothstep(.28,.32,abs(vRU.y-cut-.1))); ph=mix(ph,ph*.6+.10,bnd*.6);
+  diffuseColor.rgb=mix(diffuseColor.rgb,ph,k); totalEmissiveRadiance*=1.-k; gWin*=1.-k; gSky=max(gSky*(1.-k),gl*k*.55); gRough=mix(gRough,mix(.78,.14,gl),k); gSunMul=mix(gSunMul,1.,k); gN=normalize(mix(gN,vWN,k)); }`;
+const PH = `uniform sampler2D tP; varying vec2 vUP; float gGl=0.;
+vec3 phCol(vec3 c){float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,.74)*vec3(1.09,1.0,.915);return pow(max(c,0.),vec3(.84))*1.20+.006;}
+`;
+export function facadeMaterial(detail = 1, photo = null) {
   const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, metalness: 0, envMapIntensity: 1 });
+  if (photo) m.side = THREE.DoubleSide;
   return fx(m, (sh) => {
+    if (photo) sh.uniforms.tP = { value: photo };
     sh.uniforms.uDetail = { value: detail };
-    varyings(sh, 'attribute vec4 bld; attribute vec3 bcol; attribute vec2 bex; flat varying vec4 vB; flat varying vec2 vE; flat varying vec3 vWN; flat varying vec3 vCol;', 'vB=bld;vE=bex;vCol=bcol;vWN=normalize(normal);', FS);
+    varyings(sh, (photo ? 'attribute vec2 uvp; varying vec2 vUP;' : '') + 'attribute vec4 bld; attribute vec3 bcol; attribute vec2 bex; flat varying vec4 vB; flat varying vec2 vE; flat varying vec3 vWN; flat varying vec3 vCol;', (photo ? 'vUP=uvp;' : '') + 'vB=bld;vE=bex;vCol=bcol;vWN=normalize(normal);', (photo ? PH : '') + FS);
     sh.fragmentShader = sh.fragmentShader
       .replace('vec4 diffuseColor = vec4( diffuse, opacity );', 'vec4 diffuseColor = vec4( diffuse, opacity ); float gRough=.7,gMetal=0.; vec3 gN=vWN;')
-      .replace('#include <map_fragment>', MAPF)
+      .replace('#include <map_fragment>', photo ? MAPF.replace('vec3 col=vCol;', 'vec3 col=mix(phCol(textureLod(tP,vUP,4.5).rgb),vCol,.45);') + PHF : MAPF)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = gRough;')
       .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = gMetal;')
       .replace('#include <normal_fragment_maps>', 'normal = normalize(mat3(viewMatrix)*gN);')
@@ -98,7 +108,7 @@ export function facadeMaterial(detail = 1) {
           vec3 q=vWP+rw*70./max(length(rw.xz),.35);vec2 c=floor(q.xz/34.);float hb=h21(c+3.)*h21(c+11.)*150.+18.;float ed=fwidth(q.y)+.5;float oc=smoothstep(hb+ed,hb-ed,q.y);
           float al=dot(q.xz,vec2(hd.y,-hd.x));float w=band(al,.6,2.6,3.2,fwidth(al)+.1)*band(q.y,1.,3.,3.9,fwidth(q.y)+.1);float li=.055+.36*max(0.,dot(hd,-normalize(uSunW.xz)))*uSunW.y*step(.35,h21(c+21.));vec3 bc=mix(vec3(.9,.88,.84),vec3(.62,.66,.70),h21(c+5.))*li;bc=mix(bc,vec3(.045,.06,.075),w*.88);{float tr=vn(vec2(al*.35,q.y*.4))*9.+2.;bc=mix(vec3(.022,.032,.014)*(1.+vn(vec2(al,q.y)*2.)*1.5),bc,smoothstep(tr-1.2,tr+1.2,q.y));bc=mix(vec3(.10,.10,.098),bc,smoothstep(.0,.6,q.y));}
           radiance=mix(radiance,bc,oc*gSky*.92);}`);
-  }, 'facade' + detail);
+  }, 'facade' + detail + (photo ? 'p' : ''));
 }
 // 形式と色の割り当て。用途（PLATEAU のコード）・高さ・階数から建物の種類を決め、色は乱数（推定）
 const SRGB = (h) => new THREE.Color(h);
@@ -123,13 +133,13 @@ function splitTri(b) { const P = b.p; let a = 0, x = 0, z = 0; for (let i = 0; i
 // 建物を 260m 角のまとまりごとに1つの形にする
 export function buildBuildings(data, scene, matNear, matFar, focus, skip) {
   const cells = new Map(); const S = 260; let count = 0, tris = 0; const r = rng(20), list = [], kinds = {}; const L0 = [];
-  data.buildings.forEach((b, i) => { if (b.p.length < 3 || (skip && skip.has(i))) return; let cx = 0, cz = 0; for (const p of b.p) { cx += p[0]; cz += p[1]; } cx /= b.p.length; cz /= b.p.length; const n = NAMED.find(n => b.h > n.h && Math.hypot(n.x - cx, n.z - cz) < n.r); if (n && n.tri) { const [lo, hi] = splitTri(b); L0.push([lo, { st: 0, c: 0x9aa3a8 }], [hi, n]); } else L0.push([b, n]); });
-  for (const [b, named] of L0) { let P = b.p; const h = Math.max(2.6, b.h); let area = 0; for (let i = 0; i < P.length; i++) { const a = P[i], c = P[(i + 1) % P.length]; area += a[0] * c[1] - c[0] * a[1]; } if (area > 0) P = P.slice().reverse(); area = Math.abs(area) / 2;
-    let cx = 0, cz = 0; for (const p of P) { cx += p[0]; cz += p[1]; } cx /= P.length; cz /= P.length; const key = Math.floor(cx / S) + ',' + Math.floor(cz / S); let g = cells.get(key); if (!g) cells.set(key, g = { p: [], n: [], u: [], b: [], c: [], e: [], cx: (Math.floor(cx / S) + 0.5) * S, cz: (Math.floor(cz / S) + 0.5) * S });
+  data.buildings.forEach((b, i) => { if (b.p.length < 3) return; const ph = !!(skip && skip.has(i)); let cx = 0, cz = 0; for (const p of b.p) { cx += p[0]; cz += p[1]; } cx /= b.p.length; cz /= b.p.length; const n = NAMED.find(n => b.h > n.h && Math.hypot(n.x - cx, n.z - cz) < n.r); if (n && n.tri) { const [lo, hi] = splitTri(b); L0.push([lo, { st: 0, c: 0x9aa3a8 }, ph], [hi, n, ph]); } else L0.push([b, n, ph]); });
+  for (const [b, named, ph] of L0) { let P = b.p; const h = Math.max(2.6, b.h); let area = 0; for (let i = 0; i < P.length; i++) { const a = P[i], c = P[(i + 1) % P.length]; area += a[0] * c[1] - c[0] * a[1]; } if (area > 0) P = P.slice().reverse(); area = Math.abs(area) / 2;
+    let cx = 0, cz = 0; for (const p of P) { cx += p[0]; cz += p[1]; } cx /= P.length; cz /= P.length; const key = Math.floor(cx / S) + ',' + Math.floor(cz / S); let g = cells.get(key); if (!g && !ph) cells.set(key, g = { p: [], n: [], u: [], b: [], c: [], e: [], cx: (Math.floor(cx / S) + 0.5) * S, cz: (Math.floor(cz / S) + 0.5) * S });
     let [st, col] = styleOf({ h, u: b.u, area }, r); const seed = r() * 97; if (named) { st = named.st; col = SRGB(named.c); } count++;
     // 階数（PLATEAU の属性）。1階あたり 2.5〜6m に収まらない値（棟続きの低層部など）は使わない
     const kd = kindOf(h, b.u, area), gh = st === 4 ? 3.6 : st === 6 ? 3.4 : h > 45 ? 6.4 : 4.2, fl = b.st > 1 && b.st < 90 && (h - gh - 1.1) / (b.st - 1) > 2.5 && (h - gh - 1.1) / (b.st - 1) < 6 ? b.st : h < gh + 3.4 ? 1.01 : 0, gk = groundOf(kd, h); kinds[kd] = (kinds[kd] || 0) + 1;
-    list.push({ P, h, st, col, kd, area, cx, cz, seed, gh, gk, fl, u: b.u, roof: b.roof });
+    list.push({ photo: ph, P, h, st, col: ph ? SRGB(0xb6b3ab) : col, kd, area, cx, cz, seed, gh, gk, fl, u: b.u, roof: b.roof }); if (ph) continue;
     const v = (x, y, z, nx, ny, nz, uu, vv, L) => { g.p.push(x, y, z); g.n.push(nx, ny, nz); g.u.push(uu, vv); g.b.push(seed, h, st, L); g.c.push(col.r, col.g, col.b); g.e.push(fl, gk); };
     for (let i = 0; i < P.length; i++) { const a = P[i], c = P[(i + 1) % P.length]; const dx = c[0] - a[0], dz = c[1] - a[1], L = Math.hypot(dx, dz); if (L < 0.05) continue; const nx = -dz / L, nz = dx / L; // 外向き
       for (const [q, y, uu] of [[a, 0, 0], [c, 0, L], [c, h, L], [a, 0, 0], [c, h, L], [a, h, 0]]) v(q[0], y, q[1], nx, 0, nz, uu, y, L); }

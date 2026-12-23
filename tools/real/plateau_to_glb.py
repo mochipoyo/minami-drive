@@ -4,7 +4,7 @@
 準備:  pip install pillow            （ほかは Python 3 の標準機能だけ）
 使い方（zip は展開しなくてよい）:
   python3 tools/real/plateau_to_glb.py 13104_shinjuku-ku_pref_2025_citygml_1_op.zip
-  python3 tools/real/plateau_to_glb.py <zip> --zone -735,-335,-335,235 --lod 3 --texel 0.10
+  python3 tools/real/plateau_to_glb.py <zip> --dem --zone=-1000,-520,-150,440 --texel 0.14
   python3 tools/real/plateau_to_glb.py --selftest
 できるもの（assets/real/plateau/）:
   manifest.json        建物の一覧（ID・位置・高さ・階数・建築年・用途・使った LOD・外観画像の有無・置き換える建物の番号）
@@ -172,15 +172,16 @@ def read_building(el):
     walk(el, None, None)
     if not polys:
         return None
-    pts = [p for d in polys.values() for _, rings in d.values() for _, P in rings for p in P]
-    A.update(polys=polys, cx=(min(p[0] for p in pts) + max(p[0] for p in pts)) / 2, cz=(min(p[2] for p in pts) + max(p[2] for p in pts)) / 2, base=min(p[1] for p in pts if p[1] > -100), h=num(A.get('measuredHeight')) or 0)
+    top = {k: v for k, v in polys.items() if k > 0} or polys  # LOD0 の外形は標高 0 で書かれていることがあるので、高さの基準には使わない
+    pts = [p for d in top.values() for _, rings in d.values() for _, P in rings for p in P]
+    A.update(polys=polys, cx=(min(p[0] for p in pts) + max(p[0] for p in pts)) / 2, cz=(min(p[2] for p in pts) + max(p[2] for p in pts)) / 2, base=min(p[1] for p in pts), h=num(A.get('measuredHeight')) or 0)
     return A
 
 
 # ---- 外観画像をまとめ直す ----
 class Atlas:
     def __init__(self, src, size, texel):
-        self.src, self.size, self.texel = src, size, texel; self.pages = []; self.cache = {}; self.y = self.x = self.row = 0; self.missing = set()
+        self.src, self.size, self.texel = src, size, texel; self.pages = []; self.cache = {}; self.items = []; self.missing = set()
 
     def image(self, name):
         from PIL import Image
@@ -194,8 +195,7 @@ class Atlas:
         return self.cache[name]
 
     def add(self, name, uv, P):
-        """面が使っている範囲だけを切り出して貼り、新しい UV を返す（無ければ None）"""
-        from PIL import Image
+        """面が使っている範囲と、貼る大きさを決める（貼るのは pack）。使えなければ None"""
         im = self.image(name)
         if im is None:
             return None
@@ -211,16 +211,28 @@ class Atlas:
         eu = max(math.hypot((uv[i][0] - uv[i - 1][0]) * W, (uv[i][1] - uv[i - 1][1]) * H) for i in range(len(P))) or 1
         k = min(1.0, (ext / self.texel) / eu, (self.size - 2 * pad) / w, (self.size - 2 * pad) / h)
         tw, th = max(2, round(w * k)), max(2, round(h * k))
-        if self.x + tw + 2 * pad > self.size:
-            self.x = 0; self.y += self.row; self.row = 0
-        if not self.pages or self.y + th + 2 * pad > self.size:
-            self.pages.append(Image.new('RGB', (self.size, self.size), (128, 128, 128))); self.x = self.y = self.row = 0
-        part = im.crop((x0, y0, x1, y1))
-        if (tw, th) != part.size:
-            part = part.resize((tw, th), Image.LANCZOS)
-        pg = self.pages[-1]; pg.paste(part.resize((tw + 2 * pad, th + 2 * pad), Image.NEAREST), (self.x, self.y)); pg.paste(part, (self.x + pad, self.y + pad))
-        ox, oy = self.x + pad, self.y + pad; self.x += tw + 2 * pad; self.row = max(self.row, th + 2 * pad); S = self.size
-        return len(self.pages) - 1, [((ox + (q[0] * W - x0) / w * tw) / S, (oy + ((1 - q[1]) * H - y0) / h * th) / S) for q in uv]
+        it = {'name': name, 'box': (x0, y0, x1, y1), 'tw': tw, 'th': th, 'uv': [((q[0] * W - x0) / w, ((1 - q[1]) * H - y0) / h) for q in uv]}
+        self.items.append(it); return it
+
+    def pack(self, log=print):
+        """高さの順に棚へ詰める。最後のページは使った高さで切る（描画に使うメモリを減らす）"""
+        from PIL import Image
+        pad = 2; x = y = row = 0; pg = -1; use = []
+        for it in sorted(self.items, key=lambda t: (-t['th'], -t['tw'])):
+            w, h = it['tw'] + 2 * pad, it['th'] + 2 * pad
+            if pg >= 0 and x + w > self.size:
+                x = 0; y += row; row = 0
+            if pg < 0 or y + h > self.size:
+                pg += 1; x = y = row = 0; use.append([0, 0])
+            it['at'] = (pg, x, y); x += w; row = max(row, h); use[pg] = [max(use[pg][0], x), max(use[pg][1], y + h)]
+        up = lambda v: min(self.size, (v + 63) // 64 * 64); self.pages = [Image.new('RGB', (up(u[0]), up(u[1])), (128, 128, 128)) for u in use]
+        for it in sorted(self.items, key=lambda t: t['name']):  # 同じ画像を続けて使い、読み直しを減らす
+            p, x, y = it['at']; part = self.image(it['name']).crop(it['box'])
+            if (it['tw'], it['th']) != part.size:
+                part = part.resize((it['tw'], it['th']), Image.LANCZOS)
+            P = self.pages[p]; P.paste(part.resize((it['tw'] + 2 * pad, it['th'] + 2 * pad), Image.NEAREST), (x, y)); P.paste(part, (x + pad, y + pad))
+            it['page'] = p; it['out'] = [((x + pad + u * it['tw']) / P.width, (y + pad + v * it['th']) / P.height) for u, v in it['uv']]
+        return self.pages
 
 
 # ---- GLB ----
@@ -250,7 +262,7 @@ def write_glb(path, prims, pages, name):
         if k == 'plain':
             at['_WALL'] = acc(g['w'], 4); mat = {'name': 'plain', 'pbrMetallicRoughness': {'baseColorFactor': [0.6, 0.6, 0.58, 1], 'metallicFactor': 0, 'roughnessFactor': 0.8}}
         else:
-            b = io.BytesIO(); pages[k].save(b, 'JPEG', quality=86); J['images'].append({'bufferView': view(b.getvalue()), 'mimeType': 'image/jpeg'}); J['textures'].append({'source': len(J['images']) - 1, 'sampler': 0})
+            at['_WALL'] = acc(g['w'], 4); at['_MU'] = acc(g['m'], 2); b = io.BytesIO(); pages[k].save(b, 'JPEG', quality=86); J['images'].append({'bufferView': view(b.getvalue()), 'mimeType': 'image/jpeg'}); J['textures'].append({'source': len(J['images']) - 1, 'sampler': 0})
             mat = {'name': f'photo{k}', 'pbrMetallicRoughness': {'baseColorTexture': {'index': len(J['textures']) - 1}, 'metallicFactor': 0, 'roughnessFactor': 0.75}}
         J['materials'].append(mat); J['meshes'][0]['primitives'].append({'attributes': at, 'material': len(J['materials']) - 1})
     while len(buf) % 4:
@@ -269,7 +281,7 @@ def inside(poly, x, z):
     return c
 
 
-def convert(src, out, zone, want, texel, size, known, log=print):
+def convert(src, out, zone, want, texel, size, known, log=print, street=None, focus=None):
     names = [n for n in src.items if re.search(r'(^|/)bldg/[^/]+\.gml$', n)]
     lo, _ = ins.zone_info(); corners = [ins.to_lonlat(x, z) for x in (zone[0], (zone[0] + zone[2]) / 2, zone[2]) for z in (zone[1], (zone[1] + zone[3]) / 2, zone[3])]
     ms = {ins.mesh3(*c) for c in corners}; hit = [n for n in names if any(m in os.path.basename(n) for m in ms)]
@@ -286,14 +298,16 @@ def convert(src, out, zone, want, texel, size, known, log=print):
             B, tex = parse(f)
         k = 0
         for b in B:
+            if street:  # いちばん近い道路の高さを地面にする。建物の底がそれより低いとき（坂・掘り下げた広場）は、その分だけ地面の下に入る
+                q = min(street, key=lambda t: (t[0] - b['cx']) ** 2 + (t[1] - b['cz']) ** 2); b['low'] = b['base']; b['base'] = max(b['base'], min(q[2], b['base'] + 9)); b['street'] = q[2]
             if zone[0] <= b['cx'] <= zone[2] and zone[1] <= b['cz'] <= zone[3]:
                 cells[(math.floor(b['cx'] / CELL), math.floor(b['cz'] / CELL))].append((b, tex, posixpath.dirname(n))); k += 1
         log(f'  {n}: 建物 {len(B)} 棟 → 区間内 {k} 棟、外観画像つきの輪郭 {len(tex)}')
     lodc = collections.Counter(); tq = 0
     for (cx, cz), L in sorted(cells.items()):
-        at = Atlas(src, size, texel); prims = {}; ox, oz = (cx + .5) * CELL, (cz + .5) * CELL
+        at = Atlas(src, size, texel); prims = {}; pend = []; ox, oz = (cx + .5) * CELL, (cz + .5) * CELL
         for b, tex, d in L:
-            lod = max([q for q in b['polys'] if q <= want and any(v[0] != 'ground' for v in b['polys'][q].values())] or [min(b['polys'])]); bi = len(man['buildings']); H = max(p[1] for _, r in b['polys'][lod].values() for _, P in r for p in P) - b['base']; ntex = nall = 0
+            lod = max([q for q in b['polys'] if q <= want and any(v[0] != 'ground' for v in b['polys'][q].values())] or [min(b['polys'])]); bi = len(man['buildings']); H = max(p[1] for _, r in b['polys'][lod].values() for _, P in r for p in P) - b['base']; ntex = nall = area = 0
             if lod == 0:
                 lodc['0（形なし：使わない）'] += 1; continue
             for kind, rings in b['polys'][lod].values():
@@ -306,16 +320,17 @@ def convert(src, out, zone, want, texel, size, known, log=print):
                 flat, tris = triangulate(R, nn)
                 if not tris:
                     continue
-                nall += 1; T = [tex.get(r[0]) for r in rings]; key = 'plain'; uv = None
+                nall += 1; ta = sum(abs((flat[t[1]][0] - flat[t[0]][0]) * (flat[t[2]][2] - flat[t[0]][2]) - (flat[t[1]][2] - flat[t[0]][2]) * (flat[t[2]][0] - flat[t[0]][0])) / 2 for t in tris) if nn[1] > .5 else 0; area += ta
+                # 壁に沿った長さと、地面からの高さ（m）：1〜2階を補う外壁と、画像のない壁に使う
+                tx, tz = nn[2], -nn[0]; l = math.hypot(tx, tz) or 1; sx = [(p[0] * tx + p[2] * tz) / l for p in flat]; s0 = min(sx); ln = max(sx) - s0; mu = [(a - s0, p[1] - b['base']) for a, p in zip(sx, flat)]
+                T = [tex.get(r[0]) for r in rings]; key = 'plain'; uv = None
                 if all(T) and T[0][0] and all(len(t[1]) >= len(q) for t, q in zip(T, R)):
+                    dist = 0 if not focus else max(0, focus[0] - b['cx'], b['cx'] - focus[2], focus[1] - b['cz'], b['cz'] - focus[3]); at.texel = (texel if dist <= 0 else texel * (2 + min(3, dist / 80))) * (3 if nn[1] > .7 else 1)  # 屋根は道路から見えないので粗く
                     q = at.add(posixpath.normpath(posixpath.join(d, T[0][0])), [c for t, r in zip(T, R) for c in t[1][:len(r)]], flat)
                     if q:
-                        key, uv = q; ntex += 1
+                        ntex += 1; pend.append((q, flat, tris, nn, b, mu, (ln, H, bi, 1.0 if nn[1] > .5 else 0.0))); tq += len(tris); continue
                 g = prims.setdefault(key, {'p': [], 'n': [], 'u': [], 'w': []})
-                if uv is None:  # 壁に沿った長さと、地面からの高さ（m）
-                    tx, tz = nn[2], -nn[0]; l = math.hypot(tx, tz) or 1; s = [(p[0] * tx + p[2] * tz) / l for p in flat]; s0 = min(s); ln = max(s) - s0; uv = [(a - s0, p[1] - b['base']) for a, p in zip(s, flat)]
-                else:
-                    ln = 0
+                uv = mu
                 for t in tris:
                     for i in t:
                         p = flat[i]; g['p'] += (p[0] - ox, p[1] - b['base'], p[2] - oz); g['n'] += nn; g['u'] += uv[i]
@@ -323,51 +338,76 @@ def convert(src, out, zone, want, texel, size, known, log=print):
                             g['w'] += (ln, H, bi, 1.0 if nn[1] > .5 else 0.0)
                 tq += len(tris)
             rep = [i for i, q in enumerate(known) if inside(q['p'], b['cx'], b['cz']) or inside([(p[0], p[2]) for p in max((r[0][1] for _, r in b['polys'][lod].values()), key=len)], sum(p[0] for p in q['p']) / len(q['p']), sum(p[1] for p in q['p']) / len(q['p']))]
-            lodc[lod] += 1; man['buildings'].append({'id': b['id'], 'x': round(b['cx'], 2), 'z': round(b['cz'], 2), 'h': round(H, 2), 'measuredHeight': b['h'], 'baseZ': round(b['base'], 2), 'usage': b.get('usage'), 'year': b.get('yearOfConstruction'), 'storeys': b.get('storeysAboveGround'), 'lod': lod, 'faces': nall, 'textured': ntex, 'replaces': rep})
+            lodc[lod] += 1; man['buildings'].append({'id': b['id'], 'x': round(b['cx'], 2), 'z': round(b['cz'], 2), 'h': round(H, 2), 'measuredHeight': b['h'], 'baseZ': round(b['base'], 2), 'lowZ': round(b.get('low', b['base']), 2), 'streetZ': b.get('street'), 'usage': b.get('usage'), 'year': b.get('yearOfConstruction'), 'storeys': b.get('storeysAboveGround'), 'lod': lod, 'area': round(area, 1), 'faces': nall, 'textured': ntex, 'replaces': rep})
+        at.pack()
+        for q, flat, tris, nn, b, mu, wl in pend:
+            g = prims.setdefault(q['page'], {'p': [], 'n': [], 'u': [], 'w': [], 'm': []})
+            for t in tris:
+                for i in t:
+                    p = flat[i]; g['p'] += (p[0] - ox, p[1] - b['base'], p[2] - oz); g['n'] += nn; g['u'] += q['out'][i]; g['w'] += wl; g['m'] += mu[i]
         if prims:
-            fn = f'b_{cx}_{cz}.glb'; write_glb(os.path.join(out, fn), prims, at.pages, fn[:-4]); man['cells'].append({'file': fn, 'x': ox, 'z': oz, 'bytes': os.path.getsize(os.path.join(out, fn)), 'pages': len(at.pages)})
+            fn = f'b_{cx}_{cz}.glb'; write_glb(os.path.join(out, fn), prims, at.pages, fn[:-4]); man['cells'].append({'file': fn, 'x': ox, 'z': oz, 'bytes': os.path.getsize(os.path.join(out, fn)), 'pages': len(at.pages), 'megapixels': round(sum(p.width * p.height for p in at.pages) / 1e6, 2)})
         if at.missing:
             log(f'  画像が見つからない: {len(at.missing)} 個（例 {sorted(at.missing)[0]}）')
-    man['summary'] = {'buildings': len(man['buildings']), 'lod': {str(k): v for k, v in lodc.items()}, 'withTexture': sum(1 for b in man['buildings'] if b['textured']), 'triangles': tq, 'bytes': sum(c['bytes'] for c in man['cells'])}
+    man['summary'] = {'buildings': len(man['buildings']), 'lod': {str(k): v for k, v in lodc.items()}, 'withTexture': sum(1 for b in man['buildings'] if b['textured']), 'triangles': tq, 'bytes': sum(c['bytes'] for c in man['cells']), 'megapixels': round(sum(c['megapixels'] for c in man['cells']), 1)}
     with open(os.path.join(out, 'manifest.json'), 'w', encoding='utf-8') as f:
         json.dump(man, f, ensure_ascii=False, indent=1)
     log('結果:', json.dumps(man['summary'], ensure_ascii=False)); return man
 
 
-def terrain(src, out, data, log=print):
-    """dem（TIN）から、道路の中心線に沿った標高を 5m ごとに読み取る"""
-    ms = set(ins.zone_info()[1]); names = [n for n in src.items if re.search(r'(^|/)dem/[^/]+\.gml$', n) and any(m[:6] in os.path.basename(n) for m in ms)]; g = collections.defaultdict(list); Z = ins.ZONE
-    for n in names:
-        with src.open(n) as f:
-            for _, el in ET.iterparse(f, events=('end',)):
-                if loc(el.tag) == 'posList' and el.text:
-                    P = poslist(el.text)[:3]
-                    if len(P) == 3 and Z[0] - 60 < P[0][0] < Z[2] + 60 and Z[1] - 60 < P[0][2] < Z[3] + 60:
-                        for i in range(int(min(p[0] for p in P) // 10), int(max(p[0] for p in P) // 10) + 1):
-                            for j in range(int(min(p[2] for p in P) // 10), int(max(p[2] for p in P) // 10) + 1):
-                                g[(i, j)].append(P)
-                    el.clear()
+class Dem:
+    """dem（TIN）の三角形を、使う範囲だけ読む。ファイルが約1GBあるので、XML としてではなく少しずつ文字列で探す"""
+    def __init__(self, src, box, log=print):
+        self.g = collections.defaultdict(list); n = 0; lo = [ins.to_lonlat(x, z) for x in (box[0], box[2]) for z in (box[1], box[3])]; lon0, lon1 = min(q[0] for q in lo), max(q[0] for q in lo); lat0, lat1 = min(q[1] for q in lo), max(q[1] for q in lo)
+        ms = {ins.mesh3(*q)[:6] for q in lo}; self.names = [f for f in src.items if re.search(r'(^|/)dem/[^/]+\.gml$', f) and any(m in os.path.basename(f) for m in ms)]; pat = re.compile(rb'<gml:posList[^>]*>([^<]+)</gml:posList>')
+        for f in self.names:
+            with src.open(f) as h:
+                rest = b''
+                while True:
+                    b = h.read(1 << 23)
+                    if not b:
+                        break
+                    b = rest + b; end = 0
+                    for m in pat.finditer(b):
+                        end = m.end(); t = m.group(1).split(None, 2)
+                        if lat0 <= float(t[0]) <= lat1 and lon0 <= float(t[1]) <= lon1:
+                            P = poslist(m.group(1).decode())[:3]
+                            if len(P) == 3:
+                                n += 1
+                                for i in range(int(min(p[0] for p in P) // 10), int(max(p[0] for p in P) // 10) + 1):
+                                    for j in range(int(min(p[2] for p in P) // 10), int(max(p[2] for p in P) // 10) + 1):
+                                        self.g[(i, j)].append(P)
+                    rest = b[max(end, len(b) - 4096):]
+        log(f'地形: dem {len(self.names)} ファイル、区間の三角形 {n} 個')
 
-    def at(x, z):
-        for a, b, c in g.get((int(x // 10), int(z // 10)), []):
+    def at(self, x, z):
+        for a, b, c in self.g.get((int(x // 10), int(z // 10)), []):
             d = (b[2] - c[2]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[2] - c[2])
             if abs(d) > 1e-9:
                 u = ((b[2] - c[2]) * (x - c[0]) + (c[0] - b[0]) * (z - c[2])) / d; v = ((c[2] - a[2]) * (x - c[0]) + (a[0] - c[0]) * (z - c[2])) / d
                 if u >= -1e-6 and v >= -1e-6 and u + v <= 1 + 1e-6:
                     return round(u * a[1] + v * b[1] + (1 - u - v) * c[1], 2)
         return None
-    R = {}
+
+
+def terrain(dem, out, data, box, log=print):
+    """道路の中心線に沿った標高を 5m ごとに読み取る。返り値：(x, z, 標高) の一覧（立体交差の橋は、下の地面の高さになる点に注意）"""
+    R, pts = {}, []
     for r in data.get('roads', []):
         p = r['path']; s = 0; o = []
-        if not any(Z[0] < q[0] < Z[2] and Z[1] < q[1] < Z[3] for q in p):
+        if not any(box[0] < q[0] < box[2] and box[1] < q[1] < box[3] for q in p):
             continue
         for a, b in zip(p, p[1:]):
             L = math.dist(a, b); k = max(1, math.ceil(L / 5))
-            o += [[round(s + L * i / k, 1), at(a[0] + (b[0] - a[0]) * i / k, a[1] + (b[1] - a[1]) * i / k)] for i in range(k)]; s += L
-        R[r['id']] = o
+            for i in range(k):
+                x, z = a[0] + (b[0] - a[0]) * i / k, a[1] + (b[1] - a[1]) * i / k; h = dem.at(x, z); o.append([round(s + L * i / k, 1), h])
+                if h is not None:
+                    pts.append((x, z, h, r.get('name', '')))
+            s += L
+        R[r['id']] = {'name': r.get('name', ''), 'z': o}
     with open(os.path.join(out, 'terrain.json'), 'w', encoding='utf-8') as f:
         json.dump({'version': 1, 'unit': '標高 m', 'roads': R}, f, ensure_ascii=False)
-    log(f'地形: dem {len(names)} ファイル → 道路 {len(R)} 本の標高'); return R
+    log(f'道路 {len(R)} 本の標高を書き出しました'); return pts
 
 
 def sample_city(d, at=(-560.0, 20.0)):
@@ -448,17 +488,19 @@ def selftest():
 
 
 def main():
-    ap = argparse.ArgumentParser(description='PLATEAU CityGML → GLB（西新宿 REAL）'); ap.add_argument('source', nargs='?'); ap.add_argument('--out', default=os.path.join(ROOT, 'assets', 'real', 'plateau')); ap.add_argument('--zone', default=','.join(str(v) for v in ins.ZONE)); ap.add_argument('--lod', type=int, default=3, help='使う LOD の上限'); ap.add_argument('--texel', type=float, default=.10, help='外観画像の細かさの上限（m/画素）'); ap.add_argument('--atlas', type=int, default=2048); ap.add_argument('--dem', action='store_true', help='道路の標高も取り出す'); ap.add_argument('--sample', metavar='DIR', help='動作確認用の CityGML を作る'); ap.add_argument('--selftest', action='store_true'); a = ap.parse_args()
+    ap = argparse.ArgumentParser(description='PLATEAU CityGML → GLB（西新宿 REAL）'); ap.add_argument('source', nargs='?'); ap.add_argument('--out', default=os.path.join(ROOT, 'assets', 'real', 'plateau')); ap.add_argument('--zone', default='-1000,-520,-150,440', help='x0,z0,x1,z1（m）。負の値で始まるので --zone=-1000,… と書く'); ap.add_argument('--lod', type=int, default=3, help='使う LOD の上限'); ap.add_argument('--texel', type=float, default=.14, help='外観画像の細かさの上限（m/画素）'); ap.add_argument('--atlas', type=int, default=2048); ap.add_argument('--dem', action='store_true', help='道路の標高も取り出す'); ap.add_argument('--sample', metavar='DIR', help='動作確認用の CityGML を作る'); ap.add_argument('--selftest', action='store_true'); a = ap.parse_args()
     if a.selftest:
         sys.exit(0 if selftest() else 1)
     if a.sample:
         os.makedirs(a.sample, exist_ok=True); sample_city(a.sample); print('作りました:', a.sample); return
     if not a.source or not os.path.exists(a.source):
         ap.error('CityGML の zip（または展開したフォルダ）を指定してください。入手先は docs/real/07_建物・道路・街並み.md')
-    data = json.load(open(os.path.join(ROOT, 'assets', 'maps', 'shinjuku.json'), encoding='utf-8')); src = ins.Source(a.source)
-    convert(src, a.out, tuple(float(v) for v in a.zone.split(',')), a.lod, a.texel, a.atlas, data['buildings'])
+    data = json.load(open(os.path.join(ROOT, 'assets', 'maps', 'shinjuku.json'), encoding='utf-8')); src = ins.Source(a.source); zone = tuple(float(v) for v in a.zone.split(',')); street = None
+    os.makedirs(a.out, exist_ok=True)
     if a.dem:
-        terrain(src, a.out, data)
+        box = (zone[0] - 80, zone[1] - 80, zone[2] + 80, zone[3] + 80); street = terrain(Dem(src, box), a.out, data, box)
+        street = [q for q in street if q[3] not in ('議事堂通り', '都庁通り')]  # 橋の区間は地面と路面の高さが違うので、基準に使わない
+    convert(src, a.out, zone, a.lod, a.texel, a.atlas, data['buildings'], street=street, focus=ins.ZONE)
     print(f'できました: {a.out}\n次: python3 build_real.py → ローカルサーバーで real.html を開く')
 
 

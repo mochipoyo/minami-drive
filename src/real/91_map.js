@@ -29,7 +29,7 @@ function realNet(D){const Z=REAL_ZONE;const inZ=(n)=>n&&n.x>Z.x0&&n.x<Z.x1&&n.z>
   const out=roads.filter(r=>{if(r.from&&cnt[r.from]<2){delete r.from;delete r.leg0;delete r.cut0;r.portal0=true;}if(r.to&&cnt[r.to]<2){delete r.to;delete r.leg1;delete r.cut1;r.portal1=true;}return r.from||r.to;});
   const ids=new Set(out.flatMap(r=>[r.from,r.to]).filter(Boolean));REAL.deck=deck.map(r=>({path:r.path,nF:r.nF,nB:r.nB,w:r.w}));
   return{nodes:D.nodes.filter(n=>ids.has(n.id)),roads:out};}
-const REAL_CREDITS='地図データ：© OpenStreetMap contributors（ODbL）／国土交通省 Project PLATEAU 3D都市モデル（新宿区 2025）';
+const REAL_CREDITS='地図データ：© OpenStreetMap contributors（ODbL）／「3D都市モデル（Project PLATEAU）新宿区（2025年度）」（国土交通省・新宿区）を加工して作成';
 MAPS.real=Object.assign({},MAPS.shinjuku,{id:'real',name:'西新宿 REAL',bounds:[REAL_ZONE.x0,REAL_ZONE.z0,REAL_ZONE.x1,REAL_ZONE.z1],pedCap:220,recycle:true,recycleR:300,
   ensure:()=>true,
   def(){const full=SHINJUKU.data;const N=realNet(full);SHINJUKU.data=Object.assign({},full,N);try{return shinjukuDef();}finally{SHINJUKU.data=full;}},

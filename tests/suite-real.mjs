@@ -27,6 +27,9 @@ export default async function ({ browser, url, rep }) {
     rep.ok(S, '教習 r1 を自動運転で最後まで完走し、合格点になる', r.over && r.score >= 80 && !r.major, JSON.stringify(r)); await sleep(1500);
     const st = await page.evaluate(() => ({ best: localStorage.getItem('mdk_best'), set: localStorage.getItem('mdk_settings'), real: localStorage.getItem('mdkreal_mdk_best') }));
     rep.ok(S, '記録は別に保存され、もとのゲームの記録と設定は変わらない', st.best === '{"s1":{"score":88,"pass":true}}' && st.set === '{"sound":false,"quality":"low"}' && /r1/.test(st.real || ''), JSON.stringify(st));
+    { // 変換した PLATEAU の建物（あるときだけ）
+      const p = await page.evaluate(async () => { if (!window.REAL_PLATEAU) return null; const n = await window.__real.gfx.city.ready; const m = window.__real.REAL.plateau; return { meshes: n, b: m.buildings.length, tex: m.buildings.filter(b => b.textured).length, float: m.buildings.filter(b => b.lowZ - b.baseZ > 0.01).length, done: window.__real.gfx.plateau }; });
+      rep.ok(S, 'PLATEAU の建物：' + (p ? 'すべて読み込め、浮いていない' : '変換データなし（仮の建物で表示）'), !p || (p.meshes > 0 && p.done === p.meshes && p.tex > 0 && p.float === 0), JSON.stringify(p)); }
     // 比較
     await page.evaluate(() => { window.__sim.STAGE.running = false; window.__real.compare(true, 1); window.__sim.render(); }); await sleep(300);
     const c = await page.evaluate(() => { const g = document.getElementById('gl').getBoundingClientRect(), im = document.querySelector('#realCmp img'); return { a: g.width / g.height, w: im.naturalWidth }; });

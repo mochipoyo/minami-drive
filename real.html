@@ -376,7 +376,7 @@ body.real .overlay{background:linear-gradient(90deg,rgba(10,13,16,.72),rgba(10,1
 body.touch #realStats{left:auto;right:12px;bottom:auto;top:calc(58px + env(safe-area-inset-top,0px));font-size:9.5px;padding:5px 7px;pointer-events:none}
 body.touch #realStats button{pointer-events:auto}
 </style>
-<script type="importmap">{"imports":{"three":"./assets/lib/three-r187/three.min.js","#actors":"./real/actors.js?v=95c46d66","#city":"./real/city.js?v=e61bb776","#details":"./real/details.js?v=51fffd30","#facade":"./real/facade.js?v=1a185065","#main":"./real/main.js?v=9db1fc42","#plateau":"./real/plateau.js?v=30797881","#shared":"./real/shared.js?v=f0741b0c","#sky":"./real/sky.js?v=9a7dc796","#textures":"./real/textures.js?v=92ee0810"}}</script>
+<script type="importmap">{"imports":{"three":"./assets/lib/three-r187/three.min.js","#actors":"./real/actors.js?v=95c46d66","#city":"./real/city.js?v=480cfc75","#details":"./real/details.js?v=fe7fc7df","#facade":"./real/facade.js?v=9c343a5e","#main":"./real/main.js?v=9db1fc42","#plateau":"./real/plateau.js?v=b2e2013c","#shared":"./real/shared.js?v=f0741b0c","#sky":"./real/sky.js?v=9a7dc796","#textures":"./real/textures.js?v=92ee0810"}}</script>
 </head>
 <body class="real">
 <canvas id="gl" aria-label="運転画面"></canvas>
@@ -6266,7 +6266,7 @@ function realReady(){
   try{const q=realQuality();const t0=performance.now();
     REAL.gfx=window.REALGFX.create({canvas:$('gl'),quality:q,legacy:{THREE,scene:()=>scene,camera:()=>camera,MAT,skip:()=>[skyMesh,rainMesh,cockpit],player:()=>PLAYER,VEH,SIGLAMP,view:()=>viewMode,mirrors:MIR,attrToFloat,lightMats:LIGHTMATS},
       map:{data:SHINJUKU.data,trees:REAL.trees,shrubs:REAL.shrubs,lamps:REAL.lamps,deck:REAL.deck,zone:REAL_ZONE,road:realRoadDist,plain:REAL.mart?[REAL.mart]:[],boards:{canvas:boardCanvas(),uv:BOARD.uv},plateau:REAL.plateau},mirrorEls:{rear:$('mirRear'),L:$('mirL'),R:$('mirR'),cam:$('rearCam')},mini:$('mini')});
-    REAL.loadMs=performance.now()-t0;ENV.q=q==='ultra'?'high':q;resizeView();realParams();
+    REAL.loadMs=performance.now()-t0;if(REAL.plateau){const m=$('loadMsg'),end=()=>{m.hidden=true;};m.hidden=false;m.textContent='実在の建物を読み込んでいます…（約40MB）';REAL.gfx.city.ready.then(end,end);setTimeout(end,30000);}ENV.q=q==='ultra'?'high':q;resizeView();realParams();
     window.__real={REAL,gfx:REAL.gfx,cams:REAL_CAMS,fixedCam:realFixedCam,compare:realCompare,stats:()=>REAL.gfx.stats()};}
   catch(e){console.error(e);$('ov').hidden=true;const m=$('loadMsg');m.hidden=false;m.className='bootErr';m.innerHTML='<b>描画の準備に失敗しました</b><p></p><p><a href="index.html">もとのゲームへもどる</a></p>';m.querySelector('p').textContent=String(e&&e.message||e);}}
 function resizeView(){let w=window.innerWidth,h=window.innerHeight;const cv=$('gl');
@@ -6318,7 +6318,7 @@ function realNet(D){const Z=REAL_ZONE;const inZ=(n)=>n&&n.x>Z.x0&&n.x<Z.x1&&n.z>
   const out=roads.filter(r=>{if(r.from&&cnt[r.from]<2){delete r.from;delete r.leg0;delete r.cut0;r.portal0=true;}if(r.to&&cnt[r.to]<2){delete r.to;delete r.leg1;delete r.cut1;r.portal1=true;}return r.from||r.to;});
   const ids=new Set(out.flatMap(r=>[r.from,r.to]).filter(Boolean));REAL.deck=deck.map(r=>({path:r.path,nF:r.nF,nB:r.nB,w:r.w}));
   return{nodes:D.nodes.filter(n=>ids.has(n.id)),roads:out};}
-const REAL_CREDITS='地図データ：© OpenStreetMap contributors（ODbL）／国土交通省 Project PLATEAU 3D都市モデル（新宿区 2025）';
+const REAL_CREDITS='地図データ：© OpenStreetMap contributors（ODbL）／「3D都市モデル（Project PLATEAU）新宿区（2025年度）」（国土交通省・新宿区）を加工して作成';
 MAPS.real=Object.assign({},MAPS.shinjuku,{id:'real',name:'西新宿 REAL',bounds:[REAL_ZONE.x0,REAL_ZONE.z0,REAL_ZONE.x1,REAL_ZONE.z1],pedCap:220,recycle:true,recycleR:300,
   ensure:()=>true,
   def(){const full=SHINJUKU.data;const N=realNet(full);SHINJUKU.data=Object.assign({},full,N);try{return shinjukuDef();}finally{SHINJUKU.data=full;}},
