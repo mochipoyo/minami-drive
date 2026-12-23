@@ -7,6 +7,8 @@ export const U = {
   uStatOn: { value: 0 },
   uAirSun: { value: new THREE.Color(1, 0.95, 0.85) },     // 太陽の方向のもや
   uTime: { value: 0 },
+  uWet: { value: 0 },                                     // 路面のぬれ具合（雨）
+  uDim: { value: 1 },                                     // 建物の影の外でも効く、日光の弱まり
 };
 const C = THREE.ShaderChunk;
 const rep = (k, a, b) => { if (!C[k].includes(a)) throw new Error('shader chunk ' + k); C[k] = C[k].replace(a, b); };

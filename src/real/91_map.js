@@ -96,6 +96,7 @@ function pedGeo(kind,top,bottom,hair){const K=PEDKIND[kind],s=K.h/1.7,skin=0xd9a
   if(K.shirt)P.push({g:'box',x:0,y:1.33*s,z:-0.118*s,sx:0.07*s,sy:0.16*s,sz:0.02,c:0xf2f2f2,rx:0.12});
   if(K.hat)P.push({geo:GEO.sph,m:M(0,1.65,0.01,0.11,0.08,0.115),c:K.hat},{geo:GEO.cyl,m:M(0,1.63,-0.03,0.13,0.015,0.15),c:K.hat});
   if(K.bag)P.push({geo:GEO.sph,m:M(0,1.2,0.17,0.16,0.21,0.1),c:K.bag});
+  if(K.sack)P.push({geo:GEO.sph,m:M(0,1.18,0.18,0.15,0.23,0.1),c:K.sack});if(K.case)P.push({g:'box',x:0.36*s,y:0.36*s,z:0.12*s,sx:0.22*s,sy:0.56*s,sz:0.36*s,c:K.case},{g:'box',x:0.34*s,y:0.78*s,z:0.06*s,sx:0.02,sy:0.3*s,sz:0.02,c:0x888c90});
   if(K.cane)P.push({geo:GEO.cyl6,m:M(0.3,0.44,-0.16,0.012,0.88,0.012),c:0x5a3d22});return mergeParts(P);}
 function legGeo(kind,bottom){const s=PEDKIND[kind].h/1.7;const L=lathe([[0.001,-0.76],[0.05,-0.75],[0.055,-0.6],[0.062,-0.4],[0.08,-0.1],[0.085,0],[0.001,0.04]],10);
   const S=(x,y,z,a,b,c)=>new THREE.Matrix4().compose(new V3(x*s,y*s,z*s),new THREE.Quaternion(),new V3(a*s,b*s,c*s));return mergeParts([{geo:L,m:S(0,0,0,1,1,1),c:bottom},{geo:GEO.sph,m:S(0,-0.775,-0.045,0.05,0.045,0.125),c:0x1a1a1a}]);}

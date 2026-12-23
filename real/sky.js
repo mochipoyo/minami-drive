@@ -19,20 +19,22 @@ vec3 sky(vec3 d,vec3 s){vec3 o=vec3(0.,RE+60.,0.);d.y=max(d.y,.004);d=normalize(
   for(int i=0;i<N;i++){float t=pow((float(i)+1.)/float(N),2.)*L,st=t-pt;vec3 p=o+d*(pt+st*.5);pt=t;float h=length(p)-RE;float hr=exp(-h/8e3)*st,hm=exp(-h/1.2e3)*st;r+=hr;m+=hm;vec3 T=exp(-(BR*r+BM*1.1*m))*trans(p,s);R+=T*hr;M+=T*hm;}
   float mu=dot(d,s),g=.76;float pr=.0597*(1.+mu*mu),pm=.1194*((1.-g*g)*(1.+mu*mu))/((2.+g*g)*pow(1.+g*g-2.*g*mu,1.5));
   vec3 ms=R*BR*.055*(1.+.8*exp(-d.y*5.));/* 多重散乱の近似 */ return R*BR*pr+M*BM*pm+ms;}`;
-const BAKE = `precision highp float; varying vec2 vUv; uniform vec3 sun; uniform float cloud;
+const BAKE = `precision highp float; varying vec2 vUv; uniform vec3 sun; uniform float cloud; uniform float over;
 ${GLSL_NOISE}${ATM}
 float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<6;i++){s+=a*vn(p);p=mat2(1.6,1.2,-1.2,1.6)*p;a*=.5;}return s;}
+float fbO(vec3 d){vec2 p=d.xz/(max(d.y,0.)+.16);return fb(p*1.1+7.)*smoothstep(0.,.25,d.y);}
 void main(){float th=(vUv.x-.5)*6.2831853,ph=(vUv.y-.5)*3.1415927;vec3 d=vec3(cos(ph)*sin(th),sin(ph),-cos(ph)*cos(th));
   vec3 c=sky(d,sun)*20.;vec3 sc=trans(vec3(0.,RE+60.,0.),sun);
   if(d.y>0.&&cloud>0.){vec2 p=d.xz/(d.y+.09)*1.35+vec2(3.7,1.2);vec2 w=vec2(fb(p*.7),fb(p*.7+9.));float n=fb(p+w*.9);float cv=smoothstep(.6-cloud*.16,.78,n);
     float n2=fb(p+w*.9+normalize(sun.xz)*.10);float lit=clamp(.5+(n-n2)*3.2,0.,1.);vec3 zen=sky(vec3(0.,1.,0.),sun)*20.;
     vec3 cc=mix(zen*1.6+vec3(.16),sc*.95+zen*.5,lit);cc=mix(cc,c,exp(-d.y*9.)*.75);c=mix(c,cc,cv*smoothstep(.02,.16,d.y)*.92);
     float ci=smoothstep(.45,.85,fb(vec2(p.x*.35+p.y*.12,p.y*1.5)+20.))*.22;c=mix(c,sc*.7+zen*.4,ci*smoothstep(.05,.3,d.y));}
+  if(over>0.){float h=fbO(d);c=mix(c,vec3(.545,.635,.755)*(.62+.38*smoothstep(-.05,.8,d.y))*(.82+.3*h)*(.10+.62*max(sun.y,0.)),over);}
   if(d.y<0.)c=mix(c,vec3(.16,.155,.145)*max(sun.y,.05)*.9,smoothstep(0.,-.03,d.y));
   gl_FragColor=vec4(c,1.);}`;
 export function createSky(renderer, scene) {
   const rt = new THREE.WebGLRenderTarget(2048, 1024, { type: THREE.HalfFloatType, depthBuffer: false, wrapS: THREE.RepeatWrapping, minFilter: THREE.LinearFilter });
-  const bake = new THREE.ShaderMaterial({ uniforms: { sun: { value: new THREE.Vector3() }, cloud: { value: 0.55 } }, vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: BAKE, depthTest: false, depthWrite: false });
+  const bake = new THREE.ShaderMaterial({ uniforms: { sun: { value: new THREE.Vector3() }, cloud: { value: 0.55 }, over: { value: 0 } }, vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: BAKE, depthTest: false, depthWrite: false });
   const qs = new THREE.Scene(), qc = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), bake); quad.frustumCulled = false; qs.add(quad);
   const domeMat = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, depthTest: true, fog: false, uniforms: { map: { value: rt.texture }, sun: U.uSunW, disc: { value: 1 } },
     vertexShader: 'varying vec3 vD;void main(){vD=position;vec4 p=projectionMatrix*mat4(mat3(viewMatrix))*vec4(position,1.);gl_Position=p.xyww;}',
@@ -46,8 +48,8 @@ export function createSky(renderer, scene) {
   const ring = []; for (let i = 0; i < 46; i++) { const a = i / 46 * Math.PI * 2, h = 26 + 74 * Math.abs(Math.sin(i * 12.9898) * 43758.5 % 1); const m = new THREE.Mesh(new THREE.BoxGeometry(24, h, 14), new THREE.MeshBasicMaterial()); m.position.set(Math.sin(a) * 160, h / 2 - 1, -Math.cos(a) * 160); m.rotation.y = -a; es.add(m); ring.push([m, a, i]); }
   const gd = new THREE.Mesh(new THREE.CircleGeometry(400, 32), new THREE.MeshBasicMaterial()); gd.rotation.x = -Math.PI / 2; gd.position.y = -1.2; es.add(gd);
   const T = { sunColor: new THREE.Color(), fog: new THREE.Color(), el: 0, az: 0, hour: 12 };
-  function set(hour, day = 288, cloud = 0.55) { // 288：10月15日
-    const s = sunDirection(day, hour); T.el = s.el; T.az = s.az; T.hour = hour; U.uSunW.value.copy(s.dir); bake.uniforms.sun.value.copy(s.dir); bake.uniforms.cloud.value = cloud;
+  function set(hour, day = 288, cloud = 0.55, over = 0) { // 288：10月15日
+    const s = sunDirection(day, hour); T.el = s.el; T.az = s.az; T.hour = hour; U.uSunW.value.copy(s.dir); bake.uniforms.sun.value.copy(s.dir); bake.uniforms.cloud.value = cloud; bake.uniforms.over.value = over; domeMat.uniforms.disc.value = 1 - over;
     const old = renderer.getRenderTarget(); renderer.setRenderTarget(rt); renderer.render(qs, qc);
     // もやの色：地平線の平均を読み取る
     const buf = new Uint16Array(4 * 64); const g = [0, 0, 0]; for (let k = 0; k < 4; k++) { renderer.readRenderTargetPixels(rt, 256 + k * 448, 540, 16, 4, buf); for (let i = 0; i < 64; i++) for (let c = 0; c < 3; c++) g[c] += THREE.DataUtils.fromHalfFloat(buf[i * 4 + c]) / 256; }

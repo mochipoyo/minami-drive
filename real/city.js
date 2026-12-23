@@ -15,9 +15,9 @@ export function convGeo(g, toFloat) { let o = GC.get(g); if (o) return o; o = ne
 const std = (o) => new THREE.MeshStandardMaterial(o);
 // 地面系の材質：ワールド座標で貼る
 function ground(key, t, body, o = {}) { const m = std(Object.assign({ color: 0xffffff, vertexColors: true, roughness: 1 }, o)); return fx(m, (sh) => { for (const k in t) sh.uniforms[k] = { value: t[k] };
-  varyings(sh, '', '', Object.keys(t).map(k => `uniform sampler2D ${k};`).join('') + GLSL_NOISE);
+  varyings(sh, '', '', 'uniform float uWet;' + Object.keys(t).map(k => `uniform sampler2D ${k};`).join('') + GLSL_NOISE);
   sh.fragmentShader = sh.fragmentShader.replace('vec4 diffuseColor = vec4( diffuse, opacity );', 'vec4 diffuseColor = vec4( diffuse, opacity ); float gR=.85; vec3 gW=vec3(0.,1.,0.);')
-    .replace('#include <color_fragment>', body).replace('#include <roughnessmap_fragment>', 'float roughnessFactor=clamp(gR,.05,1.);')
+    .replace('#include <color_fragment>', body).replace('#include <roughnessmap_fragment>', 'float roughnessFactor=clamp(gR,.05,1.); if(uWet>.01){float pu=smoothstep(.52,.72,vn(vWP.xz*.23)*.62+vn(vWP.xz*1.1)*.38);roughnessFactor=mix(roughnessFactor,mix(.34,.07,pu),uWet);diffuseColor.rgb*=mix(1.,mix(.62,.48,pu),uWet);gW=mix(gW,vec3(0.,1.,0.),uWet*mix(.55,.96,pu));}')
     .replace('#include <normal_fragment_maps>', 'if(vNormal.x*0.==0.){vec3 bn=transpose(mat3(viewMatrix))*normal;if(bn.y>.7)normal=normalize(mat3(viewMatrix)*normalize(gW));}'); }, key); }
 export function groundMaterials(q) { const N = q === 'low' ? 512 : 1024; const mac = TX.macro(512), asp = TX.asphalt(N); const F = (d) => `float fd=length(vWP-cameraPosition);float nk=${d};`;
   const M = {};
