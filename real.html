@@ -6432,8 +6432,8 @@ function boardQuad(B,k,x,y,z,w,h,hd,key='board'){const u=BOARD.uv[k];B.quad(key,
 // 走行の判定（車線・区画線の種類・歩道の範囲）は NET のまま。黄色の線だけは、判定（lineTo）と表示の両方を同じ値（r.sepYellow）から決める
 const REAL_YEL=0xd98a1c;// 道路標示の黄（マンセル 5.5YR6.5/12 に近い値）
 const RAMP={flat:0.02,run:1.45,flare:1.1};// 横断歩道の縁石：段差 2cm、歩道側へのすりつけ
-// 信号のある交差点の手前 30m は進路変更禁止（黄色）とする。実際の規制は未確認（推定）
-function realRoadRules(){for(const r of NET.roads){if(r.type!=='ART')continue;const sg=(n)=>n&&n.kind==='x'&&n.signal;if(!sg(r.startNode)&&!sg(r.endNode))continue;if(r.lanesF.length>1||r.lanesB.length>1)r.sepYellow=30;
+// 信号のある交差点の手前 30m は進路変更禁止（黄色）とする（120m 以上の区間）。実際の規制は未確認（推定）
+function realRoadRules(){const q=sjRoadAt('東通り',-492,50),short=q&&q.road;for(const r of NET.roads){if(r.type!=='ART')continue;const sg=(n)=>n&&n.kind==='x'&&n.signal;if(!sg(r.startNode)&&!sg(r.endNode))continue;if(r.len<120||r===short)continue;/* 短い区間と、次の右折のための車線変更が必要な区間（中央通り→ふれあい通り）は、車線を選ぶ余地がなくなるので白の実線のまま */if(r.lanesF.length>1||r.lanesB.length>1)r.sepYellow=30;
     for(const p of r.patches)if(p.kind==='turnR')p.lineType=(s,d)=>{const e=d>0?r.len-s:s;return e<30?'yellow':'dash';};}}
 MAPS.real.after=function(){REAL.trees.length=REAL.shrubs.length=REAL.lamps.length=0;for(const r of NET.roads)townFeatS(r);realRoadRules();};
 // 区画線：右折レーンの境目の手前 30m も黄色にする（判定と同じ範囲）
@@ -6493,6 +6493,11 @@ function realGuideLines(B){for(const c of NET.conns){if(c.turn!=='R'||!c.node.si
     for(const o of[-1.62,1.62])for(let s=1;s<c.len-2.5;s+=4){const mid=connAt(c,s+1);if(inX(mid))continue;const L=[],Rr=[];for(let k=0;k<=4;k++){const P=connAt(c,s+k*0.5),t=rightV(P.h);L.push({x:P.x+t.x*(o-w/2),y:P.y+0.027,z:P.z+t.z*(o-w/2)});Rr.push({x:P.x+t.x*(o+w/2),y:P.y+0.027,z:P.z+t.z*(o+w/2)});}B.strip('mark',L,Rr,0xffffff);}}}
 // 出入口（地図の端）では区画線を点線で描いているので、判定も点線にそろえる
 {const f=Lane.prototype.lineTo;Lane.prototype.lineTo=function(side,s){const v=f.call(this,side,s);if(v!=='yellow'||!this.road.sepYellow)return v;const n=this.endNode();return n&&n.kind==='x'?v:'dash';};}
+// お手本の自動運転：遅い速度でも、車線を移り終わる前に黄色の線にかからないよう、合図3秒＋移動の間に進む距離の先まで見てから移る
+// また、次の交差点で右折するために右端の車線へ移ったあと、「左側の車線を走る」ために左へ戻らないようにする
+tryLaneChange=((f)=>function(v,side,mand){if(v.decideOnly&&v.lane){if(side<0&&((v.planTurn&&v.planTurn.road===v.lane.road&&v.planTurn.turn==='R')||(v.next&&v.next.turn==='R')))return false;const l=v.lane,s=l.sOf(v.u);for(let ds=0;ds<=Math.max(24,v.v*6);ds+=6){const q=s+ds*l.dir;if(q<0||q>l.road.len)break;if(l.lineTo(side,q)==='yellow')return false;}}return f(v,side,mand);})(tryLaneChange);
+// 進行方向の矢印は、実際に曲がれる方向だけにする（地図でつながっていない方向の矢印を描かない）
+defaultArrows=((f)=>function(l,ls){const d=f(l,ls);if(!d||!l.conns||!l.conns.length)return d;const t=new Set(ls.flatMap(x=>(x.conns||[]).map(c=>c.turn)));const v=[...d].filter(c=>t.has(c)).join('');return v||(t.has('S')?'S':null);})(defaultArrows);
 
 // ===== src/real/91d_street.js : 街路の設備（信号・標識・バス停・ベンチなど） =====
 // 置く場所の考え方（docs/real/07）：超高層ビル街（青梅街道〜甲州街道の間）には電柱・電線を置かない。
