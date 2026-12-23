@@ -6,7 +6,9 @@ const REAL_ZONE={x0:-735,x1:-335,z0:-335,z1:235};
 const REAL_OVER='議事堂通り';// 橋として見た目だけ作る道路
 // 変換済みの地図から区間のまわりだけを取り出す（元のデータは変えない）
 function realNet(D){const Z=REAL_ZONE;const inZ=(n)=>n&&n.x>Z.x0&&n.x<Z.x1&&n.z>Z.z0&&n.z<Z.z1;const by={};for(const n of D.nodes)by[n.id]=n;
-  const roads=[],used=new Set(),deck=[];
+  const roads=[],used=new Set(),deck=[];const hitsBld=(r)=>{const p=r.path,W=r.w*(r.nF+r.nB)/2+0.6;for(let i=0;i<p.length-1;i++){const dx=p[i+1][0]-p[i][0],dz=p[i+1][1]-p[i][1],L=Math.hypot(dx,dz)||1;for(let s=0;s<=L;s+=1.5)for(const o of[-W,0,W]){const x=p[i][0]+dx*s/L-dz/L*o,z=p[i][1]+dz*s/L+dx/L*o;if(D.buildings.some(b=>Math.abs(b.p[0][0]-x)<60&&Math.abs(b.p[0][1]-z)<60&&polyHas(b.p,x,z)))return true;}}
+    // 急な折れ曲がり（60度以上）は、丸めて走れる形にすると内側の建物に食い込む
+    for(let i=1;i<p.length-1;i++){const a=Math.atan2(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]),b=Math.atan2(p[i+1][0]-p[i][0],p[i+1][1]-p[i][1]);if(Math.abs(wrapA(b-a))>Math.PI/3)return true;}return false;};
   const over=new Set(D.roads.filter(r=>r.name===REAL_OVER).flatMap(r=>[r.from,r.to]).filter(Boolean));
   // 議事堂通りとの立体交差の節点（ほかの道路が ふれあい通り・中央通り）
   const sep=new Set([...over].filter(id=>{const o=D.roads.filter(r=>(r.from===id||r.to===id)&&r.name!==REAL_OVER).map(r=>r.name);return o.some(n=>n==='ふれあい通り'||n==='中央通り');}));
@@ -17,6 +19,8 @@ function realNet(D){const Z=REAL_ZONE;const inZ=(n)=>n&&n.x>Z.x0&&n.x<Z.x1&&n.z>
     if(r.from&&(!inZ(a)||sep.has(r.from))){delete r.from;delete r.leg0;delete r.cut0;r.portal0=true;}
     if(r.to&&(!inZ(b)||sep.has(r.to))){delete r.to;delete r.leg1;delete r.cut1;r.portal1=true;}
     if(!r.from&&!r.to)continue;
+    // 名前のない細い道で、幅を付けると建物の外形に食い込むものは入れない（実際の幅が分からないため）
+    if(!r.name&&r.type==='COL'&&hitsBld(r))continue;
     // 立体交差の向こう側（区間の西の外）に続く道路は、手前側だけ残す
     if(sep.has(r0.from)&&sep.has(r0.to))continue;
     roads.push(r);if(r.from)used.add(r.from);if(r.to)used.add(r.to);}
@@ -48,7 +52,7 @@ function buildGuardPipes(B,opt={}){const col=0xd9d6cc;for(const r of NET.roads){
     for(const side of[-1,1]){if(!r.walk[side<0?0:1])continue;const s0=r.startNode&&r.startNode.kind==='x'?(r.startNode.xwalk[r.startLeg]?7:3):3,s1=r.len-(r.endNode&&r.endNode.kind==='x'?(r.endNode.xwalk[r.endLeg]?7:3):3);if(s1-s0<6)continue;
       const tAt=(s)=>{const[lo,hi]=r.tRange(s);return side<0?lo-0.32:hi+0.32;};const n=Math.max(1,Math.round((s1-s0)/3));let prev=null;
       // 3スパンごとに切れ目（歩道への出入り）
-      for(let i=0;i<=n;i++){const s=s0+(s1-s0)*i/n;const P=r.pt(s,tAt(s));B.cyl('metal',P.x,P.y+0.15+0.42,P.z,0.045,0.84,col);B.cyl('metal',P.x,P.y+0.15+0.85,P.z,0.049,0.03,col);
+      for(let i=0;i<=n;i++){const s=s0+(s1-s0)*i/n;const P=r.pt(s,tAt(s));B.cyl('metal',P.x,P.y+0.15+0.42,P.z,0.045,0.84,col,6);B.cyl('metal',P.x,P.y+0.15+0.85,P.z,0.049,0.03,col,6);
         if(prev&&i%9!==0)for(const yy of[0.42,0.78])pipeBar(B,'metal',prev,P,yy+0.15,0.024,col);prev=P;}}}}
 function pipeBar(B,key,a,b,y,rad,col){const A=new V3(a.x,a.y+y,a.z),D=new V3(b.x-a.x,b.y-a.y,b.z-a.z);const L=D.length();if(L<0.01)return;const q=new THREE.Quaternion().setFromUnitVectors(new V3(0,1,0),D.clone().normalize());
   B.addGeo(key,GEO.cyl6,new THREE.Matrix4().compose(A.addScaledVector(D,0.5),q,new V3(rad,L,rad)),col);}
@@ -70,7 +74,7 @@ function realPlaza(B){const free=(x,z)=>{const q=locate(x,z);return!q||(q.kind!=
   for(let i=Math.floor((Z.x0-60)/g);i<(Z.x1+60)/g;i++){let run=null;for(let j=Math.floor((Z.z0-60)/g);j<=(Z.z1+60)/g;j++){const f=F(i,j)&&F(i+1,j)&&F(i,j+1)&&F(i+1,j+1);if(f&&run===null)run=j;if((!f||j+1>(Z.z1+60)/g||(j-run)>24)&&run!==null){B.ground('plaza',i*g,run*g,(i+1)*g,j*g,0.142,0xffffff,2.4);run=f?j:null;}}}
   // 歩道・交差点の角とのすき間：細かい四角に分けて埋める（車道には出さない）
   const carr=(x,z)=>{const q=locate(x,z);if(!q)return false;if(q.kind==='node')return q.node.poly?polyHas(q.node.poly,x,z,0.45):true;return q.band!=='off'&&q.band!=='walk';};
-  const sub=(x,z,s)=>{const c=[[x,z],[x+s,z],[x,z+s],[x+s,z+s]],f=c.map(p=>free(p[0],p[1])),n=f.filter(Boolean).length;if(n===4){B.ground('plaza',x,z,x+s,z+s,0.142,0xffffff,2.4);return;}if(s>0.32){for(const[i,j]of[[0,0],[1,0],[0,1],[1,1]])sub(x+i*s/2,z+j*s/2,s/2);return;}if(!c.some(p=>carr(p[0],p[1])))B.ground('plaza',x,z,x+s,z+s,0.139,0xffffff,2.4);};
+  const sub=(x,z,s)=>{const c=[[x,z],[x+s,z],[x,z+s],[x+s,z+s]],f=c.map(p=>free(p[0],p[1])),n=f.filter(Boolean).length;if(n===4){B.ground('plaza',x,z,x+s,z+s,0.142,0xffffff,2.4);return;}if(s>0.7){for(const[i,j]of[[0,0],[1,0],[0,1],[1,1]])sub(x+i*s/2,z+j*s/2,s/2);return;}if(!c.some(p=>carr(p[0],p[1])))B.ground('plaza',x,z,x+s,z+s,0.139,0xffffff,2.4);};
   for(let i=Math.floor((Z.x0-60)/g);i<(Z.x1+60)/g;i++)for(let j=Math.floor((Z.z0-60)/g);j<=(Z.z1+60)/g;j++){const n=(F(i,j)?1:0)+(F(i+1,j)?1:0)+(F(i,j+1)?1:0)+(F(i+1,j+1)?1:0);if(n>0&&n<4)for(const[u,v]of[[0,0],[1,0],[0,1],[1,1]])sub((i+u*0.5)*g,(j+v*0.5)*g,g/2);}
   for(const r of NET.roads)for(const side of[-1,1]){const w=r.walk[side<0?0:1];if(!w)continue;const e=(s)=>{const[lo,hi]=r.tRange(s);return side<0?lo-w:hi+w;};const ds=2.5;
     for(let s=0;s<r.len-0.1;s+=ds){const s2=Math.min(r.len,s+ds);for(let d=0;d<5;d+=2.5){const P=[r.pt(s,e(s)+side*(d+0.02)),r.pt(s2,e(s2)+side*(d+0.02)),r.pt(s2,e(s2)+side*(d+2.5)),r.pt(s,e(s)+side*(d+2.5))];if(!P.slice(2).every(p=>free(p.x,p.z)))break;

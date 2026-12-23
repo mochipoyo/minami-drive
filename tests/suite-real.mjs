@@ -12,6 +12,16 @@ export default async function ({ browser, url, rep }) {
     rep.ok(S, 'real.html が起動し、入口の画面が出る', await page.evaluate(() => !!window.__real && /西新宿 REAL/.test(document.getElementById('ov').innerText)), errors.join(' / '));
     const net = await page.evaluate(() => { const N = window.__sim.NET, by = (n) => N.roads.filter(r => r.name === n).length; return { sig: N.nodes.filter(n => n.signal).length, k: by('北通り'), e: by('東通り'), f: by('ふれあい通り'), sep: N.nodes.some(n => n.kind === 'x' && Math.hypot(n.x + 599.57, n.z - 162.57) < 5) }; });
     rep.ok(S, '試験区間の道路があり、立体交差の所は平面交差になっていない', net.sig >= 3 && net.k && net.e && net.f && !net.sep, JSON.stringify(net));
+    // 建物・設備・区画線（Phase 2〜4）
+    const g = await page.evaluate(() => { const S = window.__sim, R = window.__real.REAL, L = window.__real.gfx.city.B.list; const inP = (P, x, z) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
+      const near = L.filter(b => Math.hypot(b.cx + 530, b.cz + 40) < 330); const car = (x, z) => { const q = S.locate(x, z); return !!q && (q.kind === 'node' ? !q.node.poly || inP(q.node.poly, x, z) : ['lane', 'shoulder', 'median'].includes(q.band)); };
+      const onRoad = R.solid.filter(o => car(o.x, o.z)).map(o => o.name), inB = R.solid.filter(o => !/店|自動販売機/.test(o.name) && near.some(b => b.h > 4 && inP(b.P, o.x, o.z))).map(o => o.name), tree = R.trees.filter(t => near.some(b => inP(b.P, t[0], t[2])) || (S.locate(t[0], t[2]) || {}).band === 'lane').length;
+      let cross = 0; for (const b of near) for (let i = 0; i < b.P.length; i++) { const a = b.P[i], c = b.P[(i + 1) % b.P.length], n = Math.max(1, Math.ceil(Math.hypot(c[0] - a[0], c[1] - a[1]))); for (let k = 0; k < n; k++) if (car(a[0] + (c[0] - a[0]) * k / n, a[1] + (c[1] - a[1]) * k / n)) cross++; }
+      let yel = 0, bad = 0; for (const r of S.NET.roads) if (r.sepYellow) for (const l of r.lanesF.concat(r.lanesB)) { const n = l.endNode(), x = n && n.kind === 'x', d = (v) => l.dir > 0 ? r.len - v : v; if (!l.neighbor(1, d(20))) continue; const a = l.lineTo(1, d(20)); if (x && a === 'yellow') yel++; else if (x || a === 'yellow') bad++; if (l.lineTo(1, d(60)) === 'yellow') bad++; }
+      return { n: R.solid.length, onRoad, inB, tree, cross, yel, bad, kinds: Object.keys(window.__real.gfx.city.B.kinds).length }; });
+    rep.ok(S, '街路の設備が車道の中・建物の中にない', g.n > 80 && !g.onRoad.length && !g.inB.length && g.tree === 0, JSON.stringify(g));
+    rep.ok(S, '建物の外形が車道に食い込んでいない', g.cross === 0 && g.kinds >= 7, JSON.stringify({ cross: g.cross, kinds: g.kinds }));
+    rep.ok(S, '黄色の線の判定が、交差点の手前30mだけに付く', g.yel > 0 && g.bad === 0, JSON.stringify({ yel: g.yel, bad: g.bad }));
     await page.evaluate(() => window.__real.gfx.setPixelRatio(0.4));
     await startStage(page, 'r1'); const r = await runAuto(page, 300);
     rep.ok(S, '教習 r1 を自動運転で最後まで完走し、合格点になる', r.over && r.score >= 80 && !r.major, JSON.stringify(r)); await sleep(1500);

@@ -376,7 +376,7 @@ body.real .overlay{background:linear-gradient(90deg,rgba(10,13,16,.72),rgba(10,1
 body.touch #realStats{left:auto;right:12px;bottom:auto;top:calc(58px + env(safe-area-inset-top,0px));font-size:9.5px;padding:5px 7px;pointer-events:none}
 body.touch #realStats button{pointer-events:auto}
 </style>
-<script type="importmap">{"imports":{"three":"./assets/lib/three-r187/three.min.js","#actors":"./real/actors.js?v=12ddd40b","#city":"./real/city.js?v=e9d722b4","#details":"./real/details.js?v=c5264d95","#facade":"./real/facade.js?v=1a185065","#main":"./real/main.js?v=9db1fc42","#plateau":"./real/plateau.js?v=30797881","#shared":"./real/shared.js?v=f0741b0c","#sky":"./real/sky.js?v=9a7dc796","#textures":"./real/textures.js?v=92ee0810"}}</script>
+<script type="importmap">{"imports":{"three":"./assets/lib/three-r187/three.min.js","#actors":"./real/actors.js?v=95c46d66","#city":"./real/city.js?v=e61bb776","#details":"./real/details.js?v=51fffd30","#facade":"./real/facade.js?v=1a185065","#main":"./real/main.js?v=9db1fc42","#plateau":"./real/plateau.js?v=30797881","#shared":"./real/shared.js?v=f0741b0c","#sky":"./real/sky.js?v=9a7dc796","#textures":"./real/textures.js?v=92ee0810"}}</script>
 </head>
 <body class="real">
 <canvas id="gl" aria-label="運転画面"></canvas>
@@ -6295,7 +6295,9 @@ const REAL_ZONE={x0:-735,x1:-335,z0:-335,z1:235};
 const REAL_OVER='議事堂通り';// 橋として見た目だけ作る道路
 // 変換済みの地図から区間のまわりだけを取り出す（元のデータは変えない）
 function realNet(D){const Z=REAL_ZONE;const inZ=(n)=>n&&n.x>Z.x0&&n.x<Z.x1&&n.z>Z.z0&&n.z<Z.z1;const by={};for(const n of D.nodes)by[n.id]=n;
-  const roads=[],used=new Set(),deck=[];
+  const roads=[],used=new Set(),deck=[];const hitsBld=(r)=>{const p=r.path,W=r.w*(r.nF+r.nB)/2+0.6;for(let i=0;i<p.length-1;i++){const dx=p[i+1][0]-p[i][0],dz=p[i+1][1]-p[i][1],L=Math.hypot(dx,dz)||1;for(let s=0;s<=L;s+=1.5)for(const o of[-W,0,W]){const x=p[i][0]+dx*s/L-dz/L*o,z=p[i][1]+dz*s/L+dx/L*o;if(D.buildings.some(b=>Math.abs(b.p[0][0]-x)<60&&Math.abs(b.p[0][1]-z)<60&&polyHas(b.p,x,z)))return true;}}
+    // 急な折れ曲がり（60度以上）は、丸めて走れる形にすると内側の建物に食い込む
+    for(let i=1;i<p.length-1;i++){const a=Math.atan2(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]),b=Math.atan2(p[i+1][0]-p[i][0],p[i+1][1]-p[i][1]);if(Math.abs(wrapA(b-a))>Math.PI/3)return true;}return false;};
   const over=new Set(D.roads.filter(r=>r.name===REAL_OVER).flatMap(r=>[r.from,r.to]).filter(Boolean));
   // 議事堂通りとの立体交差の節点（ほかの道路が ふれあい通り・中央通り）
   const sep=new Set([...over].filter(id=>{const o=D.roads.filter(r=>(r.from===id||r.to===id)&&r.name!==REAL_OVER).map(r=>r.name);return o.some(n=>n==='ふれあい通り'||n==='中央通り');}));
@@ -6306,6 +6308,8 @@ function realNet(D){const Z=REAL_ZONE;const inZ=(n)=>n&&n.x>Z.x0&&n.x<Z.x1&&n.z>
     if(r.from&&(!inZ(a)||sep.has(r.from))){delete r.from;delete r.leg0;delete r.cut0;r.portal0=true;}
     if(r.to&&(!inZ(b)||sep.has(r.to))){delete r.to;delete r.leg1;delete r.cut1;r.portal1=true;}
     if(!r.from&&!r.to)continue;
+    // 名前のない細い道で、幅を付けると建物の外形に食い込むものは入れない（実際の幅が分からないため）
+    if(!r.name&&r.type==='COL'&&hitsBld(r))continue;
     // 立体交差の向こう側（区間の西の外）に続く道路は、手前側だけ残す
     if(sep.has(r0.from)&&sep.has(r0.to))continue;
     roads.push(r);if(r.from)used.add(r.from);if(r.to)used.add(r.to);}
@@ -6337,7 +6341,7 @@ function buildGuardPipes(B,opt={}){const col=0xd9d6cc;for(const r of NET.roads){
     for(const side of[-1,1]){if(!r.walk[side<0?0:1])continue;const s0=r.startNode&&r.startNode.kind==='x'?(r.startNode.xwalk[r.startLeg]?7:3):3,s1=r.len-(r.endNode&&r.endNode.kind==='x'?(r.endNode.xwalk[r.endLeg]?7:3):3);if(s1-s0<6)continue;
       const tAt=(s)=>{const[lo,hi]=r.tRange(s);return side<0?lo-0.32:hi+0.32;};const n=Math.max(1,Math.round((s1-s0)/3));let prev=null;
       // 3スパンごとに切れ目（歩道への出入り）
-      for(let i=0;i<=n;i++){const s=s0+(s1-s0)*i/n;const P=r.pt(s,tAt(s));B.cyl('metal',P.x,P.y+0.15+0.42,P.z,0.045,0.84,col);B.cyl('metal',P.x,P.y+0.15+0.85,P.z,0.049,0.03,col);
+      for(let i=0;i<=n;i++){const s=s0+(s1-s0)*i/n;const P=r.pt(s,tAt(s));B.cyl('metal',P.x,P.y+0.15+0.42,P.z,0.045,0.84,col,6);B.cyl('metal',P.x,P.y+0.15+0.85,P.z,0.049,0.03,col,6);
         if(prev&&i%9!==0)for(const yy of[0.42,0.78])pipeBar(B,'metal',prev,P,yy+0.15,0.024,col);prev=P;}}}}
 function pipeBar(B,key,a,b,y,rad,col){const A=new V3(a.x,a.y+y,a.z),D=new V3(b.x-a.x,b.y-a.y,b.z-a.z);const L=D.length();if(L<0.01)return;const q=new THREE.Quaternion().setFromUnitVectors(new V3(0,1,0),D.clone().normalize());
   B.addGeo(key,GEO.cyl6,new THREE.Matrix4().compose(A.addScaledVector(D,0.5),q,new V3(rad,L,rad)),col);}
@@ -6359,7 +6363,7 @@ function realPlaza(B){const free=(x,z)=>{const q=locate(x,z);return!q||(q.kind!=
   for(let i=Math.floor((Z.x0-60)/g);i<(Z.x1+60)/g;i++){let run=null;for(let j=Math.floor((Z.z0-60)/g);j<=(Z.z1+60)/g;j++){const f=F(i,j)&&F(i+1,j)&&F(i,j+1)&&F(i+1,j+1);if(f&&run===null)run=j;if((!f||j+1>(Z.z1+60)/g||(j-run)>24)&&run!==null){B.ground('plaza',i*g,run*g,(i+1)*g,j*g,0.142,0xffffff,2.4);run=f?j:null;}}}
   // 歩道・交差点の角とのすき間：細かい四角に分けて埋める（車道には出さない）
   const carr=(x,z)=>{const q=locate(x,z);if(!q)return false;if(q.kind==='node')return q.node.poly?polyHas(q.node.poly,x,z,0.45):true;return q.band!=='off'&&q.band!=='walk';};
-  const sub=(x,z,s)=>{const c=[[x,z],[x+s,z],[x,z+s],[x+s,z+s]],f=c.map(p=>free(p[0],p[1])),n=f.filter(Boolean).length;if(n===4){B.ground('plaza',x,z,x+s,z+s,0.142,0xffffff,2.4);return;}if(s>0.32){for(const[i,j]of[[0,0],[1,0],[0,1],[1,1]])sub(x+i*s/2,z+j*s/2,s/2);return;}if(!c.some(p=>carr(p[0],p[1])))B.ground('plaza',x,z,x+s,z+s,0.139,0xffffff,2.4);};
+  const sub=(x,z,s)=>{const c=[[x,z],[x+s,z],[x,z+s],[x+s,z+s]],f=c.map(p=>free(p[0],p[1])),n=f.filter(Boolean).length;if(n===4){B.ground('plaza',x,z,x+s,z+s,0.142,0xffffff,2.4);return;}if(s>0.7){for(const[i,j]of[[0,0],[1,0],[0,1],[1,1]])sub(x+i*s/2,z+j*s/2,s/2);return;}if(!c.some(p=>carr(p[0],p[1])))B.ground('plaza',x,z,x+s,z+s,0.139,0xffffff,2.4);};
   for(let i=Math.floor((Z.x0-60)/g);i<(Z.x1+60)/g;i++)for(let j=Math.floor((Z.z0-60)/g);j<=(Z.z1+60)/g;j++){const n=(F(i,j)?1:0)+(F(i+1,j)?1:0)+(F(i,j+1)?1:0)+(F(i+1,j+1)?1:0);if(n>0&&n<4)for(const[u,v]of[[0,0],[1,0],[0,1],[1,1]])sub((i+u*0.5)*g,(j+v*0.5)*g,g/2);}
   for(const r of NET.roads)for(const side of[-1,1]){const w=r.walk[side<0?0:1];if(!w)continue;const e=(s)=>{const[lo,hi]=r.tRange(s);return side<0?lo-w:hi+w;};const ds=2.5;
     for(let s=0;s<r.len-0.1;s+=ds){const s2=Math.min(r.len,s+ds);for(let d=0;d<5;d+=2.5){const P=[r.pt(s,e(s)+side*(d+0.02)),r.pt(s2,e(s2)+side*(d+0.02)),r.pt(s2,e(s2)+side*(d+2.5)),r.pt(s,e(s)+side*(d+2.5))];if(!P.slice(2).every(p=>free(p.x,p.z)))break;
@@ -6541,7 +6545,7 @@ Signal.prototype.build=function(){const n=this.n,y=n.y||0,SB=this.SB;this.headPo
 // ---- 街路の設備 ----
 // 案内標識・信号が見えるように、手前の車道側の枝がかかる木は植えない（実際の管理でも、標識を隠す枝は切る）
 const _view=[];
-function realClearView(){REAL.trees=(()=>{const T=REAL.trees,keep=T.filter(t=>!_view.some(v=>{const dx=t[0]-v.x,dz=t[2]-v.z,u=-(dx*v.f.x+dz*v.f.z),w=dx*v.rt.x+dz*v.rt.z;return u>-4&&u<v.len&&w>-(t[4]?3.4:1.6)&&w<(t[4]?9:5);}));T.length=0;T.push(...keep);return T;})();}
+function realClearView(){REAL.trees=(()=>{const T=REAL.trees,keep=T.filter(t=>!inBld(t[0],t[2])&&!_view.some(v=>{const dx=t[0]-v.x,dz=t[2]-v.z,u=-(dx*v.f.x+dz*v.f.z),w=dx*v.rt.x+dz*v.rt.z;return u>-4&&u<v.len&&w>-(t[4]?3.4:1.6)&&w<(t[4]?9:5);}));T.length=0;T.push(...keep);return T;})();}
 function realStreet(B,wires){_solid.length=0;_view.length=0;const rd=(n,x,z)=>sjRoadAt(n,x,z);const M=0x8b9094,DK=0x2f3336,WD=0x7a5a3c;
   // 方面及び方向の案内標識（片持ち式）：板の下端 5.0m。方面は地図の位置関係から決めた。実物の有無・表示内容は未確認（推定）
   const guide=(k,name,x,z,toward,back)=>{const q=sjPose(name,x,z,toward);if(!q)return;const r=q.road,s=q.dir>0?r.len-back:back;if(s<6||s>r.len-6)return;const P=curbPt(r,s,q.dir,0.75);const w=3.6,h=2.4,cy=6.3;const l=2.9,cx=P.x+P.rt.x*l,cz=P.z+P.rt.z*l;
@@ -6565,7 +6569,7 @@ function realStreet(B,wires){_solid.length=0;_view.length=0;const rd=(n,x,z)=>sj
   const spots=[['北通り',-600,-222,'E'],['北通り',-600,-222,'W'],['東通り',-538,-170,'S'],['東通り',-530,-140,'S'],['東通り',-525,-90,'N'],['東通り',-538,-170,'N'],['東通り',-497,30,'S'],['東通り',-490,80,'N'],['ふれあい通り',-540,150,'W'],['ふれあい通り',-540,150,'E'],['中央通り',-440,-54,'W'],['北通り',-450,-196,'E'],['北通り',-450,-196,'W']];
   spots.forEach(([n,x,z,t],i)=>plaza(n,x,z,t,0,(c)=>{for(const u of[-6,0,6]){const p=c(3.4,u);if(clear(p,1.4)){bench(B,p.x,p.z,p.h+Math.PI/2,1.8);put('ベンチ',p.x,p.z,0.9);}}
     const a=c(1.0,11);if(i%2===0&&clear(a,0.6)){B.box('metal',a.x,1.05,a.z,0.9,1.75,0.12,DK,-(a.h+Math.PI/2));const v=a.h+Math.PI/2;boardQuad(B,'dir',a.x+fwd(v).x*0.07,1.12,a.z+fwd(v).z*0.07,0.8,1.2,v);boardQuad(B,'dir',a.x-fwd(v).x*0.07,1.12,a.z-fwd(v).z*0.07,0.8,1.2,v+Math.PI);put('館内案内板',a.x,a.z,0.5);}
-    for(let k=0;k<5;k++){const b=c(0.35,-14-k*1.5);if(!clear(b,0.25))continue;B.cyl('metal',b.x,0.52,b.z,0.057,0.75,0xb4b8ba);B.cyl('metal',b.x,0.78,b.z,0.06,0.07,0xe9e9e4);B.sph('metal',b.x,0.895,b.z,0.057,0.03,0.057,0xb4b8ba);put('車止め',b.x,b.z,0.06);}}));
+    for(let k=0;k<5;k++){const b=c(0.35,-14-k*1.5);if(!clear(b,0.25))continue;B.cyl('metal',b.x,0.52,b.z,0.057,0.75,0xb4b8ba,6);B.cyl('metal',b.x,0.78,b.z,0.06,0.07,0xe9e9e4);B.sph('metal',b.x,0.895,b.z,0.057,0.03,0.057,0xb4b8ba);put('車止め',b.x,b.z,0.06);}}));
   // 駐輪場：大学・小規模ビルの側
   plaza('東京都道新宿副都心八号線',-374,60,'S',0,(c)=>{bikes(B,c,10);});plaza('中央通り',-440,-54,'E',0,(c)=>{bikes(B,(d,u)=>c(d+2.2,u),12);});
   // 消火栓の標識（指示標識ではなく消防の表示）：歩道の車道側

@@ -40,7 +40,7 @@ Signal.prototype.build=function(){const n=this.n,y=n.y||0,SB=this.SB;this.headPo
 // ---- 街路の設備 ----
 // 案内標識・信号が見えるように、手前の車道側の枝がかかる木は植えない（実際の管理でも、標識を隠す枝は切る）
 const _view=[];
-function realClearView(){REAL.trees=(()=>{const T=REAL.trees,keep=T.filter(t=>!_view.some(v=>{const dx=t[0]-v.x,dz=t[2]-v.z,u=-(dx*v.f.x+dz*v.f.z),w=dx*v.rt.x+dz*v.rt.z;return u>-4&&u<v.len&&w>-(t[4]?3.4:1.6)&&w<(t[4]?9:5);}));T.length=0;T.push(...keep);return T;})();}
+function realClearView(){REAL.trees=(()=>{const T=REAL.trees,keep=T.filter(t=>!inBld(t[0],t[2])&&!_view.some(v=>{const dx=t[0]-v.x,dz=t[2]-v.z,u=-(dx*v.f.x+dz*v.f.z),w=dx*v.rt.x+dz*v.rt.z;return u>-4&&u<v.len&&w>-(t[4]?3.4:1.6)&&w<(t[4]?9:5);}));T.length=0;T.push(...keep);return T;})();}
 function realStreet(B,wires){_solid.length=0;_view.length=0;const rd=(n,x,z)=>sjRoadAt(n,x,z);const M=0x8b9094,DK=0x2f3336,WD=0x7a5a3c;
   // 方面及び方向の案内標識（片持ち式）：板の下端 5.0m。方面は地図の位置関係から決めた。実物の有無・表示内容は未確認（推定）
   const guide=(k,name,x,z,toward,back)=>{const q=sjPose(name,x,z,toward);if(!q)return;const r=q.road,s=q.dir>0?r.len-back:back;if(s<6||s>r.len-6)return;const P=curbPt(r,s,q.dir,0.75);const w=3.6,h=2.4,cy=6.3;const l=2.9,cx=P.x+P.rt.x*l,cz=P.z+P.rt.z*l;
@@ -64,7 +64,7 @@ function realStreet(B,wires){_solid.length=0;_view.length=0;const rd=(n,x,z)=>sj
   const spots=[['北通り',-600,-222,'E'],['北通り',-600,-222,'W'],['東通り',-538,-170,'S'],['東通り',-530,-140,'S'],['東通り',-525,-90,'N'],['東通り',-538,-170,'N'],['東通り',-497,30,'S'],['東通り',-490,80,'N'],['ふれあい通り',-540,150,'W'],['ふれあい通り',-540,150,'E'],['中央通り',-440,-54,'W'],['北通り',-450,-196,'E'],['北通り',-450,-196,'W']];
   spots.forEach(([n,x,z,t],i)=>plaza(n,x,z,t,0,(c)=>{for(const u of[-6,0,6]){const p=c(3.4,u);if(clear(p,1.4)){bench(B,p.x,p.z,p.h+Math.PI/2,1.8);put('ベンチ',p.x,p.z,0.9);}}
     const a=c(1.0,11);if(i%2===0&&clear(a,0.6)){B.box('metal',a.x,1.05,a.z,0.9,1.75,0.12,DK,-(a.h+Math.PI/2));const v=a.h+Math.PI/2;boardQuad(B,'dir',a.x+fwd(v).x*0.07,1.12,a.z+fwd(v).z*0.07,0.8,1.2,v);boardQuad(B,'dir',a.x-fwd(v).x*0.07,1.12,a.z-fwd(v).z*0.07,0.8,1.2,v+Math.PI);put('館内案内板',a.x,a.z,0.5);}
-    for(let k=0;k<5;k++){const b=c(0.35,-14-k*1.5);if(!clear(b,0.25))continue;B.cyl('metal',b.x,0.52,b.z,0.057,0.75,0xb4b8ba);B.cyl('metal',b.x,0.78,b.z,0.06,0.07,0xe9e9e4);B.sph('metal',b.x,0.895,b.z,0.057,0.03,0.057,0xb4b8ba);put('車止め',b.x,b.z,0.06);}}));
+    for(let k=0;k<5;k++){const b=c(0.35,-14-k*1.5);if(!clear(b,0.25))continue;B.cyl('metal',b.x,0.52,b.z,0.057,0.75,0xb4b8ba,6);B.cyl('metal',b.x,0.78,b.z,0.06,0.07,0xe9e9e4);B.sph('metal',b.x,0.895,b.z,0.057,0.03,0.057,0xb4b8ba);put('車止め',b.x,b.z,0.06);}}));
   // 駐輪場：大学・小規模ビルの側
   plaza('東京都道新宿副都心八号線',-374,60,'S',0,(c)=>{bikes(B,c,10);});plaza('中央通り',-440,-54,'E',0,(c)=>{bikes(B,(d,u)=>c(d+2.2,u),12);});
   // 消火栓の標識（指示標識ではなく消防の表示）：歩道の車道側
