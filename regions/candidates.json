@@ -1,0 +1,198 @@
+[
+ {
+  "id": "yokohama_mm",
+  "name": "横浜みなとみらい",
+  "city": "横浜市",
+  "code": "14100",
+  "center": [
+   139.6317,
+   35.4565
+  ],
+  "data": {
+   "dataset": "plateau-14100-yokohama-shi-2024",
+   "url": "https://assets.cms.plateau.reearth.io/assets/04/96d45a-a30b-4c9f-88c0-c1323b5a0f86/14100_yokohama-shi_city_2024_citygml_2_op.zip",
+   "size_gb": 2.78,
+   "types": {
+    "squr": 1,
+    "lsld": 18,
+    "frn": 17,
+    "bldg": 498,
+    "dem": 24,
+    "tran": 489,
+    "urf": 24,
+    "brid": 27,
+    "veg": 5
+   },
+   "area_bldg_files": 4,
+   "area_tran_files": 4,
+   "area_images": 550
+  }
+ },
+ {
+  "id": "yokosuka_chuo",
+  "name": "横須賀中央",
+  "city": "横須賀市",
+  "code": "14201",
+  "center": [
+   139.6703,
+   35.279
+  ],
+  "data": {
+   "dataset": "plateau-14201-yokosuka-shi-2020",
+   "url": "https://assets.cms.plateau.reearth.io/assets/08/70e768-0ad0-4164-8db4-046878adfc7f/14201_yokosuka-shi_city_2020_citygml_7_op.zip",
+   "size_gb": 0.39,
+   "types": {
+    "tran": 126,
+    "urf": 11,
+    "dem": 10,
+    "luse": 4,
+    "lsld": 4,
+    "bldg": 114
+   },
+   "area_bldg_files": 6,
+   "area_tran_files": 5,
+   "area_images": 11
+  }
+ },
+ {
+  "id": "kamakura",
+  "name": "鎌倉",
+  "city": "鎌倉市",
+  "code": "14204",
+  "center": [
+   139.5505,
+   35.3205
+  ],
+  "data": {
+   "dataset": "plateau-14204-kamakura-shi-2024",
+   "url": "https://assets.cms.plateau.reearth.io/assets/24/fdd285-69b7-4ded-acab-5182de9a966a/14204_kamakura-shi_city_2024_citygml_1_op.zip",
+   "size_gb": 0.47,
+   "types": {
+    "tran": 60,
+    "luse": 4,
+    "bldg": 57,
+    "urf": 50,
+    "area": 11,
+    "gen": 11,
+    "lsld": 4,
+    "dem": 4
+   },
+   "area_bldg_files": 6,
+   "area_tran_files": 6,
+   "area_images": 7235
+  }
+ },
+ {
+  "id": "enoshima",
+  "name": "江の島",
+  "city": "藤沢市",
+  "code": "14205",
+  "center": [
+   139.4835,
+   35.3085
+  ],
+  "data": {
+   "dataset": "plateau-14205-fujisawa-shi-2025",
+   "url": "https://assets.cms.plateau.reearth.io/assets/f6/937d63-b787-4319-a5a5-bedcafde2cc7/14205_fujisawa-shi_city_2025_citygml_1_op.zip",
+   "size_gb": 0.74,
+   "types": {
+    "luse": 5,
+    "urf": 21,
+    "brid": 2,
+    "lsld": 5,
+    "dem": 8,
+    "bldg": 98,
+    "tran": 99
+   },
+   "area_bldg_files": 3,
+   "area_tran_files": 4,
+   "area_images": 2590
+  }
+ },
+ {
+  "id": "shibuya",
+  "name": "渋谷",
+  "city": "渋谷区",
+  "code": "13113",
+  "center": [
+   139.701,
+   35.659
+  ],
+  "data": {
+   "dataset": "plateau-13113-shibuya-ku-2025",
+   "url": "https://assets.cms.plateau.reearth.io/assets/48/e684f3-fb86-44d4-b7e3-a3d72d54582d/13113_shibuya-ku_pref_2025_citygml_1_op.zip",
+   "size_gb": 0.65,
+   "types": {
+    "luse": 2,
+    "bldg": 29,
+    "lsld": 2,
+    "brid": 8,
+    "dem": 2,
+    "ubld": 1,
+    "veg": 1,
+    "frn": 5,
+    "urf": 2,
+    "tran": 30,
+    "wtr": 2
+   },
+   "area_bldg_files": 4,
+   "area_tran_files": 4,
+   "area_images": 9817
+  }
+ },
+ {
+  "id": "ginza",
+  "name": "銀座",
+  "city": "中央区",
+  "code": "13102",
+  "center": [
+   139.765,
+   35.6715
+  ],
+  "data": {
+   "dataset": "plateau-13102-chuo-ku-2025",
+   "url": "https://assets.cms.plateau.reearth.io/assets/42/16c58f-1b9f-459d-976b-1f47fcdbbea7/13102_chuo-ku_pref_2025_citygml_1_op.zip",
+   "size_gb": 2.48,
+   "types": {
+    "brid": 21,
+    "ubld": 1,
+    "dem": 2,
+    "tran": 22,
+    "frn": 8,
+    "urf": 2,
+    "veg": 3,
+    "bldg": 22,
+    "luse": 2,
+    "wtr": 3,
+    "area": 1
+   },
+   "area_bldg_files": 5,
+   "area_tran_files": 5,
+   "area_images": 21180
+  }
+ },
+ {
+  "id": "hakone",
+  "name": "箱根",
+  "city": "箱根町",
+  "code": "14382",
+  "center": [
+   139.1045,
+   35.2325
+  ],
+  "data": {
+   "dataset": "plateau-14382-hakone-machi-2020",
+   "url": "https://assets.cms.plateau.reearth.io/assets/70/9ebd69-7a0e-47f4-a5d9-5241f1c0fee2/14382_hakone-machi_city_2020_citygml_9_op.zip",
+   "size_gb": 0.15,
+   "types": {
+    "dem": 7,
+    "urf": 4,
+    "bldg": 90,
+    "tran": 95
+   },
+   "area_bldg_files": 4,
+   "area_tran_files": 4,
+   "area_images": 0
+  }
+ }
+]

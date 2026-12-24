@@ -117,4 +117,4 @@ STAGES.push({id:'r3',cat:'real',map:'real',name:'運転操作の練習（架空�
 // 交差点の先の渋滞・見通しの悪い交差点では、停止線の手前で待つ
 function autoHold(){const A=J.A;if(!A||J.N)return null;for(const e of HZ.cur){if(e.state==='done')continue;if(e.k==='jamAhead'&&e.ph===1&&A.dLine<45)return Math.max(0,A.dLine-1.2);if(e.k==='blindX'&&e.rv)return Math.max(0,A.dEdge-0.8);}
   if(AUTO.pbSet&&PLAYER.pbrake){act('pb',true);AUTO.pbSet=false;}return null;}
-function autoTune(){const a=AUTO.agent;STAGE.autoStop=autoHold;if(!a){return;}const w=a.next&&!a.next.conn&&a.next.need&&a.lane&&!a.lc&&!a.next.need.includes(a.lane);AUTO.maxKmh=w?24:0;}
+function autoTune(){const a=AUTO.agent;STAGE.autoStop=autoHold;if(!a){return;}const w=a.next&&!a.next.conn&&a.next.need&&a.lane&&!a.lc&&!a.next.need.includes(a.lane);const lim=ENV.wx==='snow'?28:ENV.wx==='rain2'?38:0;/* 雪・大雨では速度を抑える */AUTO.maxKmh=w?24:lim;}

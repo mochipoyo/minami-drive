@@ -63,7 +63,7 @@ def mask_of(polys, zone, corr, pad):
 
 def graph(m, min_w):
     """細線 → 節点と辺。幅が min_w 未満の所は使わない"""
-    m = (cv2.GaussianBlur(m, (0, 0), 3) > 127).astype(np.uint8); D = cv2.distanceTransform(m, cv2.DIST_L2, 5) * RES * 2; sk = skeletonize(m > 0); sk &= D >= min_w; ys, xs = np.nonzero(sk); S = set(zip(xs.tolist(), ys.tolist()))
+    m = (cv2.GaussianBlur(m, (0, 0), 3) > 127).astype(np.uint8); D = cv2.distanceTransform(m, cv2.DIST_L2, 5) * RES * 2; sk = skeletonize(m > 0); sk &= D >= min_w * 0.7; ys, xs = np.nonzero(sk); S = set(zip(xs.tolist(), ys.tolist()))
     nb = lambda p: [(p[0] + i, p[1] + j) for i in (-1, 0, 1) for j in (-1, 0, 1) if (i or j) and (p[0] + i, p[1] + j) in S]
     deg = {p: len(nb(p)) for p in S}; J = {p for p in S if deg[p] > 2}; lab = {}; cl = []
     for p in J:  # つながった分かれ目の画素は、1つの節点にする
@@ -122,7 +122,7 @@ def centerlines(cfg, src, proj, log=print):
     if corr.get('area'):
         t = np.zeros_like(A); cv2.fillPoly(t, [np.array([((q[0] - x0) / RES, (q[1] - z0) / RES) for q in corr['area']], np.int32)], 255); A &= t
     F = cv2.distanceTransform(A, cv2.DIST_L2, 5) * RES; forced = set(); rim = lambda p: any(math.dist(nodes[v], p) < 1 for v in forced) or F[min(F.shape[0] - 1, max(0, int(p[1]))), min(F.shape[1] - 1, max(0, int(p[0])))] < 0.8 * wat(p) + 6  # 範囲の端で切れている道路（地図の出入口）
-    for _ in range(12):
+    for _ in range(16):
         inc = collections.defaultdict(list)
         for e in E:
             inc[e[0]].append(e); inc[e[1]].append(e)
@@ -133,8 +133,6 @@ def centerlines(cfg, src, proj, log=print):
                 for e in T:
                     E.remove(e)
                 forced.add(v); ch = True
-        if ch:
-            continue
         for e in list(E):
             L = len(e[2]) * RES; tip = [v for v in e[:2] if len(inc[v]) == 1]; root = [v for v in e[:2] if len(inc[v]) > 1]; edge = lambda v: rim(nodes[v])
             if e[0] == e[1] and L < 60 or tip and root and not edge(tip[0]) and L < max(cfg['roads'].get('minStub', 30), wat(nodes[root[0]]) * 0.9):
@@ -157,7 +155,9 @@ def centerlines(cfg, src, proj, log=print):
                 for q in E:
                     q[0] = a if q[0] == b else q[0]; q[1] = a if q[1] == b else q[1]
                 ch = True
-        if not ch:
+        if _ == 5:  # 全体として狭い道はここで除く（途中が一時的に狭いだけの道は残す）
+            E = [e for e in E if med(e[2]) >= min_w]
+        elif not ch and _ > 5:
             break
     # 交差点の近く（細線が曲がる範囲）を切り落とし、直線を延ばして交点を節点にする
     sm = []; tips = {v for e in E for v in e[:2] if sum(1 for q in E if v in q[:2]) == 1 and rim(nodes[v])}

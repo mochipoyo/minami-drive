@@ -85,13 +85,40 @@ def network(edges, cfg, log):
         n0 = len(edges); edges = bm.merge_close_nodes(edges, log); edges = [e for e in edges if e.dead0 or e.dead1] + [e for e in bm.drop_stubs([e for e in edges], log) if not (e.dead0 or e.dead1)]; edges = bm.assign_legs(edges, log); edges = bm.compute_cuts(edges, log)
         if len(edges) == n0:
             break
-    ctl = bm.controls(edges); reg = cfg['regulations']
+    edges = tidy(edges, log); ctl = bm.controls(edges); reg = cfg['regulations']
     for p, c in ctl.items():
         for q in reg.get('signals', []):  # {at:[x,z], on:true/false, source}
             if math.dist(p, q['at']) < 25:
                 c['signal'] = {'g': {'NS': 22, 'EW': 18}} if q['on'] else None
     bm.export.__globals__['LANE_W'] = bm.LANE_W
     return edges, ctl
+
+
+def tidy(edges, log):
+    """走れない切れ端を除く：切り取ると 8m 残らない道路（重要でない方から）と、いちばん大きな道路網につながらない道路"""
+    n0 = len(edges)
+    for _ in range(30):
+        bad = [e for e in edges if e.length() - (e.cut0 or 0) - (e.cut1 or 0) < 8]
+        if bad:
+            edges.remove(max(bad, key=lambda e: (e.rank, -e.length())))
+        inc = bm.incidence(edges); seen = {}; best = []
+        for e in edges:
+            if id(e) in seen:
+                continue
+            q = [e]; seen[id(e)] = 1; c = []
+            while q:
+                u = q.pop(); c.append(u)
+                for p in (u.a, u.b):
+                    for v, _k in inc[p]:
+                        if id(v) not in seen:
+                            seen[id(v)] = 1; q.append(v)
+            if sum(x.length() for x in c) > sum(x.length() for x in best):
+                best = c
+        k = {id(e) for e in best}; cut = len(edges) - len(best); edges = [e for e in edges if id(e) in k]
+        if not bad and not cut:
+            break
+        edges = bm.assign_legs(edges, lambda *x: None); edges = bm.compute_cuts(edges, lambda *x: None)
+    log(f'切れ端の道路を除いた: {n0 - len(edges)} 本（残り {len(edges)} 本）'); return edges
 
 
 def buildings(src, proj, zone, log):

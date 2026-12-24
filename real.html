@@ -6420,7 +6420,7 @@ STAGES.push({id:'r1',cat:'real',map:'real',name:'西新宿 REAL：高層ビル�
   startPose(){return sjStart('北通り',-645,-213,'E');},goalPose(){return sjGoal('ふれあい通り',-556,154,'W');},way:[],
   setup(){sjWay([-551,-228],[-478,140]);const n1=sjNodeAt(-551,-228);if(n1)evOncoming(n1,'W');
     // お手本の自動運転だけ：右折のために車線を移りたいのに隣の車と並んでいるときは、速度を落として後ろに入る
-    STAGE.tick=()=>{const a=AUTO.agent;if(!AUTO.on||!a)return;const w=a.next&&!a.next.conn&&a.next.need&&a.lane&&!a.lc&&!a.next.need.includes(a.lane);AUTO.maxKmh=w?24:0;};}},
+    STAGE.tick=()=>{const a=AUTO.agent;if(!AUTO.on||!a)return;const w=a.next&&!a.next.conn&&a.next.need&&a.lane&&!a.lc&&!a.next.need.includes(a.lane);AUTO.maxKmh=w?24:ENV.wx==='snow'?28:ENV.wx==='rain2'?38:0;};}},
  {id:'r2',cat:'real',map:'real',name:'西新宿 REAL：自由走行',desc:'採点なし。試験区間のまわりを自由に走る',env:'day',envLabel:'昼・晴れ',autoReady:true,scoring:false,intro:'採点なしで、試験区間のまわりを自由に走れます。',points:['違反の解説は表示されますが、点数はつきません','区間の端まで行くと、向きを変えて戻ります'],
   startPose(){return sjStart('北通り',-645,-213,'E');},goalPose(){return null;},way:[]});
 
@@ -6652,6 +6652,10 @@ const regionDef=()=>{const D=shinjukuDef(),by={};for(const r of SHINJUKU.data.ro
 MAPS.real.def=((f)=>function(){return this.regionMode?regionDef():f.call(this);})(MAPS.real.def);
 MAPS.real.build=((f)=>function(B,w){if(!this.regionMode)return f.call(this,B,w);realSegs();buildSignMeshes(B);buildStreetLights(B,{filter:r=>r.type!=='RES'});buildGuardPipes(B,{filter:r=>r.type==='ART'});buildStreetTrees(B,{filter:r=>r.type!=='RES'&&r.walk[0]>3,step:13});realPlaza(B);realRoadDetail(B);realGuideLines(B);})(MAPS.real.build);
 const sjPoseAlong=(c,d)=>{const q=sjPose('',c[0],c[1],c[2]);if(!q)return null;const P=edgePos(q.road,clamp(q.s+q.dir*d,8,q.road.len-8),q.dir,PLAYER.W/2+0.45);return P;};
+// 突き当たりの丁字路では、右折レーンを足すと真ん中の車線の行き先がなくなるので、足さない
+addPatch=((f)=>function(r,o){if(RG.id&&o.kind==='turnR'){const nd=o.dir>0?r.endNode:r.startNode,L=o.dir>0?r.endLeg:r.startLeg;if(nd&&L){const P=r.at(o.dir>0?r.len:0),hi=o.dir>0?P.h:wrapA(P.h+Math.PI);let st=false;for(const M in nd.legs){if(M===L)continue;const e=nd.legs[M],r2=e.road;if(!r2.lanes(e.end==='start'?1:-1).length)continue;const Q=r2.at(e.end==='start'?0:r2.len);if(polyTurn(nd,L,M,hi,e.end==='start'?Q.h:wrapA(Q.h+Math.PI))==='S')st=true;}if(!st)return null;const L2=Math.min(95,Math.round(r.len-40));/* 黄色の線の手前で移れるように、長めにする */if(o.dir>0&&-o.s0<L2)o=Object.assign({},o,{s0:-L2});else if(o.dir<0&&o.s1<L2)o=Object.assign({},o,{s1:L2});}}return f(r,o);})(addPatch);
+// お手本の自動運転：横浜のように交差点の間が100mほどの街では、追い越すと次に曲がる車線へ戻れない。止まっている車をよけるとき以外は、前の車について走る
+tryLaneChange=((f)=>function(v,side,mand){if(RG.id&&v.decideOnly&&!mand&&!(v.obGap<15))return false;return f(v,side,mand);})(tryLaneChange);
 
 // ===== src/real/92_ui.js : 西新宿 REAL の画面（入口・設定・比較・計測） =====
 MENU_CATS.length=0;MENU_CATS.push({k:'real',t:'リアル日本ドライブ',sub:'西新宿'});
@@ -7063,7 +7067,7 @@ STAGES.push({id:'r3',cat:'real',map:'real',name:'運転操作の練習（架空�
 // 交差点の先の渋滞・見通しの悪い交差点では、停止線の手前で待つ
 function autoHold(){const A=J.A;if(!A||J.N)return null;for(const e of HZ.cur){if(e.state==='done')continue;if(e.k==='jamAhead'&&e.ph===1&&A.dLine<45)return Math.max(0,A.dLine-1.2);if(e.k==='blindX'&&e.rv)return Math.max(0,A.dEdge-0.8);}
   if(AUTO.pbSet&&PLAYER.pbrake){act('pb',true);AUTO.pbSet=false;}return null;}
-function autoTune(){const a=AUTO.agent;STAGE.autoStop=autoHold;if(!a){return;}const w=a.next&&!a.next.conn&&a.next.need&&a.lane&&!a.lc&&!a.next.need.includes(a.lane);AUTO.maxKmh=w?24:0;}
+function autoTune(){const a=AUTO.agent;STAGE.autoStop=autoHold;if(!a){return;}const w=a.next&&!a.next.conn&&a.next.need&&a.lane&&!a.lc&&!a.next.need.includes(a.lane);const lim=ENV.wx==='snow'?28:ENV.wx==='rain2'?38:0;/* 雪・大雨では速度を抑える */AUTO.maxKmh=w?24:lim;}
 
 // ===== src/real/97_rules.js : 交通ルールの一覧（法令・教習上の推奨・ゲーム独自の基準を分ける）と、足りなかった判定 =====
 // 確認日 2026-12-23。e-Gov の条文はページの仕組み上この作業環境から本文を直接読めなかったため、src の資料（教則・警察庁・都道府県警察）で内容を確かめ、根拠の場所として e-Gov の URL を付けている
