@@ -1,7 +1,7 @@
 // 動くもの：既存のシーン（three r128 の入れ物。描画はしない）の位置・形を毎フレーム写す。車・歩行者・標識・灯火・できごとの小物すべて
 import * as THREE from 'three';
 import { fx, rng } from '#shared';
-import { convGeo } from '#city';
+import { convGeo, RETRO } from '#city';
 import { createLive } from '#cockpit_live';
 const std = (o) => new THREE.MeshStandardMaterial(o);
 // 車の部品：頂点色から材質を分ける（ガラス・タイヤ・金属・樹脂）
@@ -30,7 +30,7 @@ export function createActors(ctx) { const { scene, legacy, M, q } = ctx; const L
     else if (m.isShaderMaterial) { let key = 0; for (const [kk, mm] of L.lightMats) if (mm === m) key = kk; r = lampMat(key); }
     else if (m.isMeshPhysicalMaterial || m.isMeshStandardMaterial) r = m.vertexColors ? cd : paint(col(m.color), win);
     else { const opt = { side: m.side === 2 ? THREE.DoubleSide : THREE.FrontSide, transparent: !!m.transparent, opacity: m.opacity, alphaTest: m.alphaTest || 0, vertexColors: !!m.vertexColors, depthWrite: m.depthWrite }; if (m.map && m.map.image) opt.map = convTex(m.map); const c = col(m.color);
-      if (m.isMeshBasicMaterial && !m.map) r = fx(new THREE.MeshBasicMaterial(Object.assign(opt, { color: c })), null, 'basic'); else { r = fx(std(Object.assign(opt, { color: m.map ? new THREE.Color(1, 1, 1) : c, roughness: 0.5 })), null, 'gen'); if (bk && bk.startsWith('decal')) { r.polygonOffset = true; r.polygonOffsetFactor = -2; r.polygonOffsetUnits = -4; r.transparent = true; r.alphaTest = 0.02; r.color.setScalar(0.72); r.depthWrite = false; r.roughness = 0.65; } } }
+      if (m.isMeshBasicMaterial && !m.map) r = fx(new THREE.MeshBasicMaterial(Object.assign(opt, { color: c })), null, 'basic'); else { r = fx(std(Object.assign(opt, { color: m.map ? new THREE.Color(1, 1, 1) : c, roughness: 0.5 })), bk && bk.startsWith('sign') ? RETRO : null, bk && bk.startsWith('sign') ? 'genS' : 'gen'); if (bk && bk.startsWith('decal')) { r.polygonOffset = true; r.polygonOffsetFactor = -2; r.polygonOffsetUnits = -4; r.transparent = true; r.alphaTest = 0.02; r.color.setScalar(0.72); r.depthWrite = false; r.roughness = 0.65; } } }
     mats.set(mk, { mat: r, ver: m.version | 0 }); return r; }
   function mirror(o) { let g; try { g = convGeo(o.geometry, L.attrToFloat); } catch (e) { return null; } let n; const m = matOf(o);
     if (o.isInstancedMesh) { n = new THREE.InstancedMesh(g, m, o.instanceMatrix.count); n.instanceMatrix = new THREE.InstancedBufferAttribute(o.instanceMatrix.array, 16); n.instanceMatrix.setUsage(THREE.DynamicDrawUsage); if (o.instanceColor) n.instanceColor = new THREE.InstancedBufferAttribute(o.instanceColor.array, 3); n.frustumCulled = false; }
