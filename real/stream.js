@@ -8,7 +8,7 @@ import { buildDetails } from '#details';
 import { plainGeo } from '#plateau';
 import { treeParts, shopLights } from '#city';
 // near：詳しい建物を出す距離、photo：外観画像を出す距離、drop：手放す距離、mb：外観画像に使うメモリの上限の目安、jobs：同時に取りに行く数
-export const STREAM = { low: { near: 260, photo: 170, mb: 48, jobs: 2, tree: 190 }, mid: { near: 380, photo: 280, mb: 110, jobs: 3, tree: 300 }, high: { near: 560, photo: 460, mb: 260, jobs: 4, tree: 480 }, ultra: { near: 800, photo: 700, mb: 500, jobs: 6, tree: 700 } };
+export const STREAM = { low: { near: 260, photo: 170, mb: 48, jobs: 2, tree: 145 }, mid: { near: 380, photo: 280, mb: 110, jobs: 3, tree: 300 }, high: { near: 560, photo: 460, mb: 260, jobs: 4, tree: 480 }, ultra: { near: 800, photo: 700, mb: 500, jobs: 6, tree: 700 } };
 export function createStream({ scene, renderer, map, q, near, far, DM, mats, night }) {
   const R = map.region, D = R.data, S = D.tile, C = Object.assign({}, STREAM[q]), root = new THREE.Group(); root.matrixAutoUpdate = false; scene.add(root); const TL = new Map(); const st = { net: 0, fail: 0, retry: 0, built: 0, dropped: 0, maxMs: 0, sumMs: 0, jobs: 0, waitMs: 0 };
   const seeds = D.buildings.map((b, i) => i); const byTile = new Map(); D.buildings.forEach((b, i) => { if (!byTile.has(b.tile)) byTile.set(b.tile, []); byTile.get(b.tile).push(Object.assign({}, b, { area: 4 * D.coarse[i][2] * D.coarse[i][3] })); }); void seeds;

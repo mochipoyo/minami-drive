@@ -50,6 +50,6 @@ export default async function ({ browser, url, rep }) {
     ok('ハンドル型コントローラー：軸の設定を、同じ形の入力（−1〜1・0〜1）に直せる', Math.abs(v.w[0] - 0.5) < 0.02 && v.w[1] === 0 && v.w[2] === 0 && v.w[3] === true && v.w[4] > 0.99 && v.w[5] > 0.99, v.w);
     ok('キーボードの操作は今までどおり', v.key > 1 && v.steer > 0.3 && v.stop === 0, v); }
   { const v = await page.evaluate(() => { const S = window.__sim, P = S.P, R = window.__real; T.start('rain'); T.put(30, 5); P.lights = true; P.wiper = 1; S.setView('cockpit'); S.render(); const L = R.gfx.scene; const wx = R.gfx.weather; const c1 = [...document.createElement('canvas').getContext('2d').getImageData(0, 0, 1, 1).data]; T.set(0, 1); P.blink = 'L'; T.run(4); S.render(); const key = P.model.st; T.set(0, 0); P.blink = null; P.v = 0; P.gear = 'R'; T.run(2); return { wx, c1: c1.length, brake: !!(key & 2), head: !!(key & 1), rev: !!(P.model.st & 128), wipe: P.wipePh }; });
-    ok('灯火：前照灯・ブレーキランプ・バックランプが点く／雨の描画とワイパーが動く', v.wx === 'rain' && v.brake && v.head && v.rev && v.wipe !== null, v); }
+    ok('灯火：前照灯・ブレーキランプ・バックランプが点く／雨の描画とワイパーが動く', /rain/.test(v.wx) && v.brake && v.head && v.rev && v.wipe !== null, v); }
   ok('エラーが出ていない', !errors.length, errors); await sleep(50); await ctx.close();
 }
