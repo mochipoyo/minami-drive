@@ -14,7 +14,7 @@ npx esbuild entry.js --bundle --minify --format=esm --legal-comments=none \
   --banner:js="/* three.js r187 (0.187.0) | MIT License | https://threejs.org/license */" --outfile="$ROOT/assets/lib/three-r187/three.min.js"
 # 地域の外観画像（KTX2）を読む部品：使うときだけ読み込む
 cat > ktx2.js <<'J'
-export { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
+export { KTX2Loader } from './node_modules/three/examples/jsm/loaders/KTX2Loader.js';
 J
 npx esbuild ktx2.js --bundle --minify --format=esm --legal-comments=none --external:three \
   --banner:js="/* three.js r187 KTX2Loader | MIT License | https://threejs.org/license */" --outfile="$ROOT/assets/lib/three-r187/ktx2.min.js"

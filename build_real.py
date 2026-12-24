@@ -8,6 +8,7 @@
 Python 3 の標準機能だけで動きます。
 """
 import hashlib
+import json
 import pathlib
 
 import build as base
@@ -19,6 +20,11 @@ PATCH = [
     ("loadMap('town');setEnv('day');}", "loadMap('real');setEnv('day');}"),
 ]
 TITLE = 'リアル日本ドライブ｜西新宿 REAL（試作版）'
+
+
+def regions():
+    p = ROOT / 'assets' / 'regions' / 'index.json'
+    return json.dumps(json.loads(p.read_text(encoding='utf-8')), ensure_ascii=False, separators=(',', ':')) if p.exists() else '[]'
 
 
 def main():
@@ -36,7 +42,7 @@ def main():
     # 描画のモジュールは、中身が変わったら別の URL になるようにする（古いキャッシュとの食い違いを防ぐ）
     mods = sorted((ROOT / 'real').glob('*.js'))
     ver = {m.name: hashlib.sha1(m.read_bytes()).hexdigest()[:8] for m in mods}
-    imports = ['"three":"./assets/lib/three-r187/three.min.js"'] + [f'"#{n[:-3]}":"./real/{n}?v={v}"' for n, v in ver.items()]
+    imports = ['"three":"./assets/lib/three-r187/three.min.js"', '"ktx2":"./assets/lib/three-r187/ktx2.min.js"'] + [f'"#{n[:-3]}":"./real/{n}?v={v}"' for n, v in ver.items()]
     html = (
         '<!doctype html>\n<html lang="ja">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
@@ -50,6 +56,7 @@ def main():
         + '<script type="module">delete window.__THREE__;/* 古い three.js と並べて使うので、二重読み込みの警告を消す */import("#main").then(m=>{window.REALGFX=m;window.dispatchEvent(new Event("realgfx"));})'
         + '.catch(e=>{window.REALGFX={error:String(e&&e.message||e)};window.dispatchEvent(new Event("realgfx"));});</script>\n'
         + f'<script>window.REAL_PLATEAU={str((ROOT / "assets/real/plateau/manifest.json").exists()).lower()};/* 変換した PLATEAU の建物があるときだけ読む */</script>\n'
+        + f'<script>window.REAL_REGIONS={regions()};/* tools/region/ で作った地域 */</script>\n'
         + '<script>\n(function(){\n' + js + '\n})();\n</script>\n</body>\n</html>\n'
     )
     (ROOT / 'real.html').write_text(html, encoding='utf-8')
