@@ -2,7 +2,7 @@
 // 道路網（region.json）は、その地域の全部を最初に1回だけ読む。走行の判定はこれだけで決まるので、
 // 建物などのタイルの読み込みが遅れても失敗しても、道路が消えたり車が落ちたりしない（見た目のタイルだけを出し入れする：real/stream.js）
 const RG={id:null,base:'',data:null};
-{const q=new URLSearchParams(location.search).get('region');if(q&&/^[a-z0-9_]{2,40}$/.test(q)&&(window.REAL_REGIONS||[]).some(r=>r.id===q)){RG.id=q;RG.base='assets/regions/'+q+'/';SHINJUKU.url=RG.base+'region.json';}}
+{let q=new URLSearchParams(location.search).get('region');if(window.REAL_NOQUERY)try{q=sessionStorage.getItem('mdkreal_region');}catch(e){}/* URL を変えられない確認用ページ */if(q&&/^[a-z0-9_]{2,40}$/.test(q)&&(window.REAL_REGIONS||[]).some(r=>r.id===q)){RG.id=q;RG.base='assets/regions/'+q+'/';SHINJUKU.url=RG.base+'region.json';}}
 // 通信に失敗したら、間隔をあけて3回まで取り直す
 const RETRY=(n)=>600*2**n;
 async function fetchRetry(url,kind,o={}){for(let n=0;;n++){try{const r=await fetch(url,o);if(!r.ok)throw Object.assign(new Error('HTTP '+r.status),{fatal:r.status===404});return await r[kind]();}catch(e){if(e.name==='AbortError'||e.fatal||n>=(o.tries||3))throw e;await new Promise(f=>setTimeout(f,RETRY(n)));}}}
