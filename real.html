@@ -396,7 +396,7 @@ body.touch.wp #ctrlBar{grid-template-columns:repeat(6,minmax(0,1fr))}
 /* 計測の表示：上のボタン（視点・音・一時停止）と案内に重ねない */
 @media (orientation:portrait) and (max-width:620px){body.touch #realStats{top:calc(252px + env(safe-area-inset-top,0px));font-size:9px}}
 </style>
-<script type="importmap">{"imports":{"three":"./assets/lib/three-r187/three.min.js","ktx2":"./assets/lib/three-r187/ktx2.min.js","#actors":"./real/actors.js?v=4c2916e2","#city":"./real/city.js?v=7725b52d","#cockpit_live":"./real/cockpit_live.js?v=f488e078","#details":"./real/details.js?v=fe7fc7df","#facade":"./real/facade.js?v=33304660","#main":"./real/main.js?v=72a2bc54","#night":"./real/night.js?v=3d8b0a8d","#perfstats":"./real/perfstats.js?v=5452ef95","#plateau":"./real/plateau.js?v=6317c832","#shared":"./real/shared.js?v=6d4a2c4a","#sky":"./real/sky.js?v=bac900e6","#stream":"./real/stream.js?v=4a89e871","#textures":"./real/textures.js?v=92ee0810","#weather":"./real/weather.js?v=cfc4fa4f"}}</script>
+<script type="importmap">{"imports":{"three":"./assets/lib/three-r187/three.min.js","ktx2":"./assets/lib/three-r187/ktx2.min.js","#actors":"./real/actors.js?v=4c2916e2","#city":"./real/city.js?v=7725b52d","#cockpit_live":"./real/cockpit_live.js?v=f488e078","#details":"./real/details.js?v=fe7fc7df","#facade":"./real/facade.js?v=33304660","#main":"./real/main.js?v=07d1dda8","#night":"./real/night.js?v=3d8b0a8d","#perfstats":"./real/perfstats.js?v=4ff0fbad","#plateau":"./real/plateau.js?v=6317c832","#shared":"./real/shared.js?v=6d4a2c4a","#sky":"./real/sky.js?v=bac900e6","#stream":"./real/stream.js?v=4a89e871","#textures":"./real/textures.js?v=92ee0810","#weather":"./real/weather.js?v=cfc4fa4f"}}</script>
 </head>
 <body class="real">
 <canvas id="gl" aria-label="運転画面"></canvas>
@@ -457,7 +457,7 @@ body.touch.wp #ctrlBar{grid-template-columns:repeat(6,minmax(0,1fr))}
 <script>window.THREE||document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>')</script>
 <script type="module">delete window.__THREE__;/* 古い three.js と並べて使うので、二重読み込みの警告を消す */import("#main").then(m=>{window.REALGFX=m;window.dispatchEvent(new Event("realgfx"));}).catch(e=>{window.REALGFX={error:String(e&&e.message||e)};window.dispatchEvent(new Event("realgfx"));});</script>
 <script>window.REAL_PLATEAU=true;/* 変換した PLATEAU の建物があるときだけ読む */</script>
-<script>window.REAL_REGIONS=[{"id":"yokohama_mm","name":"横浜みなとみらい","lead":"横浜市の、みなとみらい中央地区と周辺。広い道路が格子状に並ぶ、約1km四方の地域です。","courses":2}];/* tools/region/ で作った地域 */window.REAL_BUILD="eb4506d293";</script>
+<script>window.REAL_REGIONS=[{"id":"yokohama_mm","name":"横浜みなとみらい","lead":"横浜市の、みなとみらい中央地区と周辺。広い道路が格子状に並ぶ、約1km四方の地域です。","courses":2}];/* tools/region/ で作った地域 */window.REAL_CARVER="02cfc598";window.REAL_BUILD="2db034fae4";</script>
 <script>
 (function(){
 // ===== 00_boot.js : 起動の確認と、起動・実行中の問題の表示 =====
@@ -6400,10 +6400,16 @@ function realRoadDetail(B){const r2=rng(411);for(const r of NET.roads){if(r.type
     for(const side of[-1,1])for(let s=9;s<r.len-6;s+=20){const[lo,hi]=r.tRange(s);const P=r.pt(s,side<0?lo+0.21:hi-0.21);const h=r.at(s).h;const f=fwd(h),t=rightV(h);const q=(a,b)=>({x:P.x+t.x*a*0.19+f.x*b*0.25,y:0.008,z:P.z+t.z*a*0.19+f.z*b*0.25});B.quad4('grate',q(-1,-1),q(1,-1),q(1,1),q(-1,1),0xffffff,[[0,0],[1,0],[1,1],[0,1]]);}}}
 // ---- 歩行者の形：箱ではなく丸みのある形（動き・当たり判定は既存のまま） ----
 function lathe(pts,seg=12){return new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),seg);}
+// 腕の寸法（身長1.7mのとき。m・ラジアン）。sh 肩の関節の位置、up 上腕の前への傾き、out 外への開き、fore ひじから先の前への傾き
+const PEDARM={sh:q=>new V3(q*0.182,1.318,0),up:-0.04,out:0.13,fore:0.22,L1:0.27,L2:0.27};
 function pedGeo(kind,top,bottom,hair){const K=PEDKIND[kind],s=K.h/1.7,skin=0xd9ab88;const M=(x,y,z,sx,sy,sz,rx=0,rz=0)=>new THREE.Matrix4().compose(new V3(x*s,y*s,z*s),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,0,rz)),new V3(sx*s,sy*s,sz*s));
   const torso=lathe([[0.001,0],[0.15,0.01],[0.165,0.1],[0.155,0.24],[0.19,0.42],[0.205,0.52],[0.15,0.6],[0.06,0.635],[0.055,0.7]],14);const limb=lathe([[0.001,-0.02],[0.036,0],[0.043,0.28],[0.052,0.5],[0.04,0.57],[0.001,0.59]],8);
   const P=[{geo:torso,m:M(0,0.8,0,1,1,0.62),c:top},{geo:GEO.sph,m:M(0,1.575,-0.012,0.082,0.112,0.098),c:skin},{geo:GEO.sph,m:M(0,1.612,0.016,0.092,0.092,0.104),c:hair},{geo:lathe([[0.001,0],[0.155,0.02],[0.16,0.12],[0.001,0.16]],12),m:M(0,0.74,0,1,1,0.66),c:bottom}];
-  for(const q of[-1,1])P.push({geo:limb,m:M(q*0.225,0.86,-0.01,1,1,1,q*0.05,-q*0.07),c:top},{geo:GEO.sph,m:M(q*0.25,0.83,-0.02,0.035,0.055,0.04),c:skin});
+  if(REAL.nearOld)for(const q of[-1,1])P.push({geo:limb,m:M(q*0.225,0.86,-0.01,1,1,1,q*0.05,-q*0.07),c:top},{geo:GEO.sph,m:M(q*0.25,0.83,-0.02,0.035,0.055,0.04),c:skin});
+  else{ // 腕：肩の関節（胴の中）を原点にして下へ伸ばす。前は手首側を原点にして上端が外へ開く向きに回していたので、肩から約4cm離れていた
+    const up=lathe([[0.001,-0.285],[0.041,-0.27],[0.047,-0.12],[0.056,-0.02],[0.05,0.03],[0.03,0.052],[0.001,0.058]],10),fo=lathe([[0.001,-0.255],[0.031,-0.25],[0.037,-0.1],[0.042,0],[0.03,0.03],[0.001,0.04]],10);
+    for(const q of[-1,1]){const S=PEDARM.sh(q),a=new THREE.Euler(PEDARM.up,0,q*PEDARM.out),b=new THREE.Euler(PEDARM.fore,0,q*PEDARM.out*0.5),el=new V3(0,-PEDARM.L1,0).applyEuler(a).add(S),hd=new V3(0,-PEDARM.L2,0).applyEuler(b).add(el);
+      P.push({geo:up,m:M(S.x,S.y,S.z,1,1,1,a.x,a.z),c:top},{geo:fo,m:M(el.x,el.y,el.z,1,1,1,b.x,b.z),c:top},{geo:GEO.sph,m:M(hd.x,hd.y,hd.z,0.034,0.06,0.042),c:skin});}}
   if(K.shirt)P.push({g:'box',x:0,y:1.33*s,z:-0.118*s,sx:0.07*s,sy:0.16*s,sz:0.02,c:0xf2f2f2,rx:0.12});
   if(K.hat)P.push({geo:GEO.sph,m:M(0,1.65,0.01,0.11,0.08,0.115),c:K.hat},{geo:GEO.cyl,m:M(0,1.63,-0.03,0.13,0.015,0.15),c:K.hat});
   if(K.bag)P.push({geo:GEO.sph,m:M(0,1.2,0.17,0.16,0.21,0.1),c:K.bag});
@@ -6656,6 +6662,12 @@ const sjPoseAlong=(c,d)=>{const q=sjPose('',c[0],c[1],c[2]);if(!q)return null;co
 addPatch=((f)=>function(r,o){if(RG.id&&o.kind==='turnR'){const nd=o.dir>0?r.endNode:r.startNode,L=o.dir>0?r.endLeg:r.startLeg;if(nd&&L){const P=r.at(o.dir>0?r.len:0),hi=o.dir>0?P.h:wrapA(P.h+Math.PI);let st=false;for(const M in nd.legs){if(M===L)continue;const e=nd.legs[M],r2=e.road;if(!r2.lanes(e.end==='start'?1:-1).length)continue;const Q=r2.at(e.end==='start'?0:r2.len);if(polyTurn(nd,L,M,hi,e.end==='start'?Q.h:wrapA(Q.h+Math.PI))==='S')st=true;}if(!st)return null;const L2=Math.min(95,Math.round(r.len-40));/* 黄色の線の手前で移れるように、長めにする */if(o.dir>0&&-o.s0<L2)o=Object.assign({},o,{s0:-L2});else if(o.dir<0&&o.s1<L2)o=Object.assign({},o,{s1:L2});}}return f(r,o);})(addPatch);
 // お手本の自動運転：横浜のように交差点の間が100mほどの街では、追い越すと次に曲がる車線へ戻れない。止まっている車をよけるとき以外は、前の車について走る
 tryLaneChange=((f)=>function(v,side,mand){if(RG.id&&v.decideOnly&&!mand&&!(v.obGap<15))return false;return f(v,side,mand);})(tryLaneChange);
+
+// ===== src/real/91f_models.js : REAL 専用の車の3Dモデル（assets/real/cars/） =====
+// もとのゲームの assets/cars/ は、窓を抜いた車体とガラスを別々に丸めていて、窓と屋根・柱の間に穴がある。REAL では、作り直した11車種を読む。
+// 寸法・当たり判定・灯火の種類は同じ。?near=old を付けると、直す前の車と歩行者にもどる（比較・切り戻し用）
+REAL.nearOld=new URLSearchParams(location.search).get('near')==='old';
+if(!REAL.nearOld)CARASSET.urls=Object.fromEntries(CARASSET.kinds.map(k=>[k,CARASSET.base+'real/cars/'+k+'.glb?v='+(window.REAL_CARVER||'')]));
 
 // ===== src/real/92_ui.js : 西新宿 REAL の画面（入口・設定・比較・計測） =====
 MENU_CATS.length=0;MENU_CATS.push({k:'real',t:'リアル日本ドライブ',sub:'西新宿'});
@@ -7355,7 +7367,7 @@ RULES.tail.x='前の車が急に止まっても追突しない距離を保ちま
 RULES.bike.x='自転車の右側を通るとき、十分な間隔がなければ、間隔に応じた安全な速度で進みます。法令に数値はなく、「1m程度」「20〜30km/h程度」は警察庁が示す目安です。';
 RULES.blinkLate.x='右左折の合図は、交差点の手前の側端から30mの地点に達したときに出します（施行令第21条）。このゲームでは24mより手前なら減点しません。';
 REAL.env=envParts(store('env')||'day').join(':');REAL.sway=store('sway')!==false;
-Object.assign(REAL,{PERF,CAR,HZ,HAZ,RX,REV,RP,DRV,RULEDB,RDB,CATS,turnRadii,stopDist,steerCap,roadMu,hzNeed,stopSpotOK,realScore,replayOpen,replayPose,issues,bodyHit,updatePlayer,startStage:(i)=>startStage(i),violate:(...a)=>violate(...a),setEnv:(m)=>setEnv(m),PR,rearAxle,stopLineU,busPax:()=>busPax});
+Object.assign(REAL,{PERF,pedGeo,legGeo,PEDKIND,makeCar,CARASSET,CARCOL,CAR,HZ,HAZ,RX,REV,RP,DRV,RULEDB,RDB,CATS,turnRadii,stopDist,steerCap,roadMu,hzNeed,stopSpotOK,realScore,replayOpen,replayPose,issues,bodyHit,updatePlayer,startStage:(i)=>startStage(i),violate:(...a)=>violate(...a),setEnv:(m)=>setEnv(m),PR,rearAxle,stopLineU,busPax:()=>busPax});
 
 })();
 </script>

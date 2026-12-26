@@ -43,7 +43,8 @@ def main():
     mods = sorted((ROOT / 'real').glob('*.js'))
     ver = {m.name: hashlib.sha1(m.read_bytes()).hexdigest()[:8] for m in mods}
     imports = ['"three":"./assets/lib/three-r187/three.min.js"', '"ktx2":"./assets/lib/three-r187/ktx2.min.js"'] + [f'"#{n[:-3]}":"./real/{n}?v={v}"' for n, v in ver.items()]
-    build_id = hashlib.sha1((js + css + ''.join(imports)).encode('utf-8')).hexdigest()[:10]  # 計測結果に書く版の番号。中身が同じなら同じ番号になる
+    carver = hashlib.sha1(b''.join(p.read_bytes() for p in sorted((ROOT / 'assets/real/cars').glob('*.glb')))).hexdigest()[:8]
+    build_id = hashlib.sha1((js + css + ''.join(imports) + carver).encode('utf-8')).hexdigest()[:10]  # 計測結果に書く版の番号。中身が同じなら同じ番号になる
     html = (
         '<!doctype html>\n<html lang="ja">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width,initial-scale=1">\n'
@@ -57,7 +58,7 @@ def main():
         + '<script type="module">delete window.__THREE__;/* 古い three.js と並べて使うので、二重読み込みの警告を消す */import("#main").then(m=>{window.REALGFX=m;window.dispatchEvent(new Event("realgfx"));})'
         + '.catch(e=>{window.REALGFX={error:String(e&&e.message||e)};window.dispatchEvent(new Event("realgfx"));});</script>\n'
         + f'<script>window.REAL_PLATEAU={str((ROOT / "assets/real/plateau/manifest.json").exists()).lower()};/* 変換した PLATEAU の建物があるときだけ読む */</script>\n'
-        + f'<script>window.REAL_REGIONS={regions()};/* tools/region/ で作った地域 */window.REAL_BUILD="{build_id}";</script>\n'
+        + f'<script>window.REAL_REGIONS={regions()};/* tools/region/ で作った地域 */window.REAL_CARVER="{carver}";window.REAL_BUILD="{build_id}";</script>\n'
         + '<script>\n(function(){\n' + js + '\n})();\n</script>\n</body>\n</html>\n'
     )
     (ROOT / 'real.html').write_text(html, encoding='utf-8')

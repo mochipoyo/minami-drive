@@ -11,10 +11,10 @@ export const range = () => ({ n: 0, sum: 0, min: Infinity, max: -Infinity, add(v
 export const isSoftware = (gpu) => /swiftshader|llvmpipe|software|basic render/i.test(gpu || '');
 // 画像と形のメモリの推計（実測ではない）。scene から届く材質・形と、共有の uniform、描画先を数える。ブラウザや GPU ドライバーが使う分は入らない
 const BPP = { 1009: 4, 1016: 8, 1015: 16, 1014: 4, 1020: 4, 1012: 2 }; // 1画素のバイト数（UnsignedByte・HalfFloat・Float・UnsignedInt…）。4成分とみなす
-export function memoryEstimate(scene, extra = []) {
+export function memoryEstimate(scene, extra = [], uniformsOf = null) {
   const tex = new Set(), geo = new Set(), rts = new Set(); const addT = (t) => { if (t && t.isRenderTargetTexture && t.renderTarget) { rts.add(t.renderTarget); return; } if (t && t.isTexture) tex.add(t); }; const addV = (v) => { if (!v) return; if (v.isTexture) addT(v); else if (v.isWebGLRenderTarget) rts.add(v); else if (Array.isArray(v)) v.forEach(addV); };
   const mats = new Set(); scene.traverse((o) => { if (o.geometry) geo.add(o.geometry); if (o.shadow && o.shadow.map) rts.add(o.shadow.map); for (const m of [].concat(o.material || [], o.customDepthMaterial || [])) mats.add(m); if (o.instanceMatrix) geo.add({ attributes: { m: o.instanceMatrix, c: o.instanceColor } }); });
-  for (const m of mats) { for (const k in m) addV(m[k]); if (m.uniforms) for (const k in m.uniforms) addV(m.uniforms[k].value); } addV(scene.environment); addV(scene.background); extra.forEach(addV);
+  for (const m of mats) { for (const k in m) addV(m[k]); const u = m.uniforms || (uniformsOf && uniformsOf(m)); /* onBeforeCompile で足した画像も数える */ if (u) for (const k in u) addV(u[k] && u[k].value); } addV(scene.environment); addV(scene.background); extra.forEach(addV);
   let tb = 0, gb = 0, rb = 0;
   for (const t of tex) { const lv = t.mipmaps && t.mipmaps.length ? t.mipmaps : null; if (t.isCompressedTexture && lv) { for (const l of lv) tb += l.data ? l.data.byteLength : 0; continue; } const im = t.image || (t.source && t.source.data); if (!im) continue; const w = im.width || im.videoWidth || 0, h = im.height || im.videoHeight || 0; tb += w * h * (im.depth || 1) * (t.format === 1028 ? 1 : t.format === 1030 ? 2 : 4) * ((BPP[t.type] || 4) / 4) * (t.generateMipmaps ? 4 / 3 : 1); }
   for (const g of geo) { for (const k in g.attributes) { const a = g.attributes[k]; const arr = a && (a.data ? a.data.array : a.array); if (arr) gb += arr.byteLength; } if (g.index) gb += g.index.array.byteLength; }
