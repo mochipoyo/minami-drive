@@ -10,6 +10,7 @@ import { memoryEstimate } from '#perfstats';
 import { createActors, createCockpit } from '#actors';
 import { createParticles, parseEnv } from '#weather';
 import { createNight } from '#night';
+import { MAIN, MIRROR } from '#lod';
 // 画質：prMax 画面の細かさの上限、sh 影のマップ、shR 影の範囲（m）、ao 陰（アンビエントオクルージョン）、msaa、mir ミラーの細かさ
 export const QUALITY = {
   ultra: { prMax: 2, sh: 4096, shR: 70, ao: 1, aoN: 16, msaa: 4, mir: 1.5, st: 4096, hdr: true },
@@ -70,12 +71,13 @@ export function create({ canvas, quality, legacy, map, mirrorEls, mini }) {
   const MR = {}; for (const [k, w, h] of [['rear', 512, 150], ['L', 256, 160], ['R', 256, 160], ['cam', 384, 256]]) MR[k] = { rt: new THREE.WebGLRenderTarget(Math.round(w * Q.mir * 1.4), Math.round(h * Q.mir * 1.4), { type: THREE.HalfFloatType, samples: q === 'low' ? 0 : 2 }), cam: new THREE.PerspectiveCamera(30, 2, 0.3, 420), ok: false };
   cockpit.glass(MR);
   const copyCam = (d, s, far) => { d.fov = s.fov; d.aspect = s.aspect; d.position.set(s.position.x, s.position.y, s.position.z); d.quaternion.set(s.quaternion.x, s.quaternion.y, s.quaternion.z, s.quaternion.w); if (far) d.far = far; d.updateProjectionMatrix(); d.updateMatrixWorld(); };
+  cam.layers.enable(MAIN); for (const k in MR) MR[k].cam.layers.enable(MIRROR); // 本画面とミラーで、車と人の段階を別に持つ
   // ---- 計測 ----
   const S = { ft: [], fps: 0, ms: 0, calls: 0, tris: 0, gpu: null, cpu: 0, frames: 0 }; const gl = renderer.getContext(); const ext = gl.getExtension('EXT_disjoint_timer_query_webgl2'); let tq = null, tw = false; let last = performance.now(), adT = 0, adN = 0; let lost = false;
   canvas.addEventListener('webglcontextlost', () => { lost = true; }, false); canvas.addEventListener('webglcontextrestored', () => { lost = false; setTimeout(() => { targets(); setTime(T.hour); }, 0); }, false);
   function shadowFollow(p, f) { const R = Q.shR, d = U.uSunW.value; const c = new THREE.Vector3(p.x, 0, p.z).addScaledVector(f, R * 0.62); const tx = 2 * R / Q.sh; const m = new THREE.Matrix4().lookAt(d, new THREE.Vector3(), new THREE.Vector3(0, 1, 0)); const X = new THREE.Vector3().setFromMatrixColumn(m, 0), Y = new THREE.Vector3().setFromMatrixColumn(m, 1); const a = Math.round(c.dot(X) / tx) * tx - c.dot(X), b = Math.round(c.dot(Y) / tx) * tx - c.dot(Y); c.addScaledVector(X, a).addScaledVector(Y, b); sun.target.position.copy(c); sun.position.copy(c).addScaledVector(d, 330); sun.target.updateMatrixWorld(); sun.updateMatrixWorld(); }
   const fdir = new THREE.Vector3(); let sf = 0;
-  const api = { renderer, scene, cam, sky, QUALITY, T, buildMs, city, lostNow: () => lost,
+  const api = { actors, setLook(on) { U.uLook.value = on ? 1 : 0; return actors.setLook(on); }, renderer, scene, cam, sky, QUALITY, T, buildMs, city, lostNow: () => lost,
     resize(w, h) { W = w; H = h; renderer.setPixelRatio(pr); renderer.setSize(w, h, false); targets(); }, setTime, setWeather, get weather() { return wx; }, get env() { return env; }, night, particles: pt, E, setExposure(v) { renderer.toneMappingExposure = v; }, setAO(v) { api.noAO = !v; },
     adapt(dt) { if (api.fixedRes) return; adT += dt; adN++; if (adN < 50) return; const a = adT / adN; adT = adN = 0; let p = pr;
       if (q === 'low') { // 端末に余裕があるときだけ細かくする。60fps が保てなくなったら1段戻し、それより上げない
@@ -85,7 +87,7 @@ export function create({ canvas, quality, legacy, map, mirrorEls, mini }) {
       else { const goal = q === 'mid' ? 30 : 60; if (a > 1 / (goal * 0.86) && pr > 0.55) p = Math.max(0.55, pr * 0.88); else if (a < 1 / (goal * 1.12) && pr < prMax) p = Math.min(prMax, pr * 1.07); }
       if (Math.abs(p - pr) > 0.02) { pr = p; api.resize(W, H); } },
     setPixelRatio(v) { pr = v; api.fixedRes = true; api.resize(W, H); },
-    render({ mirrors, update, cockpit: ck = false, player = false }) { if (lost || gl.isContextLost()) return; const now = performance.now(); S.ft.push(now - last); last = now; if (S.ft.length > 60) S.ft.shift(); renderer.info.reset(); const lc = legacy.camera(); copyCam(cam, lc); cam.getWorldDirection(fdir); fdir.y = 0; fdir.normalize(); const P = legacy.player(); actors.update(player); cockpit.set(P, ck); shadowFollow(cam.position, fdir); U.uTime.value = now / 1000; pt.update(P, H * pr); E.dir = fdir; night.update(P, cam.position, E); U.uRetro.value = P.lights ? E.dark : 0; if (city.stream) { city.stream.update(P, cam); /* タイルが変わったとき・150m 動いたときに、遠くの影を焼き直す（2秒に1回まで） */ if (U.uStatOn.value && now - bkT > 2000 && (city.stream.dirty || Math.hypot(P.x - focus.x, P.z - focus.z) > 150)) { bakeStatic(); } } if (headL && headL.visible) { const sx = Math.sin(P.h), cz = -Math.cos(P.h); headL.intensity = P.lights ? 110 + 70 * E.dark : 0; headL.position.set(P.x + sx * 1.9, (P.y || 0) + 0.75, P.z + cz * 1.9); headL.target.position.set(P.x + sx * 24, (P.y || 0) - 0.4, P.z + cz * 24); headL.target.updateMatrixWorld(); }
+    render({ mirrors, update, cockpit: ck = false, player = false }) { if (lost || gl.isContextLost()) return; const now = performance.now(); S.ft.push(now - last); last = now; if (S.ft.length > 60) S.ft.shift(); renderer.info.reset(); const lc = legacy.camera(); copyCam(cam, lc); cam.getWorldDirection(fdir); fdir.y = 0; fdir.normalize(); const P = legacy.player(); actors.update(player); actors.draw(cam, H, update.length > 0); cockpit.set(P, ck); shadowFollow(cam.position, fdir); U.uTime.value = now / 1000; pt.update(P, H * pr); E.dir = fdir; night.update(P, cam.position, E); U.uRetro.value = P.lights ? E.dark : 0; if (city.stream) { city.stream.update(P, cam); /* タイルが変わったとき・150m 動いたときに、遠くの影を焼き直す（2秒に1回まで） */ if (U.uStatOn.value && now - bkT > 2000 && (city.stream.dirty || Math.hypot(P.x - focus.x, P.z - focus.z) > 150)) { bakeStatic(); } } if (headL && headL.visible) { const sx = Math.sin(P.h), cz = -Math.cos(P.h); headL.intensity = P.lights ? 110 + 70 * E.dark : 0; headL.position.set(P.x + sx * 1.9, (P.y || 0) + 0.75, P.z + cz * 1.9); headL.target.position.set(P.x + sx * 24, (P.y || 0) - 0.4, P.z + cz * 24); headL.target.updateMatrixWorld(); }
       if (ext && !tq && !tw) { tq = gl.createQuery(); gl.beginQuery(ext.TIME_ELAPSED_EXT, tq); tw = true; }
       // 影の更新：低・中は2フレームに1回
       sf++; renderer.shadowMap.needsUpdate = Q.sh > 2048 || q === 'high' || sf % 2 === 0 || sf < 4; if (sun.intensity < 0.01 && sf > 4) renderer.shadowMap.needsUpdate = false;

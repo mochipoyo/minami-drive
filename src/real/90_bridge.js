@@ -31,12 +31,14 @@ function boot(data){const msg=(t)=>{$('loadMsg').textContent=t;};
     if(!ok){fail(location.protocol==='file:'?'ファイルを直接開いた状態では使えません。README の手順でローカルサーバーを起動して開いてください。':'地図データ（assets/maps/shinjuku.json）を読み込めませんでした。通信の状態を確かめて、再読み込みしてください。');return;}
     if(RG.id)regionReady();if(window.REALGFX.error){fail('新しい描画を読み込めませんでした（'+window.REALGFX.error+'）。ブラウザを新しい版にしてお試しください。');return;}
     msg('街並みを作っています…');setTimeout(()=>{bootLegacy(data);if(!$('loadMsg').classList.contains('bootErr'))realReady();},30);});}
+// 地面の高さの段（車道 0、歩道など 0.15）。接地の影が縁石の下へ張り出さないかを調べるためだけに使う
+function realLevel(x,z){const q=locate(x,z);if(!q)return 0.15;if(q.kind==='node')return!q.node.poly||pointInPoly(q.node.poly,x,z)?0:0.15;return['lane','shoulder','median'].includes(q.band)?0:0.15;}
 // 既存の boot の最後（showMenu など）が済んだあと
 function realReady(){
   try{const q=realQuality();const t0=performance.now();
-    REAL.gfx=window.REALGFX.create({canvas:$('gl'),quality:q,legacy:{THREE,scene:()=>scene,camera:()=>camera,MAT,skip:()=>[skyMesh,rainMesh,cockpit],player:()=>PLAYER,VEH,SIGLAMP,view:()=>viewMode,mirrors:MIR,attrToFloat,lightMats:LIGHTMATS},
+    REAL.gfx=window.REALGFX.create({canvas:$('gl'),quality:q,legacy:{THREE,scene:()=>scene,camera:()=>camera,MAT,skip:()=>[skyMesh,rainMesh,cockpit],player:()=>PLAYER,VEH,SIGLAMP,view:()=>viewMode,mirrors:MIR,attrToFloat,lightMats:LIGHTMATS,PEDS,pedVar:()=>PEDVAR,level:realLevel},
       map:{data:Object.assign({},SHINJUKU.data,{buildings:SHINJUKU.data.buildings.concat(PR.houses)}),trees:REAL.trees,shrubs:REAL.shrubs,lamps:REAL.lamps,deck:REAL.deck,zone:REAL_ZONE,road:realRoadDist,plain:REAL.mart?[REAL.mart]:[],boards:{canvas:boardCanvas(),uv:BOARD.uv},plateau:REAL.plateau,region:RG.id?{base:RG.base,data:RG.data}:null},mirrorEls:{rear:$('mirRear'),L:$('mirL'),R:$('mirR'),cam:$('rearCam')},mini:$('mini')});
-    REAL.loadMs=performance.now()-t0;if(REAL.plateau){const m=$('loadMsg'),end=()=>{m.hidden=true;};m.hidden=false;m.textContent='実在の建物を読み込んでいます…（約40MB）';REAL.gfx.city.ready.then(end,end);setTimeout(end,30000);}ENV.q=q==='ultra'?'high':q;resizeView();realParams();
+    REAL.loadMs=performance.now()-t0;REAL.lookReady=REAL.gfx.setLook(REAL.look==='new');if(REAL.plateau){const m=$('loadMsg'),end=()=>{m.hidden=true;};m.hidden=false;m.textContent='実在の建物を読み込んでいます…（約40MB）';REAL.gfx.city.ready.then(end,end);setTimeout(end,30000);}ENV.q=q==='ultra'?'high':q;resizeView();realParams();
     window.__real={REAL,gfx:REAL.gfx,cams:REAL_CAMS,fixedCam:realFixedCam,compare:realCompare,stats:()=>REAL.gfx.stats()};}
   catch(e){console.error(e);$('ov').hidden=true;const m=$('loadMsg');m.hidden=false;m.className='bootErr';m.innerHTML='<b>描画の準備に失敗しました</b><p></p><p><a href="index.html">もとのゲームへもどる</a></p>';m.querySelector('p').textContent=String(e&&e.message||e);}}
 function resizeView(){let w=window.innerWidth,h=window.innerHeight;const cv=$('gl');

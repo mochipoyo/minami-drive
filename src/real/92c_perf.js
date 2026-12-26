@@ -19,7 +19,7 @@ const PERF={on:false,last:null,prep:10,run:60,cur:null,
   stop(why){if(this.on)this.finish(why);},
   finish(why){const c=this.cur,s=STAGES[c.idx],st=REAL.gfx.stats(),E=envParts(s.env||'day'),D=realDens();this.on=false;const ok=!why,h1=this.heap(),n=c.ms.length;
     this.last={schema:'minami-real-perf/1',build:window.REAL_BUILD||null,at:c.at,status:ok?'complete':'incomplete',reason:why||null,prepSec:this.prep,targetSec:this.run,recordedSec:Math.round(c.sum/100)/10,
-      conditions:{region:RG.data?RG.data.name:'西新宿',stage:s.id,stageName:s.name.replace('西新宿 REAL：',''),timeOfDay:E[0],weather:E[1],envName:envName(s.env||'day'),traffic:s.fixTraffic?'fixed':D[0],trafficName:s.fixTraffic?'教習で固定':D[1],seed:c.seed,view:c.view,quality:st.quality,auto:!!c.auto,mirrors:!!SETTINGS.mirrors},
+      conditions:{region:RG.data?RG.data.name:'西新宿',stage:s.id,stageName:s.name.replace('西新宿 REAL：',''),timeOfDay:E[0],weather:E[1],envName:envName(s.env||'day'),traffic:s.fixTraffic?'fixed':D[0],trafficName:s.fixTraffic?'教習で固定':D[1],seed:c.seed,view:c.view,quality:st.quality,auto:!!c.auto,look:REAL.gfx.actors.on?'new':'old',near:REAL.nearOld?'old':'11a',mirrors:!!SETTINGS.mirrors},
       display:{window:c.win,screen:screen.width+'x'+screen.height,dpr:devicePixelRatio,renderMin:c.wmin&&c.wmin[1],renderMax:c.wmax&&c.wmax[1],dynamicResolution:REAL.gfx.dynamicRes(),resolutionChanges:c.chg},
       device:{ua:navigator.userAgent,cores:navigator.hardwareConcurrency||null,memoryGB:navigator.deviceMemory||null,gpu:st.gpu||null,softwareRenderer:REALGFX.isSoftware(st.gpu)},
       frames:ok?REALGFX.frameStats(c.ms):null,partialFrames:ok?null:n,draw:{passes:'all',calls:c.calls.out(),triangles:c.tris.out()},
@@ -35,6 +35,6 @@ const PERF={on:false,last:null,prep:10,run:60,cur:null,
     $('bPt').onclick=()=>this.copy('text',$('bPt'));$('bPj').onclick=()=>this.copy('json',$('bPj'));$('bPr').onclick=()=>location.reload();$('bPm').onclick=()=>{location.href=menu.toString();};},
   // ?bench=教習：お手本の自動運転で走って計測し、終わったら一時停止する。毎回同じ条件にするため、保存してある時間帯・交通量・記録は読まない・書かない
   bench(u){const i=STAGES.findIndex(s=>s.id===u.get('bench'));if(i<0)return;const n=parseInt(u.get('seed'),10),env0=REAL.env;REAL.bench={dens:REAL_DENS.some(d=>d[0]===u.get('dens'))?u.get('dens'):'mid'};realStats(true);const wait=$('loadMsg');wait.hidden=false;wait.textContent='自動計測の準備をしています…';
-    const ready=()=>RG.id||!REAL.plateau||REAL.gfx.plateau!==undefined;const t0=performance.now();const go=()=>{if((!ready()||!carAssetsReady())&&performance.now()-t0<120000){setTimeout(go,300);return;}
+    const ready=()=>(REAL.look!=='new'||REAL.gfx.actors.on||REAL.gfx.actors.err)&&(RG.id||!REAL.plateau||REAL.gfx.plateau!==undefined);const t0=performance.now();const go=()=>{if((!ready()||!carAssetsReady())&&performance.now()-t0<120000){setTimeout(go,300);return;}
       wait.hidden=true;REAL.env=envParts(u.get('env')||'day').join(':');REAL.nextSeed=n>0?n:11;closeOv();startStage(i);REAL.env=env0;viewMode='cockpit';window.__sim.auto(true,{});
       this.onend=()=>{this.onend=null;window.__sim.auto(false);STAGE.paused=true;this.card();};setTimeout(()=>{if(!this.start(true))this.onend=null;},300);};go();}};

@@ -3,6 +3,9 @@ import * as THREE from 'three';
 import { fx, rng } from '#shared';
 import { convGeo, RETRO } from '#city';
 import { createLive } from '#cockpit_live';
+import { loadFleet, createFleet } from '#fleet';
+import { createPeople } from '#people';
+import { createBikes } from '#bikes';
 const std = (o) => new THREE.MeshStandardMaterial(o);
 // 車の部品：頂点色から材質を分ける（ガラス・タイヤ・金属・樹脂）
 function carDetailMat() { const m = std({ vertexColors: true, roughness: 0.5, metalness: 0 }); return fx(m, (sh) => { sh.fragmentShader = sh.fragmentShader
@@ -38,12 +41,18 @@ export function createActors(ctx) { const { scene, legacy, M, q, cull = 0 } = ct
     const bk = o.userData.batchKey; n.matrixAutoUpdate = false; n.castShadow = bk ? (q === 'low' ? ['def'] : ['def', 'metal', 'conc']).includes(bk) || bk.startsWith('sign') : !!o.castShadow; n.receiveShadow = !(m.isMeshBasicMaterial); if (['mark', 'manhole', 'grate', 'gutter'].includes(bk) || (bk && bk.startsWith('decal'))) n.renderOrder = bk === 'gutter' ? 1 : bk === 'mark' ? 3 : 2; n.userData.stat = !!bk;
     root.add(n); return { n, o, stamp: 0, iv: -1, cv: -1 }; }
   // ライト用の材質は状態で入れ替わる
-  function sync(o) { if (!o.visible) return; if (o.isMesh || o.isLineSegments) { if (!o.geometry || !o.geometry.attributes.position) return; let e = map.get(o); if (!e) { e = mirror(o); if (!e) return; map.set(o, e); }
+  function sync(o) { if (!o.visible) return; if (nw) { if (o.userData.car && nw.fleet.has(o.userData.car.type)) { cars.push(o.userData.car); return; } if (hideP.has(o)) return; const v = bikeOf.get(o); if (v) { let e = map.get(o); if (!e) { const n = new THREE.Mesh(nw.bikes.get(o, v.kind), nw.bikes.mat); n.matrixAutoUpdate = false; n.castShadow = n.receiveShadow = true; n.userData.own = true; root.add(n); e = { n, o, stamp: 0 }; map.set(o, e); } e.stamp = stamp; e.n.visible = true; e.n.matrix.copy(o.matrixWorld); e.n.matrixWorldNeedsUpdate = true; if (o.children[1]) sync(o.children[1]); return; } }
+    if (o.isMesh || o.isLineSegments) { if (!o.geometry || !o.geometry.attributes.position) return; let e = map.get(o); if (!e) { e = mirror(o); if (!e) return; map.set(o, e); }
       e.stamp = stamp; const n = e.n; n.visible = true; if (cull && n.userData.stat) { const b = n.geometry.boundingSphere; n.visible = Math.hypot(b.center.x - cx, b.center.z - cz) - b.radius < (['road', 'walk', 'plaza', 'conc', 'curb'].includes(o.userData.batchKey) ? cull * 3 : cull); } if (!n.userData.stat) { n.matrix.fromArray(o.matrixWorld.elements); n.matrixWorldNeedsUpdate = true; if (o.material !== e.lm) { e.lm = o.material; n.material = matOf(o); } }
       if (o.isInstancedMesh) { n.count = o.count; if (o.instanceMatrix.version !== e.iv) { e.iv = o.instanceMatrix.version; n.instanceMatrix.needsUpdate = true; } if (o.instanceColor && o.instanceColor.version !== e.cv) { e.cv = o.instanceColor.version; n.instanceColor.needsUpdate = true; } } }
     for (const c of o.children) sync(c); }
-  return { root, update(showPlayer) { stamp++; const S = L.scene(), skip = new Set(L.skip()); const P = L.player(); { const c = L.camera(); cx = c.position.x; cz = c.position.z; } if (P) P.model.grp.visible = showPlayer; S.updateMatrixWorld(); for (const c of S.children) if (!skip.has(c) && !c.isLight) sync(c);
-      for (const [o, e] of map) if (e.stamp !== stamp) { e.n.visible = false; if (stamp - e.stamp > 600) { root.remove(e.n); if (e.n.isInstancedMesh) e.n.dispose(); map.delete(o); } } }, clear() { for (const e of map.values()) { root.remove(e.n); if (e.n.userData.stat) e.n.geometry.dispose(); } map.clear(); } }; }
+  // ---- 新しい車・人（Phase 11B）。setLook(true) で読み込み、使えるようになったら切り替える。読めなければ今までの形のまま ----
+  let nw = null, want = false, loading = null; const cars = [], hideP = new Set(), bikeOf = new Map(); let tl = 0;
+  function setLook(on) { want = !!on; if (!want) { if (nw) { nw.fleet.hide(); nw.people.hide(); api.crew = nw; } nw = null; return Promise.resolve(false); } if (api.crew) { nw = api.crew; return Promise.resolve(true); }
+    loading = loading || loadFleet('./assets/real/fleet/', window.REAL_FLEETVER || '').then(d => { api.crew = { fleet: createFleet({ scene, q, data: d }), people: createPeople({ scene, q, level: L.level }), bikes: createBikes(q) }; }); return loading.then(() => { if (want) nw = api.crew; return want; }, (e) => { loading = null; api.err = e.message; console.warn('新しい車の形を読み込めませんでした。今までの形で続けます', e.message); return false; }); }
+  function crew(cam, H, mirrors) { const t = performance.now(), dt = Math.min(0.1, Math.max(0, (t - tl) / 1000)); tl = t; const P = L.player(), drv = new Set(); for (const v of L.VEH) drv.add(v.m); if (P) drv.add(P.model); nw.fleet.update(cars.map(m => ({ m, driver: drv.has(m), steer: P && m === P.model ? -(P.steerIn || 0) * 0.5 : 0 })), cam, H, mirrors, dt, [...bikeOf.keys()].filter(g => g.visible)); nw.people.update(L.PEDS, cam, H, mirrors, api.dt !== undefined ? api.dt : dt); }
+  const api = { root, setLook, crew: null, err: null, get on() { return !!nw; }, draw(cam, H, mirrors) { if (nw) crew(cam, H, mirrors); }, update(showPlayer) { stamp++; cars.length = 0; if (nw) { hideP.clear(); for (const V of L.pedVar()) { hideP.add(V.bodyIM); hideP.add(V.legIM); } bikeOf.clear(); for (const v of L.VEH) if (v.kind === 'bike' || v.kind === 'moto') bikeOf.set(v.m.grp, v); } const S = L.scene(), skip = new Set(L.skip()); const P = L.player(); { const c = L.camera(); cx = c.position.x; cz = c.position.z; } if (P) P.model.grp.visible = showPlayer; S.updateMatrixWorld(); for (const c of S.children) if (!skip.has(c) && !c.isLight) sync(c);
+      for (const [o, e] of map) if (e.stamp !== stamp) { e.n.visible = false; if (stamp - e.stamp > 600) { root.remove(e.n); if (e.n.isInstancedMesh) e.n.dispose(); map.delete(o); } } }, clear() { for (const e of map.values()) { root.remove(e.n); if (e.n.userData.stat) e.n.geometry.dispose(); } map.clear(); } }; return api; }
 // ---- 運転席（右ハンドル）。視点と寸法は既存の運転席と同じ ----
 // 車内：天井と床で空の光がさえぎられる分、環境光を弱めて青みを抑える
 const CAB = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n reflectedLight.indirectDiffuse*=vec3(1.02,.94,.85); reflectedLight.indirectSpecular*=vec3(.72,.67,.6);'); };
