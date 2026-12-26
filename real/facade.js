@@ -3,8 +3,16 @@
 // 推定・演出：外壁の色・材質・窓の幅・汚れ・1階の店構え。建物ごとの割り当ては styleOf と NAMED（docs/real/07）。外観画像（PLATEAU LOD2）があれば real/plateau.js が差し替える
 import * as THREE from 'three';
 import { fx, varyings, GLSL_NOISE, rng } from '#shared';
-const FS = `flat varying vec4 vB; flat varying vec2 vE; flat varying vec3 vWN; flat varying vec3 vCol; uniform float uDetail; uniform float uNight; uniform float uLit; uniform float uShop;
+const FS = `flat varying vec4 vB; flat varying vec2 vE; flat varying vec3 vWN; flat varying vec3 vCol; uniform float uDetail; uniform float uNight; uniform float uLit; uniform float uShop; uniform float uLook;
 ${GLSL_NOISE}
+// 夜の点灯（Phase 11B）：建物の番号 sd と階 id.y から毎回同じ形に決まる。返す値は x 点灯・y 明るさ・z 色（0 白・1 昼光・2 電球色）。実際の点灯の記録ではなく、演出
+// オフィスは借りている階のまとまりごとに「全体・一部・消灯（残業の窓だけ）」、住宅とホテルは部屋ごと
+vec3 litOf(vec2 id,float sd,bool home){
+  if(home){vec2 r=vec2(floor(id.x*.5),id.y);return vec3(step(h21(r*1.31+sd),uLit*1.05),.55+.75*h21(r*2.7+sd),h21(r+sd*3.)<.62?2.:0.);}
+  float n=1.+floor(h11(sd+1.3)*2.999),tn=floor(id.y/n),a=h21(vec2(tn*1.7+.3,sd)),c=h21(vec2(tn+4.,sd*1.9)),z=4.+floor(h11(sd+5.1)*5.);float zn=floor((id.x+floor(9.*h21(vec2(id.y,sd+2.))))/z);
+  float on=a<uLit*.72?step(h21(id*1.9+sd),.965):a<uLit*1.75?step(h21(vec2(zn,id.y*1.3+sd)),.46):step(h21(id*1.31+sd*7.),.035*step(.01,uLit)*(uLit<.1?.4:1.));
+  return vec3(on,.72+.50*c+.10*h21(id+sd),c<.58?0.:c<.84?1.:2.);}
+vec3 litCol(float k){return k>1.5?vec3(1.12,.86,.56):k>.5?vec3(.93,.98,1.04):vec3(1.03,.97,.87);}
 float gWin=0.; float gSky=0.; float nBl=0.; vec3 nWm=vec3(0.); float sasr=0.; vec3 gF0=vec3(.04);
 // 周期 P の帯 [a,b] を幅 w で平均した値（遠くでもちらつかない）
 float band(float x,float a,float b,float P,float w){w=max(w,1e-4);float l=x-w*.5,r=x+w*.5;float c=b-a;return clamp(((floor(r/P)-floor(l/P))*c+clamp(mod(r,P)-a,0.,c)-clamp(mod(l,P)-a,0.,c))/w,0.,1.);}
@@ -68,6 +76,7 @@ const MAPF = `#include <map_fragment>
     float rb=h21(id*1.7+sd*3.);float down=lob>.5?0.:step(.46,wd)*mix(.12,1.,rb*rb);float edge=R.w-(R.w-R.y)*down;bl=smoothstep(edge-.02-fw.y,edge+.02+fw.y,g.y)*.88;if(max(fw.x,fw.y)>.6)bl=mix(bl,.27,.6);
     bc=mix(vec3(.50,.50,.47),vec3(.60,.59,.55),rb)*(.86+.14*step(.5,fract(g.y*9.))*near);}
   if(uNight>0.&&glass>0.){vec2 rd2=vec2(floor(id.x/(cur>.5||st==2?3.:1.)),id.y)+floor(sd*50.);float aw=smoothstep(.45,1.3,max(fw.x/bw,fw.y/fh));float pl=lob>.5?.25+.75*uShop:clamp(uLit*(.35+1.3*h21(vec2(id.y,sd))),0.,1.);float lt=mix(step(h21(rd2*1.31+sd*7.),pl),pl,aw);vec3 wm=st==4||st==7?vec3(1.12,.86,.56):mix(vec3(1.,.96,.88),vec3(1.05,.90,.70),step(.7,h21(rd2+5.)));
+    if(uLook>.5&&lob<.5){vec3 L2=litOf(vec2(rd2.x,id.y),sd,st==4||st==7);float av=uLit*.5;lt=mix(L2.x,av,aw)*L2.y*1.25;wm=litCol(L2.z);}
     if(st!=6){inside=mix(inside,(inside*.12+.019)*wm*lt*(.45+1.1*h21(rd2*2.7+1.))*(lob>.5?1.9:1.),uNight);nBl=bl*lt*uNight*(lob>.5?0.:1.);nWm=wm;}}
   diffuseColor.rgb=mix(pc,mix(vec3(.010),bc*tint*.42,bl),glass*(1.-side));
   if(side>0.)diffuseColor.rgb=mix(diffuseColor.rgb,pc*.8,side*glass);
@@ -86,7 +95,11 @@ const MAPF = `#include <map_fragment>
 const PHF = `
 { vec3 ph=phCol(texture2D(tP,vUP).rgb); float H=vB.y,cut=H>45.?10.4:H>9.?4.2:0.; float k=vWN.y>.5?1.:smoothstep(cut-.03,cut+.03,vRU.y); float wall=1.-smoothstep(.3,.6,abs(vWN.y)); float gl=wall*(1.-smoothstep(.05,.19,dot(ph,vec3(.3,.6,.1)))); float d=length(vWP-cameraPosition),nk=exp(-d*.018); ph*=1.+nk*.26*(vn(vRU*13.)+vn(vRU*41.)-1.);
   float bnd=(1.-step(.5,vWN.y))*step(.1,cut)*(1.-smoothstep(.28,.32,abs(vRU.y-cut-.1))); ph=mix(ph,ph*.6+.10,bnd*.6);
-  diffuseColor.rgb=mix(diffuseColor.rgb,ph,k); totalEmissiveRadiance*=1.-k; if(uNight>0.){vec2 cq=floor(vRU/vec2(3.1,3.9));float pl=clamp(uLit*(.35+1.3*h21(vec2(cq.y,vB.x))),0.,1.),aw=smoothstep(.4,1.2,max(fwidth(vRU.x)/3.1,fwidth(vRU.y)/3.9));totalEmissiveRadiance+=mix(vec3(1.,.95,.86),vec3(1.05,.88,.66),step(.7,h21(cq+3.)))*mix(step(h21(cq*1.7+vB.x),pl),pl,aw)*(1.-smoothstep(.10,.26,dot(ph,vec3(.3,.6,.1))))*wall*k*uNight*.024*(.45+1.1*h21(cq*2.3+7.));} gWin*=1.-k; gSky=max(gSky*(1.-k),gl*k*.55); gRough=mix(gRough,mix(.78,.14,gl),k); gSunMul=mix(gSunMul,1.,k); gN=normalize(mix(gN,vWN,k)); }`;
+  diffuseColor.rgb=mix(diffuseColor.rgb,ph,k); totalEmissiveRadiance*=1.-k; if(uNight>0.&&uLook>.5&&wall*k>0.){ // 窓の形を、階高と柱の間に合わせて切り出す（画像の窓とは一致しない。推定）
+    int st=int(vB.z+.5);bool home=st==4||st==7;float sd=vB.x,fh=vE.x>1.5?H/vE.x:home?3.0:3.95,bw=home?3.4:st==1?2.7+h11(sd)*.6:st==5?2.6:1.65+h11(sd)*.5;vec2 id=floor(vRU/vec2(bw,fh)),q=mod(vRU,vec2(bw,fh)),fw=vec2(fwidth(vRU.x),fwidth(vRU.y))+1e-4;float gx=home?.75:st==1?.55:.07;
+    float cv=band(vRU.x,gx,bw-gx,bw,fw.x)*band(vRU.y,.95,min(2.75,fh-.45),fh,fw.y);vec3 L2=litOf(id,sd,home);float av=smoothstep(.8,2.2,max(fw.x/bw,fw.y/fh));float up=.55+.75*smoothstep(1.0,2.7,q.y);float mull=home?1.:1.-.35*band(vRU.x,0.,.05,bw*.5,fw.x);
+    float lit=mix(L2.x*L2.y*up,uLit*.45,av)*cv*mull*mix(.62,1.,1.-smoothstep(.10,.30,dot(ph,vec3(.3,.6,.1))));totalEmissiveRadiance+=litCol(L2.z)*lit*wall*k*uNight*.034;}
+  else if(uNight>0.){vec2 cq=floor(vRU/vec2(3.1,3.9));float pl=clamp(uLit*(.35+1.3*h21(vec2(cq.y,vB.x))),0.,1.),aw=smoothstep(.4,1.2,max(fwidth(vRU.x)/3.1,fwidth(vRU.y)/3.9));totalEmissiveRadiance+=mix(vec3(1.,.95,.86),vec3(1.05,.88,.66),step(.7,h21(cq+3.)))*mix(step(h21(cq*1.7+vB.x),pl),pl,aw)*(1.-smoothstep(.10,.26,dot(ph,vec3(.3,.6,.1))))*wall*k*uNight*.024*(.45+1.1*h21(cq*2.3+7.));} gWin*=1.-k; gSky=max(gSky*(1.-k),gl*k*.55); gRough=mix(gRough,mix(.78,.14,gl),k); gSunMul=mix(gSunMul,1.,k); gN=normalize(mix(gN,vWN,k)); }`;
 const PH = `uniform sampler2D tP; varying vec2 vUP; float gGl=0.;
 vec3 phCol(vec3 c){float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,.74)*vec3(1.09,1.0,.915);return pow(max(c,0.),vec3(.84))*1.20+.006;}
 `;

@@ -395,8 +395,10 @@ body.touch #realStats button{pointer-events:auto}
 body.touch.wp #ctrlBar{grid-template-columns:repeat(6,minmax(0,1fr))}
 /* 計測の表示：上のボタン（視点・音・一時停止）と案内に重ねない */
 @media (orientation:portrait) and (max-width:620px){body.touch #realStats{top:calc(252px + env(safe-area-inset-top,0px));font-size:9px}}
+/* ミラー「車内だけ」：中央と右の枠を消す（左は、前を向くと車内に見えないので残す） */
+body.mirCabin #mirRear,body.mirCabin #mirR{visibility:hidden}
 </style>
-<script type="importmap">{"imports":{"three":"./assets/lib/three-r187/three.min.js","ktx2":"./assets/lib/three-r187/ktx2.min.js","#actors":"./real/actors.js?v=e804a3be","#bikes":"./real/bikes.js?v=c515239a","#city":"./real/city.js?v=7725b52d","#cockpit_live":"./real/cockpit_live.js?v=f488e078","#details":"./real/details.js?v=fe7fc7df","#facade":"./real/facade.js?v=33304660","#fleet":"./real/fleet.js?v=835112d8","#lod":"./real/lod.js?v=fc887ea4","#main":"./real/main.js?v=4246a184","#night":"./real/night.js?v=3d8b0a8d","#people":"./real/people.js?v=59d626de","#perfstats":"./real/perfstats.js?v=4ff0fbad","#plateau":"./real/plateau.js?v=6317c832","#shared":"./real/shared.js?v=bb0fd857","#sky":"./real/sky.js?v=bac900e6","#stream":"./real/stream.js?v=4a89e871","#textures":"./real/textures.js?v=92ee0810","#weather":"./real/weather.js?v=cfc4fa4f"}}</script>
+<script type="importmap">{"imports":{"three":"./assets/lib/three-r187/three.min.js","ktx2":"./assets/lib/three-r187/ktx2.min.js","#actors":"./real/actors.js?v=97366a01","#bikes":"./real/bikes.js?v=c515239a","#city":"./real/city.js?v=7725b52d","#cockpit_live":"./real/cockpit_live.js?v=f488e078","#details":"./real/details.js?v=fe7fc7df","#facade":"./real/facade.js?v=2a7f1233","#fleet":"./real/fleet.js?v=835112d8","#lod":"./real/lod.js?v=fc887ea4","#main":"./real/main.js?v=467cc374","#night":"./real/night.js?v=3d8b0a8d","#people":"./real/people.js?v=4750c70f","#perfstats":"./real/perfstats.js?v=4ff0fbad","#plateau":"./real/plateau.js?v=6317c832","#shared":"./real/shared.js?v=bb0fd857","#sky":"./real/sky.js?v=bac900e6","#stream":"./real/stream.js?v=4a89e871","#textures":"./real/textures.js?v=92ee0810","#weather":"./real/weather.js?v=cfc4fa4f"}}</script>
 </head>
 <body class="real">
 <canvas id="gl" aria-label="運転画面"></canvas>
@@ -457,7 +459,7 @@ body.touch.wp #ctrlBar{grid-template-columns:repeat(6,minmax(0,1fr))}
 <script>window.THREE||document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>')</script>
 <script type="module">delete window.__THREE__;/* 古い three.js と並べて使うので、二重読み込みの警告を消す */import("#main").then(m=>{window.REALGFX=m;window.dispatchEvent(new Event("realgfx"));}).catch(e=>{window.REALGFX={error:String(e&&e.message||e)};window.dispatchEvent(new Event("realgfx"));});</script>
 <script>window.REAL_PLATEAU=true;/* 変換した PLATEAU の建物があるときだけ読む */</script>
-<script>window.REAL_REGIONS=[{"id":"yokohama_mm","name":"横浜みなとみらい","lead":"横浜市の、みなとみらい中央地区と周辺。広い道路が格子状に並ぶ、約1km四方の地域です。","courses":2}];/* tools/region/ で作った地域 */window.REAL_FLEETVER="065117ca";window.REAL_CARVER="02cfc598";window.REAL_BUILD="d1ee10ac0b";</script>
+<script>window.REAL_REGIONS=[{"id":"yokohama_mm","name":"横浜みなとみらい","lead":"横浜市の、みなとみらい中央地区と周辺。広い道路が格子状に並ぶ、約1km四方の地域です。","courses":2}];/* tools/region/ で作った地域 */window.REAL_FLEETVER="065117ca";window.REAL_CARVER="02cfc598";window.REAL_BUILD="d12cef501e";</script>
 <script>
 (function(){
 // ===== 00_boot.js : 起動の確認と、起動・実行中の問題の表示 =====
@@ -6289,7 +6291,7 @@ function realReady(){
   try{const q=realQuality();const t0=performance.now();
     REAL.gfx=window.REALGFX.create({canvas:$('gl'),quality:q,legacy:{THREE,scene:()=>scene,camera:()=>camera,MAT,skip:()=>[skyMesh,rainMesh,cockpit],player:()=>PLAYER,VEH,SIGLAMP,view:()=>viewMode,mirrors:MIR,attrToFloat,lightMats:LIGHTMATS,PEDS,pedVar:()=>PEDVAR,level:realLevel},
       map:{data:Object.assign({},SHINJUKU.data,{buildings:SHINJUKU.data.buildings.concat(PR.houses)}),trees:REAL.trees,shrubs:REAL.shrubs,lamps:REAL.lamps,deck:REAL.deck,zone:REAL_ZONE,road:realRoadDist,plain:REAL.mart?[REAL.mart]:[],boards:{canvas:boardCanvas(),uv:BOARD.uv},plateau:REAL.plateau,region:RG.id?{base:RG.base,data:RG.data}:null},mirrorEls:{rear:$('mirRear'),L:$('mirL'),R:$('mirR'),cam:$('rearCam')},mini:$('mini')});
-    REAL.loadMs=performance.now()-t0;REAL.lookReady=REAL.gfx.setLook(REAL.look==='new');if(REAL.plateau){const m=$('loadMsg'),end=()=>{m.hidden=true;};m.hidden=false;m.textContent='実在の建物を読み込んでいます…（約40MB）';REAL.gfx.city.ready.then(end,end);setTimeout(end,30000);}ENV.q=q==='ultra'?'high':q;resizeView();realParams();
+    REAL.loadMs=performance.now()-t0;REAL.lookReady=REAL.gfx.setLook(REAL.look==='new');realMir(REAL.mir);if(REAL.plateau){const m=$('loadMsg'),end=()=>{m.hidden=true;};m.hidden=false;m.textContent='実在の建物を読み込んでいます…（約40MB）';REAL.gfx.city.ready.then(end,end);setTimeout(end,30000);}ENV.q=q==='ultra'?'high':q;resizeView();realParams();
     window.__real={REAL,gfx:REAL.gfx,cams:REAL_CAMS,fixedCam:realFixedCam,compare:realCompare,stats:()=>REAL.gfx.stats()};}
   catch(e){console.error(e);$('ov').hidden=true;const m=$('loadMsg');m.hidden=false;m.className='bootErr';m.innerHTML='<b>描画の準備に失敗しました</b><p></p><p><a href="index.html">もとのゲームへもどる</a></p>';m.querySelector('p').textContent=String(e&&e.message||e);}}
 function resizeView(){let w=window.innerWidth,h=window.innerHeight;const cv=$('gl');
@@ -6302,8 +6304,9 @@ let mirPhase=0;
 function renderAll(showMirrors){if(!REAL.gfx)return;const list=[];const camOn=MIR.cam.el&&!MIR.cam.el.hidden;
   if(REAL.compare){realPlaceCompare();REAL.gfx.render({mirrors:[],update:['rear','L','R'],cockpit:true});return;}
   if(REAL.rp){replayFrame();const ck=RP.view==='cockpit';mirPhase++;REAL.gfx.render({mirrors:[],update:ck?[['rear','L','R'][mirPhase%3]]:[],cockpit:ck,player:!ck});return;}// 違反の直前の再生
-  mirPhase++;if(showMirrors){for(const k of['rear','L','R'])if(MIR[k].el&&!MIR[k].el.hidden)list.push(k);}if(camOn)list.push('cam');
-  const upd=list.filter(k=>k==='cam'||(k==='rear')===(mirPhase%2===0)&&(k==='rear'||(k==='L')===(mirPhase%4===1)));
+  // ミラーの場所（REAL.mir）：both 両方・cabin 車内だけ・frame 画面の枠だけ。車内だけのときも、左のドアミラーは前を向くと視界に入らないので枠を残す
+  const live=[];mirPhase++;if(showMirrors){for(const k of['rear','L','R']){const el=MIR[k].el&&!MIR[k].el.hidden,cab=REAL.mir==='cabin'&&k!=='L';if(el&&!cab)list.push(k);if(el||cab)live.push(k);}}if(camOn){list.push('cam');live.push('cam');}
+  const upd=live.filter(k=>k==='cam'||(k==='rear')===(mirPhase%2===0)&&(k==='rear'||(k==='L')===(mirPhase%4===1)));
   if(REAL.free){const c=REAL.free;camera.position.set(c.x,c.y,c.z);camera.lookAt(c.tx,c.ty,c.tz);const f0=camera.fov;camera.fov=c.fov||50;camera.updateProjectionMatrix();REAL.gfx.render({mirrors:[],update:[],cockpit:false,player:!!c.player});camera.fov=f0;camera.updateProjectionMatrix();return;}// 確認用の自由な視点
   if(!STAGE.running&&!STAGE.over)realMenuCam();
   else if(viewMode==='cockpit'&&Math.abs(PLAYER.lookYaw)<1.2)camera.rotation.x+=0.045;// 前方の見える範囲を少し広げる（見た目だけ）
@@ -6668,6 +6671,9 @@ tryLaneChange=((f)=>function(v,side,mand){if(RG.id&&v.decideOnly&&!mand&&!(v.obG
 // ===== src/real/91f_models.js : REAL 専用の車の3Dモデル（assets/real/cars/）と、新しい見た目の切り替え =====
 // 新しい見た目（Phase 11B：車・人・夜の窓明かり・接地の影）は試験設定。初めは切ってある。設定の画面か ?look=new で使う。?look=old なら必ず今までの見た目
 {const u=new URLSearchParams(location.search).get('look');REAL.look=u==='new'||u==='old'?u:store('look')==='new'?'new':'old';}
+// ミラーの場所。左右を見る操作・ミラーの確認の判定（採点）は変えない
+{const m=store('mir');REAL.mir=['both','cabin','frame'].includes(m)?m:'both';}
+function realMir(m){REAL.mir=m;document.body.classList.toggle('mirCabin',m==='cabin');if(REAL.gfx)REAL.gfx.cabinMirrors(m!=='frame');}
 function realLook(on){REAL.look=on?'new':'old';if(REAL.gfx)REAL.lookReady=REAL.gfx.setLook(on);return REAL.lookReady;}
 // もとのゲームの assets/cars/ は、窓を抜いた車体とガラスを別々に丸めていて、窓と屋根・柱の間に穴がある。REAL では、作り直した11車種を読む。
 // 寸法・当たり判定・灯火の種類は同じ。?near=old を付けると、直す前の車と歩行者にもどる（比較・切り戻し用）
@@ -6704,9 +6710,9 @@ function showAbout(){if(RG.data)return regionAbout();ov(`<div class="card"><head
 function regionAbout(){const D=RG.data;ov(`<div class="card"><header><h2>出典・注意</h2></header><div class="body"><ul class="vlist"><li class="good"><b>実在のデータをもとにした部分</b>道路の位置・形・全体の幅（${D.roadSource==='osm'?'OpenStreetMap':'PLATEAU の道路の面'}）、建物の位置・形・高さ・一部の外観（PLATEAU）、太陽の位置</li><li class="info"><b>推定・仮の部分</b>車線数・信号・一時停止・制限速度・標識・道路の名前、建物の1〜2階と、外観画像のない外壁、歩道の舗装・街路樹・街路灯</li>${D.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul><p class="small">${D.credits.map(esc).join('／')}</p><p class="small">実際の運転では、現地の標識・標示と最新の公式情報に従ってください。</p><p class="small"><a href="https://www.mlit.go.jp/plateau/site-policy/" target="_blank" rel="noopener">PLATEAU サイトポリシー</a></p><div class="btnRow"><button class="go" id="bOk">もどる</button></div></div></div>`);$('bOk').onclick=()=>showMenu();}
 function showSettings(back){const row=(id,l,v)=>`<label class="opt" for="${id}"><span>${l}</span><input type="checkbox" id="${id}" ${v?'checked':''}></label>`;
   ov(`<div class="card"><header><h2>設定</h2></header><div class="body"><label class="opt" for="sQual"><span>画質（変えるとページを読み込み直します）<br><small style="font-weight:400;color:#4d5d55">重いときは「中」か「低」に。画面の細かさは動きに合わせて自動で変わります</small></span><select id="sQual">${REAL_Q.map(k=>`<option value="${k}">${REAL_QN[k]}</option>`).join('')}</select></label>
-  ${row('sStat','計測の表示（FPS・描画負荷）',!!store('stats'))}${row('sSound','効果音',SETTINGS.sound)}${row('sVoice','教官の音声案内（ブラウザの読み上げ）',SETTINGS.voice)}${row('sMir','ミラーを表示',SETTINGS.mirrors)}${row('sSide','狭い画面でもサイドミラーを表示',SETTINGS.sideOnPhone)}
-  <label class="opt" for="sTouch"><span>タッチ操作パネル</span><select id="sTouch"><option value="auto">自動</option><option value="on">表示</option><option value="off">非表示</option></select></label>${row('sSway','車体の傾き（酔いやすいときは切る）',REAL.sway!==false)}<div class="btnRow"><button class="go" id="bOk">保存してもどる</button><button class="ghost" id="bPad">コントローラー</button></div></div></div>`);$('sQual').value=REAL.q;$('sTouch').value=SETTINGS.touch;
-  $('bPad').onclick=()=>showPad(()=>showSettings(back));$('bOk').onclick=()=>{REAL.sway=$('sSway').checked;store('sway',REAL.sway);SETTINGS.sound=$('sSound').checked;SETTINGS.voice=$('sVoice').checked;SETTINGS.mirrors=$('sMir').checked;SETTINGS.sideOnPhone=$('sSide').checked;SETTINGS.touch=$('sTouch').value;store('mdk_settings',SETTINGS);SFX.setOn(SETTINGS.sound);VOICE.on=SETTINGS.voice;applyTouch();applyMirrors();store('stats',$('sStat').checked);realStats($('sStat').checked);
+  ${row('sStat','計測の表示（FPS・描画負荷）',!!store('stats'))}${row('sSound','効果音',SETTINGS.sound)}${row('sVoice','教官の音声案内（ブラウザの読み上げ）',SETTINGS.voice)}${row('sMir','ミラーを表示',SETTINGS.mirrors)}${row('sSide','狭い画面でもサイドミラーを表示',SETTINGS.sideOnPhone)}<label class="opt" for="sMirW"><span>ミラーの場所<br><small style="font-weight:400;color:#4d5d55">「車内だけ」でも、前を向いたときに見えない左のミラーは枠で残します</small></span><select id="sMirW"><option value="both">車内と画面の枠</option><option value="cabin">車内だけ</option><option value="frame">画面の枠だけ</option></select></label>${row('sLook','新しい見た目を試す（車・人・夜の窓明かり。試験中）',REAL.look==='new')}
+  <label class="opt" for="sTouch"><span>タッチ操作パネル</span><select id="sTouch"><option value="auto">自動</option><option value="on">表示</option><option value="off">非表示</option></select></label>${row('sSway','車体の傾き（酔いやすいときは切る）',REAL.sway!==false)}<div class="btnRow"><button class="go" id="bOk">保存してもどる</button><button class="ghost" id="bPad">コントローラー</button></div></div></div>`);$('sQual').value=REAL.q;$('sMirW').value=REAL.mir;$('sTouch').value=SETTINGS.touch;
+  $('bPad').onclick=()=>showPad(()=>showSettings(back));$('bOk').onclick=()=>{REAL.sway=$('sSway').checked;store('sway',REAL.sway);store('mir',$('sMirW').value);realMir($('sMirW').value);{const n=$('sLook').checked;store('look',n?'new':'old');if(n!==(REAL.look==='new'))realLook(n);}SETTINGS.sound=$('sSound').checked;SETTINGS.voice=$('sVoice').checked;SETTINGS.mirrors=$('sMir').checked;SETTINGS.sideOnPhone=$('sSide').checked;SETTINGS.touch=$('sTouch').value;store('mdk_settings',SETTINGS);SFX.setOn(SETTINGS.sound);VOICE.on=SETTINGS.voice;applyTouch();applyMirrors();store('stats',$('sStat').checked);realStats($('sStat').checked);
     const q=$('sQual').value;if(q!==REAL.q){store('quality',q);const u=new URL(location.href);u.searchParams.delete('q');if(u.toString()===location.href)location.reload();else location.href=u.toString();return;}back();};}
 // ---- 計測の表示（1分計測は 92c_perf.js） ----
 let realStatT=null;
@@ -7374,7 +7380,7 @@ RULES.tail.x='前の車が急に止まっても追突しない距離を保ちま
 RULES.bike.x='自転車の右側を通るとき、十分な間隔がなければ、間隔に応じた安全な速度で進みます。法令に数値はなく、「1m程度」「20〜30km/h程度」は警察庁が示す目安です。';
 RULES.blinkLate.x='右左折の合図は、交差点の手前の側端から30mの地点に達したときに出します（施行令第21条）。このゲームでは24mより手前なら減点しません。';
 REAL.env=envParts(store('env')||'day').join(':');REAL.sway=store('sway')!==false;
-Object.assign(REAL,{PERF,realLook,Ped,Veh,PEDS,makeBike,makeMoto,pedGeo,legGeo,PEDKIND,makeCar,CARASSET,CARCOL,CAR,HZ,HAZ,RX,REV,RP,DRV,RULEDB,RDB,CATS,turnRadii,stopDist,steerCap,roadMu,hzNeed,stopSpotOK,realScore,replayOpen,replayPose,issues,bodyHit,updatePlayer,startStage:(i)=>startStage(i),violate:(...a)=>violate(...a),setEnv:(m)=>setEnv(m),PR,rearAxle,stopLineU,busPax:()=>busPax});
+Object.assign(REAL,{PERF,realLook,realMir,Ped,Veh,PEDS,makeBike,makeMoto,pedGeo,legGeo,PEDKIND,makeCar,CARASSET,CARCOL,CAR,HZ,HAZ,RX,REV,RP,DRV,RULEDB,RDB,CATS,turnRadii,stopDist,steerCap,roadMu,hzNeed,stopSpotOK,realScore,replayOpen,replayPose,issues,bodyHit,updatePlayer,startStage:(i)=>startStage(i),violate:(...a)=>violate(...a),setEnv:(m)=>setEnv(m),PR,rearAxle,stopLineU,busPax:()=>busPax});
 
 })();
 </script>
