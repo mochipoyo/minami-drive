@@ -168,7 +168,7 @@ GPU のない検証環境の値なので、FPS は載せない（実機の目安
 | `tools/cars/gen_cars_11b.py`、`assets/real/fleet/`（新） | 車の生成と結果 |
 | `tests/suite-real-look.mjs`・`shots-look.mjs`（新）、`run.mjs` | 試験、比較画像 |
 
-`index.html`・`src/js/`・`assets/cars/`・`assets/real/cars/` は変更なし。交通ルール87件・7項目の評価・合否・危険予測・合否の処理は変えていない。直前10秒の再生は、記録に「誰か」の印を足しただけ（`98_review.js`）。`makeCar` は、既にあった REAL の包み1か所に目印を足しただけで、上書きは増やしていない。
+`index.html`・`src/js/`・`assets/cars/`・`assets/real/cars/` は変更なし。交通ルール87件・7項目の評価・合否・危険予測の処理は変えていない。直前10秒の再生は、記録に「誰か」の印を足しただけ（`98_review.js`）。`makeCar` は、既にあった REAL の包み1か所に目印を足しただけで、上書きは増やしていない。
 
 ## 10. 試験
 
