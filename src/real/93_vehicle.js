@@ -3,13 +3,13 @@
 const CAR={wb:2.5,frontOH:0.83,track:1.48,// ホイールベース・前オーバーハング（全長 3.99m の残りが後ろ）・左右の車輪の間隔（m）
   steerMax:0.58,ratio:16.2,// 前輪の最大の切れ角（rad）と、ハンドルの角度との比（いっぱいで約1.5回転）
   latMax:6.5,under:0.0017,// 操作でかけられる横向きの加速度の上限（m/s²）と、速度による曲がりにくさ（s²/m²）
-  mu:{dry:0.75,wet:0.5},// 路面との摩擦係数（乾いた舗装・ぬれた舗装）
+  mu:{dry:0.75,wet:0.5,heavy:0.45,snow:0.28},// 路面との摩擦係数（乾いた舗装・ぬれた舗装・大雨・冬用タイヤでの圧雪。どれもゲーム用に決めた仮定）
   acc:3.0,pw:45,creep:0.62,creepV:1.85,brk:8.2,roll:0.12,aero:0.00036,pb:5.0,
   gear:[3.6,2.05,1.42,1.0,0.76,0.6],fd:4.1,tyre:0.3,idle:720};
 // 重心ではなく車体の中央を位置の基準にする（既存と同じ）。後輪の車軸は、中央からこれだけ後ろ
 const rearAxle=(p)=>p.L/2-(p.L-CAR.wb-CAR.frontOH);
-const wetRoad=()=>ENV.mode==='rain';
-const roadMu=()=>wetRoad()?CAR.mu.wet:CAR.mu.dry;
+const wetRoad=()=>ENV.mode==='rain'||ENV.mode==='snow';// すべりやすい路面
+const roadMu=()=>ENV.wx==='snow'?CAR.mu.snow:ENV.wx==='rain2'?CAR.mu.heavy:ENV.mode==='rain'?CAR.mu.wet:CAR.mu.dry;
 // ハンドルをいっぱいに切ったとき（またはある切れ角のとき）の、車輪・車体の角が通る円の半径（m）
 function turnRadii(st){const d=Math.max(1e-4,Math.abs(st)),R=CAR.wb/Math.tan(d),t=CAR.track/2,p=PLAYER,out=R+p.W/2,ro=p.L-CAR.wb-CAR.frontOH;
   return{rearIn:R-t,rearOut:R+t,frontIn:Math.hypot(R-t,CAR.wb),frontOut:Math.hypot(R+t,CAR.wb),bodyOut:Math.hypot(out,CAR.wb+CAR.frontOH),bodyRear:Math.hypot(out,ro),bodyIn:R-p.W/2,

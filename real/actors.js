@@ -1,7 +1,7 @@
 // 動くもの：既存のシーン（three r128 の入れ物。描画はしない）の位置・形を毎フレーム写す。車・歩行者・標識・灯火・できごとの小物すべて
 import * as THREE from 'three';
 import { fx, rng } from '#shared';
-import { convGeo } from '#city';
+import { convGeo, RETRO } from '#city';
 import { createLive } from '#cockpit_live';
 const std = (o) => new THREE.MeshStandardMaterial(o);
 // 車の部品：頂点色から材質を分ける（ガラス・タイヤ・金属・樹脂）
@@ -21,7 +21,7 @@ function lampMat(key) { const m = std({ color: 0xffffff, roughness: 0.12, metaln
     if(t<.5){d=vec3(.55,.57,.58);e=vec3(9.,8.7,8.)*${on(1)}.;} else if(t<1.5){d=vec3(.22,.008,.008);e=${(key & 2) ? 'vec3(1.25,.012,.008)' : (key & 64) ? 'vec3(.7,.02,.012)' : 'vec3(0.)'};}
     else if(t<2.5){d=vec3(.45,.2,.03);e=vec3(7.,2.5,.1)*${on(4)}.;} else if(t<3.5){d=vec3(.45,.2,.03);e=vec3(7.,2.5,.1)*${on(8)}.;}
     else if(t<4.5){d=vec3(.3,.01,.01);e=vec3(9.,.2,.15)*${on(16)}.;} else if(t<5.5){d=vec3(.5,.42,.2);e=vec3(.8,.6,.2);} else {d=vec3(.5);e=vec3(7.)*${on(128)}.;} diffuseColor.rgb=d; totalEmissiveRadiance+=e; }`); }, 'lamp' + key); }
-export function createActors(ctx) { const { scene, legacy, M, q } = ctx; const L = legacy; const root = new THREE.Group(); scene.add(root); root.matrixAutoUpdate = false;
+export function createActors(ctx) { const { scene, legacy, M, q, cull = 0 } = ctx; let cx = 0, cz = 0; const L = legacy; const root = new THREE.Group(); scene.add(root); root.matrixAutoUpdate = false;
   const map = new Map(), mats = new Map(), cd = carDetailMat(); let stamp = 0; const lampKey = new Map(); const col = (c) => new THREE.Color(c.r, c.g, c.b);
   const human = fx(std({ vertexColors: true, roughness: 0.82 }), null, 'human');
   function convTex(t) { const o = new THREE.CanvasTexture(t.image); o.colorSpace = THREE.SRGBColorSpace; o.anisotropy = 8; o.wrapS = t.wrapS === 1000 ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping; o.wrapT = o.wrapS; return o; }
@@ -30,7 +30,7 @@ export function createActors(ctx) { const { scene, legacy, M, q } = ctx; const L
     else if (m.isShaderMaterial) { let key = 0; for (const [kk, mm] of L.lightMats) if (mm === m) key = kk; r = lampMat(key); }
     else if (m.isMeshPhysicalMaterial || m.isMeshStandardMaterial) r = m.vertexColors ? cd : paint(col(m.color), win);
     else { const opt = { side: m.side === 2 ? THREE.DoubleSide : THREE.FrontSide, transparent: !!m.transparent, opacity: m.opacity, alphaTest: m.alphaTest || 0, vertexColors: !!m.vertexColors, depthWrite: m.depthWrite }; if (m.map && m.map.image) opt.map = convTex(m.map); const c = col(m.color);
-      if (m.isMeshBasicMaterial && !m.map) r = fx(new THREE.MeshBasicMaterial(Object.assign(opt, { color: c })), null, 'basic'); else { r = fx(std(Object.assign(opt, { color: m.map ? new THREE.Color(1, 1, 1) : c, roughness: 0.5 })), null, 'gen'); if (bk && bk.startsWith('decal')) { r.polygonOffset = true; r.polygonOffsetFactor = -2; r.polygonOffsetUnits = -4; r.transparent = true; r.alphaTest = 0.02; r.color.setScalar(0.72); r.depthWrite = false; r.roughness = 0.65; } } }
+      if (m.isMeshBasicMaterial && !m.map) r = fx(new THREE.MeshBasicMaterial(Object.assign(opt, { color: c })), null, 'basic'); else { r = fx(std(Object.assign(opt, { color: m.map ? new THREE.Color(1, 1, 1) : c, roughness: 0.5 })), bk && bk.startsWith('sign') ? RETRO : null, bk && bk.startsWith('sign') ? 'genS' : 'gen'); if (bk && bk.startsWith('decal')) { r.polygonOffset = true; r.polygonOffsetFactor = -2; r.polygonOffsetUnits = -4; r.transparent = true; r.alphaTest = 0.02; r.color.setScalar(0.72); r.depthWrite = false; r.roughness = 0.65; } } }
     mats.set(mk, { mat: r, ver: m.version | 0 }); return r; }
   function mirror(o) { let g; try { g = convGeo(o.geometry, L.attrToFloat); } catch (e) { return null; } let n; const m = matOf(o);
     if (o.isInstancedMesh) { n = new THREE.InstancedMesh(g, m, o.instanceMatrix.count); n.instanceMatrix = new THREE.InstancedBufferAttribute(o.instanceMatrix.array, 16); n.instanceMatrix.setUsage(THREE.DynamicDrawUsage); if (o.instanceColor) n.instanceColor = new THREE.InstancedBufferAttribute(o.instanceColor.array, 3); n.frustumCulled = false; }
@@ -39,10 +39,10 @@ export function createActors(ctx) { const { scene, legacy, M, q } = ctx; const L
     root.add(n); return { n, o, stamp: 0, iv: -1, cv: -1 }; }
   // ライト用の材質は状態で入れ替わる
   function sync(o) { if (!o.visible) return; if (o.isMesh || o.isLineSegments) { if (!o.geometry || !o.geometry.attributes.position) return; let e = map.get(o); if (!e) { e = mirror(o); if (!e) return; map.set(o, e); }
-      e.stamp = stamp; const n = e.n; n.visible = true; if (!n.userData.stat) { n.matrix.fromArray(o.matrixWorld.elements); n.matrixWorldNeedsUpdate = true; if (o.material !== e.lm) { e.lm = o.material; n.material = matOf(o); } }
+      e.stamp = stamp; const n = e.n; n.visible = true; if (cull && n.userData.stat) { const b = n.geometry.boundingSphere; n.visible = Math.hypot(b.center.x - cx, b.center.z - cz) - b.radius < (['road', 'walk', 'plaza', 'conc', 'curb'].includes(o.userData.batchKey) ? cull * 3 : cull); } if (!n.userData.stat) { n.matrix.fromArray(o.matrixWorld.elements); n.matrixWorldNeedsUpdate = true; if (o.material !== e.lm) { e.lm = o.material; n.material = matOf(o); } }
       if (o.isInstancedMesh) { n.count = o.count; if (o.instanceMatrix.version !== e.iv) { e.iv = o.instanceMatrix.version; n.instanceMatrix.needsUpdate = true; } if (o.instanceColor && o.instanceColor.version !== e.cv) { e.cv = o.instanceColor.version; n.instanceColor.needsUpdate = true; } } }
     for (const c of o.children) sync(c); }
-  return { root, update(showPlayer) { stamp++; const S = L.scene(), skip = new Set(L.skip()); const P = L.player(); if (P) P.model.grp.visible = showPlayer; S.updateMatrixWorld(); for (const c of S.children) if (!skip.has(c) && !c.isLight) sync(c);
+  return { root, update(showPlayer) { stamp++; const S = L.scene(), skip = new Set(L.skip()); const P = L.player(); { const c = L.camera(); cx = c.position.x; cz = c.position.z; } if (P) P.model.grp.visible = showPlayer; S.updateMatrixWorld(); for (const c of S.children) if (!skip.has(c) && !c.isLight) sync(c);
       for (const [o, e] of map) if (e.stamp !== stamp) { e.n.visible = false; if (stamp - e.stamp > 600) { root.remove(e.n); if (e.n.isInstancedMesh) e.n.dispose(); map.delete(o); } } }, clear() { for (const e of map.values()) { root.remove(e.n); if (e.n.userData.stat) e.n.geometry.dispose(); } map.clear(); } }; }
 // ---- 運転席（右ハンドル）。視点と寸法は既存の運転席と同じ ----
 // 車内：天井と床で空の光がさえぎられる分、環境光を弱めて青みを抑える

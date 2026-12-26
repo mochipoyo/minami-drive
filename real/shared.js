@@ -1,5 +1,6 @@
 // 西新宿 REAL：全材質で共通のシェーダーの差し替え（遠距離の影・大気遠近・トーンマッピング）と共有ユニフォーム
 import * as THREE from 'three';
+const px = (r) => { const t = new THREE.DataTexture(new Uint8Array([r, r, r, 255]), 1, 1); t.needsUpdate = true; return t; };
 export const U = {
   uSunW: { value: new THREE.Vector3(0.3, 0.7, 0.4) },   // 太陽の向き（地面→太陽、ワールド）
   uStat: { value: null },                                 // 建物の影（コース全体を一度だけ焼いた深度）
@@ -8,6 +9,13 @@ export const U = {
   uAirSun: { value: new THREE.Color(1, 0.95, 0.85) },     // 太陽の方向のもや
   uTime: { value: 0 },
   uWet: { value: 0 },                                     // 路面のぬれ具合（雨）
+  uPud: { value: 0 },                                     // 水たまりの量
+  uSnow: { value: 0 },                                    // 積もった雪
+  uNight: { value: 0 },                                   // 0 昼 〜 1 夜
+  uLit: { value: 0 },                                     // 明かりのついている窓の割合（夜）
+  uShop: { value: 1 },                                    // 店の明かり
+  uLampT: { value: px(0) }, uLampR: { value: new THREE.Vector4(0, 0, 0, 0) }, uLampK: { value: 0 }, // 街路灯と店の明かりを焼いた「光の地図」
+  uRetro: { value: 0 },                                   // 標識の反射（自車の前照灯）
   uDim: { value: 1 },                                     // 建物の影の外でも効く、日光の弱まり
 };
 const C = THREE.ShaderChunk;
@@ -36,14 +44,32 @@ float statShadow(vec3 vp, vec3 n) { if (uStatOn < 0.5 || !receiveShadow) return 
   return s * 0.25; }`);
 C.fog_pars_fragment = C.fog_pars_fragment.replace('uniform vec3 uSunW;', '\n#if !defined(STANDARD)\nuniform vec3 uSunW;\n#endif\n');
 rep('lights_fragment_begin', 'getDirectionalLightInfo( directionalLight, directLight );', 'getDirectionalLightInfo( directionalLight, directLight );\n directLight.color *= gSunMul * statShadow(vViewPosition, nonPerturbedNormal);');
+// --- 夜の街の光・積もった雪：標準の材質すべてに効く ---
+rep('lights_pars_begin', 'float gSunMul = 1.0;', `float gSunMul = 1.0; uniform sampler2D uLampT; uniform vec4 uLampR; uniform float uLampK; uniform float uSnow;`);
+rep('lights_physical_fragment', 'material.diffuseColor', `#ifdef SNOWK
+ if(uSnow>.01){vec3 snW=cameraPosition+transpose(mat3(viewMatrix))*(-vViewPosition);float snY=(transpose(mat3(viewMatrix))*nonPerturbedNormal).y;float sn=fract(sin(dot(floor(snW.xz*2.3),vec2(12.9898,78.233)))*43758.5453);float sk=uSnow*SNOWK*smoothstep(.35,.8,snY)*(.86+.14*sn);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.70,.73,.78),sk);roughnessFactor=mix(roughnessFactor,.85,sk);}
+#endif
+ material.diffuseColor`);
+C.lights_fragment_end += `
+#if defined( STANDARD )
+ if(uLampK>.001){vec3 lw=cameraPosition+transpose(mat3(viewMatrix))*(-vViewPosition);vec2 lu=(lw.xz-uLampR.xy)*uLampR.zw;if(lu.x>0.&&lu.y>0.&&lu.x<1.&&lu.y<1.){vec3 lt=texture2D(uLampT,lu).rgb;float ny=(transpose(mat3(viewMatrix))*normal).y;if(!(ny>=-1.01&&ny<=1.01))ny=0.;
+#ifdef CABIN
+  lt*=.18;
+#endif
+  lt*=uLampK*smoothstep(11.5,3.5,lw.y)*(ny>0.?mix(.72,1.,ny):.72*(1.+ny*.8));reflectedLight.indirectDiffuse+=lt*diffuseColor.rgb;}}
+#endif
+`;
 // --- トーンマッピング：AgX を土台に、車載カメラの映像に近い締まり（コントラスト・彩度は控えめ） ---
 rep('tonemapping_pars_fragment', 'vec3 CustomToneMapping( vec3 color ) { return color; }', `vec3 CustomToneMapping( vec3 color ) {
   vec3 c = AgXToneMapping(color * vec3(1.10, 0.985, 0.88)); /* 白の調整：昼の屋外（日陰の青みを抑える） */ c = pow(max(c, 0.0), vec3(1.0 / 2.2));
   c = mix(c, c * c * (3.0 - 2.0 * c), 0.85); float l = dot(c, vec3(0.2126, 0.7152, 0.0722)); c = mix(vec3(l), c, 1.26);
   return pow(clamp(c, 0.0, 1.0), vec3(2.2)); }`);
+// 雪の積もりやすさ（1：歩道・屋根・植え込み、小さい値：車が通って溶けかけた車道・区画線）
+const SNOWK = { walk: '1.0', plaza: '1.0', conc: '0.95', soil: '1.0', grass: '1.0', leaf: '0.75', curb: '0.9', gutter: '0.8', road: '0.30', mark: '0.12', tactile: '0.35', facade0: '1.0', facade1: '1.0', facade0p: '1.0', facade1p: '1.0', metal: '0.7', def: '0.7', paintd: '0.9', stone: '0.9', hood: '0.8' };
 // 材質に共有ユニフォームを渡す（材質ごとの差し替えは extra で）
 export function fx(mat, extra, key = '') {
   mat.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, U); if (extra) extra(sh); };
+  if (key === 'plastic' || key === 'trim' || key === 'strap' || key === 'meter') mat.defines = Object.assign(mat.defines || {}, { CABIN: '' }); const sk = SNOWK[key]; if (sk) mat.defines = Object.assign(mat.defines || {}, { SNOWK: sk });
   mat.customProgramCacheKey = () => 'real:' + key + (extra ? '+' : '');
   return mat;
 }

@@ -1,0 +1,63 @@
+{
+ "id": "ginza",
+ "name": "銀座",
+ "lead": "銀座の、約1.2km四方の地域です。",
+ "center": [
+  139.765,
+  35.6715
+ ],
+ "zone": [
+  -600,
+  -600,
+  600,
+  600
+ ],
+ "crs": "EPSG:6697（緯度経度）→ center からの局所座標（m。x東・z南）",
+ "tile": 250,
+ "roads": {
+  "source": "auto",
+  "osmFile": "regions/osm/ginza.json",
+  "minWidth": 7.5,
+  "minStub": 45
+ },
+ "plateau": {
+  "dataset": "plateau-13102-chuo-ku-2025",
+  "url": "https://assets.cms.plateau.reearth.io/assets/42/16c58f-1b9f-459d-976b-1f47fcdbbea7/13102_chuo-ku_pref_2025_citygml_1_op.zip",
+  "local": ""
+ },
+ "terrain": {
+  "use": true,
+  "source": "PLATEAU dem（TIN）"
+ },
+ "buildings": {
+  "source": "PLATEAU bldg",
+  "lod": 2,
+  "photo": true,
+  "texel": 0.25,
+  "atlas": 2048
+ },
+ "roadCorrections": {
+  "note": "area・exclude・fill・set で直す（docs/real/11_地域の追加.md）"
+ },
+ "regulations": {
+  "note": "すべて推定。確認できたものを出典つきで足す",
+  "defaultLimit": {
+   "ART": 50,
+   "COL": 40
+  },
+  "signals": [],
+  "limits": []
+ },
+ "courses": [],
+ "sources": [
+  {
+   "name": "plateau-13102-chuo-ku-2025",
+   "credit": "「3D都市モデル（Project PLATEAU）中央区」（国土交通省・中央区）を加工して作成",
+   "url": "https://www.geospatial.jp/ckan/dataset/plateau-13102-chuo-ku-2025",
+   "license": "PLATEAU サイトポリシー"
+  }
+ ],
+ "notes": [
+  "車線数・信号・標識・制限速度は、道路の幅などから決めた推定です"
+ ]
+}

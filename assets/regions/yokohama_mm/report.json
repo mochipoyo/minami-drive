@@ -1,0 +1,31 @@
+{
+ "roads": 49,
+ "nodes": 26,
+ "signals": 24,
+ "length_m": 8173,
+ "portals": 10,
+ "connected": true,
+ "errors": [],
+ "warnings": [],
+ "terrain": {
+  "use": true,
+  "samples": 432,
+  "min": -6.54,
+  "p5": 2.9,
+  "median": 3.54,
+  "p95": 6.52,
+  "max": 8.64,
+  "grade_p95_percent": 2.6,
+  "flat_ok": true
+ },
+ "tile": 250,
+ "tiles": 28,
+ "buildings": 359,
+ "photo_buildings": 351,
+ "bytes": {
+  "region.json": 36294,
+  "json": 69357,
+  "glb": 18504416
+ },
+ "roadSource": "plateau"
+}

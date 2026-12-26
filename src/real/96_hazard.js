@@ -2,7 +2,7 @@
 // 公平さ：相手が動き出すのは「制限速度以内で走っていて、気づいてから 1.2 秒でブレーキを踏めば手前で止まれる距離」が残っているときだけ。残っていなければ出てこない
 const HZ={seed:0,rng:Math.random,cur:[],log:[],react:1.2};
 const hr=()=>HZ.rng();const hpick=(a)=>a[Math.floor(hr()*a.length)%a.length];const hrange=(a,b)=>a+(b-a)*hr();
-const hzDec=()=>wetRoad()?3.6:5.5;// 見込む減速度（m/s²）。タイヤが出せる力の7割ほど
+const hzDec=()=>ENV.wx==='snow'?2.0:ENV.wx==='rain2'?3.2:wetRoad()?3.6:5.5;// 見込む減速度（m/s²）。タイヤが出せる力の7割ほど
 const hzNeed=(v)=>v*HZ.react+v*v/(2*hzDec())+1.5;
 const hzV=()=>Math.min(Math.max(0,PLAYER.v),J.limit.v/KMH);// 制限速度をこえている分は見込まない
 // 見えた（動き出した）瞬間の記録：公平さの確認と、反応の評価に使う
@@ -80,7 +80,7 @@ const nodeCtx=(x,z,leg)=>({n:sjNodeAt(x,z),leg});
 const sig0=new Map();
 loadMap=((f)=>function(id){f(id);if(NET.map&&NET.map.id==='real'){if(!sig0.size)for(const[k,s]of SIGS)sig0.set(k,[s.i,s.t]);}})(loadMap);
 startStage=((f)=>function(i){const ext=window.__seed;const sd=ext!==undefined?ext:(REAL.nextSeed||1+Math.floor(Math.random()*9999));REAL.nextSeed=null;REAL.seed=sd;HZ.seed=sd;HZ.rng=rng(sd*7919+17);HZ.cur=[];HZ.log=[];for(const[k,q]of sig0){const s=SIGS.get(k);if(s){s.i=q[0];s.t=q[1];s.hold=0;}}
-  const s=STAGES[i],d=realDens(),T=s.traffic0||(s.traffic0=s.traffic||MAPS.real.traffic);s.traffic=Object.assign({},T,{n:s.fixTraffic?T.n:Math.round((T.n||0)*d[2])});if(s.envSel!==false){const e=REAL.env||'day';s.env=e;s.envLabel=(REAL_ENV.find(q=>q[0]===e)||REAL_ENV[0])[1];}
+  const s=STAGES[i],d=realDens(),T=s.traffic0||(s.traffic0=s.traffic||MAPS.real.traffic);s.traffic=Object.assign({},T,{n:s.fixTraffic?T.n:Math.round((T.n||0)*d[2])});if(s.envSel!==false){const e=REAL.env||'day';s.env=e;s.envLabel=envName(e);}
   TRAFFIC.recT=0;window.__seed=sd;try{f(i);}finally{if(ext===undefined)delete window.__seed;else window.__seed=ext;}REV.start();})(startStage);
 // ---- 教習 ----
 const drillEnd=(dist=22)=>{const e=HZ.cur[0];if(!e||STAGE.over)return;if(e.state!=='done'){if(PLAYER.odo>280||STAGE.time>150){STAGE.lessonHint=null;finishStage({off:true});}return;}/* 道を外れた・止まったまま：そこで終わる */if(e.o0===undefined){e.o0=PLAYER.odo;e.t0=STAGE.time;}if((PLAYER.odo-e.o0>dist&&!J.N)||STAGE.time-e.t0>16)finishStage({});};
@@ -117,4 +117,4 @@ STAGES.push({id:'r3',cat:'real',map:'real',name:'運転操作の練習（架空�
 // 交差点の先の渋滞・見通しの悪い交差点では、停止線の手前で待つ
 function autoHold(){const A=J.A;if(!A||J.N)return null;for(const e of HZ.cur){if(e.state==='done')continue;if(e.k==='jamAhead'&&e.ph===1&&A.dLine<45)return Math.max(0,A.dLine-1.2);if(e.k==='blindX'&&e.rv)return Math.max(0,A.dEdge-0.8);}
   if(AUTO.pbSet&&PLAYER.pbrake){act('pb',true);AUTO.pbSet=false;}return null;}
-function autoTune(){const a=AUTO.agent;STAGE.autoStop=autoHold;if(!a){return;}const w=a.next&&!a.next.conn&&a.next.need&&a.lane&&!a.lc&&!a.next.need.includes(a.lane);AUTO.maxKmh=w?24:0;}
+function autoTune(){const a=AUTO.agent;STAGE.autoStop=autoHold;if(!a){return;}const w=a.next&&!a.next.conn&&a.next.need&&a.lane&&!a.lc&&!a.next.need.includes(a.lane);const lim=ENV.wx==='snow'?28:ENV.wx==='rain2'?38:0;/* 雪・大雨では速度を抑える */AUTO.maxKmh=w?24:lim;}

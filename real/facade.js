@@ -3,9 +3,9 @@
 // 推定・演出：外壁の色・材質・窓の幅・汚れ・1階の店構え。建物ごとの割り当ては styleOf と NAMED（docs/real/07）。外観画像（PLATEAU LOD2）があれば real/plateau.js が差し替える
 import * as THREE from 'three';
 import { fx, varyings, GLSL_NOISE, rng } from '#shared';
-const FS = `flat varying vec4 vB; flat varying vec2 vE; flat varying vec3 vWN; flat varying vec3 vCol; uniform float uDetail;
+const FS = `flat varying vec4 vB; flat varying vec2 vE; flat varying vec3 vWN; flat varying vec3 vCol; uniform float uDetail; uniform float uNight; uniform float uLit; uniform float uShop;
 ${GLSL_NOISE}
-float gWin=0.; float gSky=0.; float sasr=0.; vec3 gF0=vec3(.04);
+float gWin=0.; float gSky=0.; float nBl=0.; vec3 nWm=vec3(0.); float sasr=0.; vec3 gF0=vec3(.04);
 // 周期 P の帯 [a,b] を幅 w で平均した値（遠くでもちらつかない）
 float band(float x,float a,float b,float P,float w){w=max(w,1e-4);float l=x-w*.5,r=x+w*.5;float c=b-a;return clamp(((floor(r/P)-floor(l/P))*c+clamp(mod(r,P)-a,0.,c)-clamp(mod(l,P)-a,0.,c))/w,0.,1.);}
 float inr(vec2 q,vec4 R,vec2 s){vec2 a=smoothstep(R.xy-s,R.xy+s,q)*(1.-smoothstep(R.zw-s,R.zw+s,q));return a.x*a.y;}
@@ -67,14 +67,16 @@ const MAPF = `#include <map_fragment>
       float fm=1.-(1.-band(g.x-R.x,0.,.05,max(1.,(R.z-R.x)/max(1.,floor((R.z-R.x)/1.5+.5))),fw.x))*(1.-band(g.y,2.5,2.57,1e3,fw.y));inside*=.8+.4*step(.5,h21(floor(vec2(u*.7+vt.x*2.,1.))));sasr=fm;if(vE.y>.5){float sh=step(.55,fract(g.y*1.6))*step(.25,h21(floor(vec2((u+vt.x*2.)*5.,g.y*1.6))+id));inside=inside*1.5+vec3(.32,.30,.26)*(.4+.6*sh*h21(floor(vec2((u+vt.x*2.)*9.,g.y*8.))+3.));}}
     float rb=h21(id*1.7+sd*3.);float down=lob>.5?0.:step(.46,wd)*mix(.12,1.,rb*rb);float edge=R.w-(R.w-R.y)*down;bl=smoothstep(edge-.02-fw.y,edge+.02+fw.y,g.y)*.88;if(max(fw.x,fw.y)>.6)bl=mix(bl,.27,.6);
     bc=mix(vec3(.50,.50,.47),vec3(.60,.59,.55),rb)*(.86+.14*step(.5,fract(g.y*9.))*near);}
+  if(uNight>0.&&glass>0.){vec2 rd2=vec2(floor(id.x/(cur>.5||st==2?3.:1.)),id.y)+floor(sd*50.);float aw=smoothstep(.45,1.3,max(fw.x/bw,fw.y/fh));float pl=lob>.5?.25+.75*uShop:clamp(uLit*(.35+1.3*h21(vec2(id.y,sd))),0.,1.);float lt=mix(step(h21(rd2*1.31+sd*7.),pl),pl,aw);vec3 wm=st==4||st==7?vec3(1.12,.86,.56):mix(vec3(1.,.96,.88),vec3(1.05,.90,.70),step(.7,h21(rd2+5.)));
+    if(st!=6){inside=mix(inside,(inside*.12+.019)*wm*lt*(.45+1.1*h21(rd2*2.7+1.))*(lob>.5?1.9:1.),uNight);nBl=bl*lt*uNight*(lob>.5?0.:1.);nWm=wm;}}
   diffuseColor.rgb=mix(pc,mix(vec3(.010),bc*tint*.42,bl),glass*(1.-side));
   if(side>0.)diffuseColor.rgb=mix(diffuseColor.rgb,pc*.8,side*glass);
   if(lob>.5&&vE.y>.5&&st!=6){ // 店構え：看板の帯（文字なし）・シャッター・壁と扉
-    float fa=step(R.w+.12,v)*step(v,gh-.12)*step(.12,q.x)*step(q.x,bw-.12);float hh=h21(id+sd*5.);vec3 fc=hh<.3?vec3(.50,.47,.40):hh<.5?vec3(.045,.07,.12):hh<.66?vec3(.17,.03,.025):hh<.82?vec3(.03,.10,.065):vec3(.07,.065,.06);if(shut<1.5&&vE.y<1.5){diffuseColor.rgb=mix(diffuseColor.rgb,fc*(.85+.2*d1),fa);gRough=.5;}
+    float fa=step(R.w+.12,v)*step(v,gh-.12)*step(.12,q.x)*step(q.x,bw-.12);float hh=h21(id+sd*5.);vec3 fc=hh<.3?vec3(.50,.47,.40):hh<.5?vec3(.045,.07,.12):hh<.66?vec3(.17,.03,.025):hh<.82?vec3(.03,.10,.065):vec3(.07,.065,.06);if(shut<1.5&&vE.y<1.5){diffuseColor.rgb=mix(diffuseColor.rgb,fc*(.85+.2*d1),fa);gRough=.5;totalEmissiveRadiance+=(fc*.5+.03)*fa*uNight*.30*step(hh,.2+.8*uShop);}
     if(shut>.5&&glass>0.){if(shut<1.5){float lo=band(v,.0,.055,.075,fw.y);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.33,.335,.33)*(.55+.5*lo)*(.8+.3*d1),glass);}else{float dr=step(abs(q.x-bw*.5),.48)*step(v,2.12);vec3 dc=vec3(.10,.105,.11)*(.8+.4*step(.03,abs(abs(q.x-bw*.5)-.44)));diffuseColor.rgb=mix(diffuseColor.rgb,mix(pc,dc,dr),glass);}glass=0.;side=0.;bl=1.;}}
   if(mech>.5&&lob<.5&&y<nf*fh){float lo=band(v,.0,.11,.2,fw.y);diffuseColor.rgb=col*mix(.25,.6,lo);glass=0.;side=0.;gRough=.6;}
   if(sasr>0.&&glass>0.){diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.10,.10,.105),sasr*glass*(1.-side));glass*=1.-sasr;}
-  gWin=glass*(1.-side);totalEmissiveRadiance+=inside*tint*(1.-bl)*gWin*.8;gSunMul=mix(1.,mix(1.,sun,.96),gWin);
+  gWin=glass*(1.-side);totalEmissiveRadiance+=inside*tint*(1.-bl)*gWin*.8+nWm*nBl*gWin*.026;gSunMul=mix(1.,mix(1.,sun,.96),gWin);
   gRough=mix(pr,.035,gWin);gMetal=(st==0||st==2)?.0:.0;
   // ガラス1枚ごとのわずかな傾きと波打ち
   vec2 wob=(h22(id+sd*9.)-.5)*.011+(vec2(vn(vec2(u,v)*.9+id*3.),vn(vec2(u,v)*.9+id*5.+9.))-.5)*.010;gN=normalize(N+(T*wob.x+vec3(0.,1.,0.)*wob.y)*gWin);
@@ -84,7 +86,7 @@ const MAPF = `#include <map_fragment>
 const PHF = `
 { vec3 ph=phCol(texture2D(tP,vUP).rgb); float H=vB.y,cut=H>45.?10.4:H>9.?4.2:0.; float k=vWN.y>.5?1.:smoothstep(cut-.03,cut+.03,vRU.y); float wall=1.-smoothstep(.3,.6,abs(vWN.y)); float gl=wall*(1.-smoothstep(.05,.19,dot(ph,vec3(.3,.6,.1)))); float d=length(vWP-cameraPosition),nk=exp(-d*.018); ph*=1.+nk*.26*(vn(vRU*13.)+vn(vRU*41.)-1.);
   float bnd=(1.-step(.5,vWN.y))*step(.1,cut)*(1.-smoothstep(.28,.32,abs(vRU.y-cut-.1))); ph=mix(ph,ph*.6+.10,bnd*.6);
-  diffuseColor.rgb=mix(diffuseColor.rgb,ph,k); totalEmissiveRadiance*=1.-k; gWin*=1.-k; gSky=max(gSky*(1.-k),gl*k*.55); gRough=mix(gRough,mix(.78,.14,gl),k); gSunMul=mix(gSunMul,1.,k); gN=normalize(mix(gN,vWN,k)); }`;
+  diffuseColor.rgb=mix(diffuseColor.rgb,ph,k); totalEmissiveRadiance*=1.-k; if(uNight>0.){vec2 cq=floor(vRU/vec2(3.1,3.9));float pl=clamp(uLit*(.35+1.3*h21(vec2(cq.y,vB.x))),0.,1.),aw=smoothstep(.4,1.2,max(fwidth(vRU.x)/3.1,fwidth(vRU.y)/3.9));totalEmissiveRadiance+=mix(vec3(1.,.95,.86),vec3(1.05,.88,.66),step(.7,h21(cq+3.)))*mix(step(h21(cq*1.7+vB.x),pl),pl,aw)*(1.-smoothstep(.10,.26,dot(ph,vec3(.3,.6,.1))))*wall*k*uNight*.024*(.45+1.1*h21(cq*2.3+7.));} gWin*=1.-k; gSky=max(gSky*(1.-k),gl*k*.55); gRough=mix(gRough,mix(.78,.14,gl),k); gSunMul=mix(gSunMul,1.,k); gN=normalize(mix(gN,vWN,k)); }`;
 const PH = `uniform sampler2D tP; varying vec2 vUP; float gGl=0.;
 vec3 phCol(vec3 c){float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,.74)*vec3(1.09,1.0,.915);return pow(max(c,0.),vec3(.84))*1.20+.006;}
 `;
@@ -106,7 +108,7 @@ export function facadeMaterial(detail = 1, photo = null) {
       .replace('#include <lights_fragment_maps>', `#include <lights_fragment_maps>
         if(gSky>.01){vec3 rw=transpose(mat3(viewMatrix))*reflect(-geometryViewDir,normal);vec2 hd=normalize(rw.xz+1e-5);float el=rw.y/max(length(rw.xz),.05);
           vec3 q=vWP+rw*70./max(length(rw.xz),.35);vec2 c=floor(q.xz/34.);float hb=h21(c+3.)*h21(c+11.)*150.+18.;float ed=fwidth(q.y)+.5;float oc=smoothstep(hb+ed,hb-ed,q.y);
-          float al=dot(q.xz,vec2(hd.y,-hd.x));float w=band(al,.6,2.6,3.2,fwidth(al)+.1)*band(q.y,1.,3.,3.9,fwidth(q.y)+.1);float li=.055+.36*max(0.,dot(hd,-normalize(uSunW.xz)))*uSunW.y*step(.35,h21(c+21.));vec3 bc=mix(vec3(.9,.88,.84),vec3(.62,.66,.70),h21(c+5.))*li;bc=mix(bc,vec3(.045,.06,.075),w*.88);{float tr=vn(vec2(al*.35,q.y*.4))*9.+2.;bc=mix(vec3(.022,.032,.014)*(1.+vn(vec2(al,q.y)*2.)*1.5),bc,smoothstep(tr-1.2,tr+1.2,q.y));bc=mix(vec3(.10,.10,.098),bc,smoothstep(.0,.6,q.y));}
+          float al=dot(q.xz,vec2(hd.y,-hd.x));float w=band(al,.6,2.6,3.2,fwidth(al)+.1)*band(q.y,1.,3.,3.9,fwidth(q.y)+.1);float li=.055+.36*max(0.,dot(hd,-normalize(uSunW.xz)))*max(uSunW.y,0.)*step(.35,h21(c+21.));li*=1.-.93*uNight;vec3 bc=mix(vec3(.9,.88,.84),vec3(.62,.66,.70),h21(c+5.))*li;bc=mix(bc,vec3(.045,.06,.075),w*.88);{float tr=vn(vec2(al*.35,q.y*.4))*9.+2.;bc=mix(vec3(.022,.032,.014)*(1.+vn(vec2(al,q.y)*2.)*1.5),bc,smoothstep(tr-1.2,tr+1.2,q.y));bc=mix(vec3(.10,.10,.098),bc,smoothstep(.0,.6,q.y));}
           radiance=mix(radiance,bc,oc*gSky*.92);}`);
   }, 'facade' + detail + (photo ? 'p' : ''));
 }
@@ -131,10 +133,11 @@ const groundOf = (k, h) => k === 'misc' || k === 'shop' ? 1 : k === 'apt' ? 2 : 
 // 大屋根（高さ約25m・推定）と、延べ床面積から逆算した大きさの三角形の塔（一辺約78m・推定）に分ける
 function splitTri(b) { const P = b.p; let a = 0, x = 0, z = 0; for (let i = 0; i < P.length; i++) { const p = P[i], q = P[(i + 1) % P.length], c = p[0] * q[1] - q[0] * p[1]; a += c; x += (p[0] + q[0]) * c; z += (p[1] + q[1]) * c; } x /= 3 * a; z /= 3 * a; const e = P.map((p, i) => [Math.hypot(P[(i + 1) % P.length][0] - p[0], P[(i + 1) % P.length][1] - p[1]), i]).sort((m, n) => n[0] - m[0])[0][1], q = P[(e + 1) % P.length], t = Math.atan2(q[1] - P[e][1], q[0] - P[e][0]); const T = [], R = 43; for (let i = 0; i < 3; i++) for (const s of [-0.13, 0.13]) { const g = t + Math.PI / 2 + i * Math.PI * 2 / 3 + s; T.push([x + Math.cos(g) * R, z + Math.sin(g) * R]); } return [Object.assign({}, b, { h: 25, st: 2, roof: 1 }), Object.assign({}, b, { p: T })]; }
 // 建物を 260m 角のまとまりごとに1つの形にする
-export function buildBuildings(data, scene, matNear, matFar, focus, skip) {
-  const cells = new Map(); const S = 260; let count = 0, tris = 0; const r = rng(20), list = [], kinds = {}; const L0 = [];
-  data.buildings.forEach((b, i) => { if (b.p.length < 3) return; const ph = !!(skip && skip.has(i)); let cx = 0, cz = 0; for (const p of b.p) { cx += p[0]; cz += p[1]; } cx /= b.p.length; cz /= b.p.length; const n = NAMED.find(n => b.h > n.h && Math.hypot(n.x - cx, n.z - cz) < n.r); if (n && n.tri) { const [lo, hi] = splitTri(b); L0.push([lo, { st: 0, c: 0x9aa3a8 }, ph], [hi, n, ph]); } else L0.push([b, n, ph]); });
-  for (const [b, named, ph] of L0) { let P = b.p; const h = Math.max(2.6, b.h); let area = 0; for (let i = 0; i < P.length; i++) { const a = P[i], c = P[(i + 1) % P.length]; area += a[0] * c[1] - c[0] * a[1]; } if (area > 0) P = P.slice().reverse(); area = Math.abs(area) / 2;
+export function buildBuildings(data, scene, matNear, matFar, focus, skip) { // b.sd（建物ごとの番号）があれば、どの順で作っても同じ見た目になる（タイル用）
+  const rAll = rng(20); let r = rAll;
+  const cells = new Map(); const S = 260; let count = 0, tris = 0; const list = [], kinds = {}; const L0 = [];
+  data.buildings.forEach((b, i) => { if (b.p.length < 3) return; const ph = !!(skip && skip.has(i)); let cx = 0, cz = 0; for (const p of b.p) { cx += p[0]; cz += p[1]; } cx /= b.p.length; cz /= b.p.length; const n = b.sd === undefined && NAMED.find(n => b.h > n.h && Math.hypot(n.x - cx, n.z - cz) < n.r); if (n && n.tri) { const [lo, hi] = splitTri(b); L0.push([lo, { st: 0, c: 0x9aa3a8 }, ph], [hi, n, ph]); } else L0.push([b, n || undefined, ph]); });
+  for (const [b, named, ph] of L0) { let P = b.p; const h = Math.max(2.6, b.h); let area = 0; for (let i = 0; i < P.length; i++) { const a = P[i], c = P[(i + 1) % P.length]; area += a[0] * c[1] - c[0] * a[1]; } if (area > 0) P = P.slice().reverse(); area = b.area || Math.abs(area) / 2; r = b.sd === undefined ? rAll : rng(b.sd * 7919 + 3);
     let cx = 0, cz = 0; for (const p of P) { cx += p[0]; cz += p[1]; } cx /= P.length; cz /= P.length; const key = Math.floor(cx / S) + ',' + Math.floor(cz / S); let g = cells.get(key); if (!g && !ph) cells.set(key, g = { p: [], n: [], u: [], b: [], c: [], e: [], cx: (Math.floor(cx / S) + 0.5) * S, cz: (Math.floor(cz / S) + 0.5) * S });
     let [st, col] = styleOf({ h, u: b.u, area }, r); const seed = r() * 97; if (named) { st = named.st; col = SRGB(named.c); } count++;
     // 階数（PLATEAU の属性）。1階あたり 2.5〜6m に収まらない値（棟続きの低層部など）は使わない

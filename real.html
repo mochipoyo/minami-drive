@@ -393,8 +393,10 @@ body.touch #realStats button{pointer-events:auto}
 #rpBar .rpT span{display:block;font-size:12.5px;color:#c9d2ce;font-variant-numeric:tabular-nums}#rpBar input{width:100%;margin:8px 0}#rpBar .rpB{display:flex;gap:6px;flex-wrap:wrap}
 #rpBar button{font:700 13px var(--f-ui);background:#2c363d;color:#fff;border:0;border-radius:8px;min-height:40px;padding:0 12px}#rpBar button[aria-pressed=true]{background:#fff;color:#111}
 body.touch.wp #ctrlBar{grid-template-columns:repeat(6,minmax(0,1fr))}
+/* 計測の表示：上のボタン（視点・音・一時停止）と案内に重ねない */
+@media (orientation:portrait) and (max-width:620px){body.touch #realStats{top:calc(252px + env(safe-area-inset-top,0px));font-size:9px}}
 </style>
-<script type="importmap">{"imports":{"three":"./assets/lib/three-r187/three.min.js","#actors":"./real/actors.js?v=2d1b18f8","#city":"./real/city.js?v=7a58b67f","#cockpit_live":"./real/cockpit_live.js?v=438b5c5c","#details":"./real/details.js?v=fe7fc7df","#facade":"./real/facade.js?v=9c343a5e","#main":"./real/main.js?v=cecb6971","#plateau":"./real/plateau.js?v=89fae7aa","#shared":"./real/shared.js?v=c9b7d953","#sky":"./real/sky.js?v=179bd5dc","#textures":"./real/textures.js?v=92ee0810"}}</script>
+<script type="importmap">{"imports":{"three":"./assets/lib/three-r187/three.min.js","ktx2":"./assets/lib/three-r187/ktx2.min.js","#actors":"./real/actors.js?v=4c2916e2","#city":"./real/city.js?v=7725b52d","#cockpit_live":"./real/cockpit_live.js?v=f488e078","#details":"./real/details.js?v=fe7fc7df","#facade":"./real/facade.js?v=33304660","#main":"./real/main.js?v=0166a87a","#night":"./real/night.js?v=3d8b0a8d","#plateau":"./real/plateau.js?v=6317c832","#shared":"./real/shared.js?v=6d4a2c4a","#sky":"./real/sky.js?v=bac900e6","#stream":"./real/stream.js?v=4a89e871","#textures":"./real/textures.js?v=92ee0810","#weather":"./real/weather.js?v=cfc4fa4f"}}</script>
 </head>
 <body class="real">
 <canvas id="gl" aria-label="運転画面"></canvas>
@@ -455,6 +457,7 @@ body.touch.wp #ctrlBar{grid-template-columns:repeat(6,minmax(0,1fr))}
 <script>window.THREE||document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>')</script>
 <script type="module">delete window.__THREE__;/* 古い three.js と並べて使うので、二重読み込みの警告を消す */import("#main").then(m=>{window.REALGFX=m;window.dispatchEvent(new Event("realgfx"));}).catch(e=>{window.REALGFX={error:String(e&&e.message||e)};window.dispatchEvent(new Event("realgfx"));});</script>
 <script>window.REAL_PLATEAU=true;/* 変換した PLATEAU の建物があるときだけ読む */</script>
+<script>window.REAL_REGIONS=[{"id":"yokohama_mm","name":"横浜みなとみらい","lead":"横浜市の、みなとみらい中央地区と周辺。広い道路が格子状に並ぶ、約1km四方の地域です。","courses":2}];/* tools/region/ で作った地域 */</script>
 <script>
 (function(){
 // ===== 00_boot.js : 起動の確認と、起動・実行中の問題の表示 =====
@@ -6270,20 +6273,20 @@ function realQuality(){const u=new URLSearchParams(location.search).get('q');let
 function boot(data){const msg=(t)=>{$('loadMsg').textContent=t;};
   if(typeof THREE==='undefined'){bootFail('three');return;}
   if(!webglOK()){bootFail('webgl');return;}
-  msg('西新宿の地図を読み込んでいます…');
+  msg((RG.id?window.REAL_REGIONS.find(r=>r.id===RG.id).name:'西新宿')+'の地図を読み込んでいます…');
   const fail=(t)=>{const e=$('loadMsg');e.className='bootErr';e.innerHTML='<b>西新宿 REAL を始められませんでした</b><p></p><p><a href="index.html">もとのゲームへもどる</a></p>';e.querySelector('p').textContent=t;};
   const gfx=new Promise(r=>{if(window.REALGFX)r();else window.addEventListener('realgfx',()=>r(),{once:true});});
   const map=new Promise(r=>{if(shinjukuEnsure(ok=>r(ok)))r(true);});
-  const plat=gfx.then(()=>window.REALGFX.loadManifest?window.REALGFX.loadManifest():null).then(m=>{REAL.plateau=m;});
+  const plat=gfx.then(()=>window.REALGFX.loadManifest&&!RG.id?window.REALGFX.loadManifest():null).then(m=>{REAL.plateau=m;});
   Promise.all([gfx,map,plat]).then(([,ok])=>{
     if(!ok){fail(location.protocol==='file:'?'ファイルを直接開いた状態では使えません。README の手順でローカルサーバーを起動して開いてください。':'地図データ（assets/maps/shinjuku.json）を読み込めませんでした。通信の状態を確かめて、再読み込みしてください。');return;}
-    if(window.REALGFX.error){fail('新しい描画を読み込めませんでした（'+window.REALGFX.error+'）。ブラウザを新しい版にしてお試しください。');return;}
+    if(RG.id)regionReady();if(window.REALGFX.error){fail('新しい描画を読み込めませんでした（'+window.REALGFX.error+'）。ブラウザを新しい版にしてお試しください。');return;}
     msg('街並みを作っています…');setTimeout(()=>{bootLegacy(data);if(!$('loadMsg').classList.contains('bootErr'))realReady();},30);});}
 // 既存の boot の最後（showMenu など）が済んだあと
 function realReady(){
   try{const q=realQuality();const t0=performance.now();
     REAL.gfx=window.REALGFX.create({canvas:$('gl'),quality:q,legacy:{THREE,scene:()=>scene,camera:()=>camera,MAT,skip:()=>[skyMesh,rainMesh,cockpit],player:()=>PLAYER,VEH,SIGLAMP,view:()=>viewMode,mirrors:MIR,attrToFloat,lightMats:LIGHTMATS},
-      map:{data:Object.assign({},SHINJUKU.data,{buildings:SHINJUKU.data.buildings.concat(PR.houses)}),trees:REAL.trees,shrubs:REAL.shrubs,lamps:REAL.lamps,deck:REAL.deck,zone:REAL_ZONE,road:realRoadDist,plain:REAL.mart?[REAL.mart]:[],boards:{canvas:boardCanvas(),uv:BOARD.uv},plateau:REAL.plateau},mirrorEls:{rear:$('mirRear'),L:$('mirL'),R:$('mirR'),cam:$('rearCam')},mini:$('mini')});
+      map:{data:Object.assign({},SHINJUKU.data,{buildings:SHINJUKU.data.buildings.concat(PR.houses)}),trees:REAL.trees,shrubs:REAL.shrubs,lamps:REAL.lamps,deck:REAL.deck,zone:REAL_ZONE,road:realRoadDist,plain:REAL.mart?[REAL.mart]:[],boards:{canvas:boardCanvas(),uv:BOARD.uv},plateau:REAL.plateau,region:RG.id?{base:RG.base,data:RG.data}:null},mirrorEls:{rear:$('mirRear'),L:$('mirL'),R:$('mirR'),cam:$('rearCam')},mini:$('mini')});
     REAL.loadMs=performance.now()-t0;if(REAL.plateau){const m=$('loadMsg'),end=()=>{m.hidden=true;};m.hidden=false;m.textContent='実在の建物を読み込んでいます…（約40MB）';REAL.gfx.city.ready.then(end,end);setTimeout(end,30000);}ENV.q=q==='ultra'?'high':q;resizeView();realParams();
     window.__real={REAL,gfx:REAL.gfx,cams:REAL_CAMS,fixedCam:realFixedCam,compare:realCompare,stats:()=>REAL.gfx.stats()};}
   catch(e){console.error(e);$('ov').hidden=true;const m=$('loadMsg');m.hidden=false;m.className='bootErr';m.innerHTML='<b>描画の準備に失敗しました</b><p></p><p><a href="index.html">もとのゲームへもどる</a></p>';m.querySelector('p').textContent=String(e&&e.message||e);}}
@@ -6304,7 +6307,7 @@ function renderAll(showMirrors){if(!REAL.gfx)return;const list=[];const camOn=MI
   else if(viewMode==='cockpit'&&Math.abs(PLAYER.lookYaw)<1.2)camera.rotation.x+=0.045;// 前方の見える範囲を少し広げる（見た目だけ）
   REAL.gfx.render({mirrors:list,update:upd,cockpit:STAGE.running&&viewMode==='cockpit',player:STAGE.running&&viewMode!=='cockpit'});}
 // メニューの背景：コースの中をゆっくり進む視点
-function realMenuCam(){const t=performance.now()/1000;const a=realPose('東通り',-520,-150+((t*3)%250),'S');if(!a)return;camera.position.set(a.x+3.2,2.4,a.z);camera.rotation.set(0.05,-a.h+Math.sin(t*0.07)*0.12,0);}
+function realMenuCam(){const t=performance.now()/1000;const c=RG.id&&RG.data.courses[0].start;const a=c?sjPoseAlong(c,(t*3)%120):realPose('東通り',-520,-150+((t*3)%250),'S');if(!a)return;camera.position.set(a.x+3.2,2.4,a.z);camera.rotation.set(0.05,-a.h+Math.sin(t*0.07)*0.12,0);}
 
 // ===== src/real/91_map.js : 西新宿 REAL の試験区間（地図・コース） =====
 // 試験区間：北通り → 東通り → ふれあい通り（約600m、信号のある交差点3か所。どれも OpenStreetMap で同じ節点を共有する＝実在の平面交差）。
@@ -6417,7 +6420,7 @@ STAGES.push({id:'r1',cat:'real',map:'real',name:'西新宿 REAL：高層ビル�
   startPose(){return sjStart('北通り',-645,-213,'E');},goalPose(){return sjGoal('ふれあい通り',-556,154,'W');},way:[],
   setup(){sjWay([-551,-228],[-478,140]);const n1=sjNodeAt(-551,-228);if(n1)evOncoming(n1,'W');
     // お手本の自動運転だけ：右折のために車線を移りたいのに隣の車と並んでいるときは、速度を落として後ろに入る
-    STAGE.tick=()=>{const a=AUTO.agent;if(!AUTO.on||!a)return;const w=a.next&&!a.next.conn&&a.next.need&&a.lane&&!a.lc&&!a.next.need.includes(a.lane);AUTO.maxKmh=w?24:0;};}},
+    STAGE.tick=()=>{const a=AUTO.agent;if(!AUTO.on||!a)return;const w=a.next&&!a.next.conn&&a.next.need&&a.lane&&!a.lc&&!a.next.need.includes(a.lane);AUTO.maxKmh=w?24:ENV.wx==='snow'?28:ENV.wx==='rain2'?38:0;};}},
  {id:'r2',cat:'real',map:'real',name:'西新宿 REAL：自由走行',desc:'採点なし。試験区間のまわりを自由に走る',env:'day',envLabel:'昼・晴れ',autoReady:true,scoring:false,intro:'採点なしで、試験区間のまわりを自由に走れます。',points:['違反の解説は表示されますが、点数はつきません','区間の端まで行くと、向きを変えて戻ります'],
   startPose(){return sjStart('北通り',-645,-213,'E');},goalPose(){return null;},way:[]});
 
@@ -6629,29 +6632,57 @@ function coinParking(B){let hit=null;for(const[n,x,z,t]of[['東京都道新宿�
   for(const[u,v,l,a]of[[0,-5.4,9,1],[-4.5,0,10.8,0],[4.5,0,10.8,0]]){const p=at(u,v);for(const y of[0.7,1.25])B.box('metal',p.x,y,p.z,a?0.04:l,0.04,a?l:0.04,0xb9bcbc,b);for(let k=-2;k<=2;k++){const q=a?at(u+k*l/4.2,v):at(u,v+k*l/4.2);B.cyl('metal',q.x,0.75,q.z,0.03,1.2,0xb9bcbc);}}
   const s=at(3.9,4.7);B.cyl('metal',s.x,1.9,s.z,0.06,3.6,0x8b9094);for(const k of[0,Math.PI])boardQuad(B,'park',s.x+fwd(c.h+k).x*0.07,3.3,s.z+fwd(c.h+k).z*0.07,1.0,1.1,c.h+k);const m=at(3.6,3.4);B.box('metal',m.x,0.9,m.z,0.45,1.5,0.4,0xd8dad8,b);put('コインパーキング',c.x,c.z,4);}
 
+// ===== src/real/91e_region.js : 西新宿以外の地域（?region=<id>）。地図は tools/region/ が作る assets/regions/<id>/ =====
+// 道路網（region.json）は、その地域の全部を最初に1回だけ読む。走行の判定はこれだけで決まるので、
+// 建物などのタイルの読み込みが遅れても失敗しても、道路が消えたり車が落ちたりしない（見た目のタイルだけを出し入れする：real/stream.js）
+const RG={id:null,base:'',data:null};
+{let q=new URLSearchParams(location.search).get('region');if(window.REAL_NOQUERY)try{q=sessionStorage.getItem('mdkreal_region');}catch(e){}/* URL を変えられない確認用ページ */if(q&&/^[a-z0-9_]{2,40}$/.test(q)&&(window.REAL_REGIONS||[]).some(r=>r.id===q)){RG.id=q;RG.base='assets/regions/'+q+'/';SHINJUKU.url=RG.base+'region.json';}}
+// 通信に失敗したら、間隔をあけて3回まで取り直す
+const RETRY=(n)=>600*2**n;
+async function fetchRetry(url,kind,o={}){for(let n=0;;n++){try{const r=await fetch(url,o);if(!r.ok)throw Object.assign(new Error('HTTP '+r.status),{fatal:r.status===404});return await r[kind]();}catch(e){if(e.name==='AbortError'||e.fatal||n>=(o.tries||3))throw e;await new Promise(f=>setTimeout(f,RETRY(n)));}}}
+if(RG.id)shinjukuStart=function(){if(SHINJUKU.state!=='idle')return;if(location.protocol==='file:'){SHINJUKU.state='off';SHINJUKU.err='file';shinjukuDone();return;}SHINJUKU.state='loading';
+  fetchRetry(SHINJUKU.url,'json').then(d=>{if(!d||d.version!==1||!d.roads)throw new Error('bad data');SHINJUKU.data=d;SHINJUKU.state='ready';},e=>{SHINJUKU.state='off';SHINJUKU.err=e.message;console.warn('region: off',e.message);}).then(shinjukuDone);};
+// 粗い建物（中心・大きさ・向き・高さ）→ 外形
+const coarsePoly=(c)=>{const[x,z,w,d,a]=c,ux=Math.cos(a),uz=Math.sin(a);return[[-1,-1],[1,-1],[1,1],[-1,1]].map(([i,j])=>[x+ux*i*w-uz*j*d,z+uz*i*w+ux*j*d]);};
+function regionReady(){const D=RG.data=SHINJUKU.data;D.buildings=D.coarse.map((c,i)=>({p:coarsePoly(c),h:c[5],u:'',st:0,sd:i+1,tile:c[6]}));const z=D.zone;Object.assign(REAL_ZONE,{x0:z[0],z0:z[1],x1:z[2],z1:z[3]});
+  Object.assign(MAPS.real,{name:D.name+' REAL',bounds:z.slice(),regionMode:true,pedCap:240,recycleR:320,traffic:{n:26,bikes:3,peds:90,mix:{kei:2,compact:3,sedan:3,van:1.5,suv:1.5,truck:0.8,taxi:2.5,bus:0.8,big:0.3,moto:0.5}}});
+  const cs=D.courses.map(c=>({id:c.id,cat:'real',map:'real',name:c.name,desc:c.desc,env:'day',envLabel:'昼・晴れ',autoReady:true,scoring:c.type==='free'?false:undefined,intro:c.intro,points:c.points||[],startPose:()=>sjStart('',c.start[0],c.start[1],c.start[2]),goalPose:()=>c.goal?sjGoal('',c.goal[0],c.goal[1],c.goal[2]):null,way:[],setup(){busPaxInit();if(c.via)sjWay(...c.via);STAGE.tick=()=>{if(AUTO.on)autoTune();};}}));
+  const keep=STAGES.filter(s=>s.id==='r3');STAGES.length=0;STAGES.push(...cs,...keep);}
+const regionDef=()=>{const D=shinjukuDef(),by={};for(const r of SHINJUKU.data.roads)by[r.id]=r;for(const r of D.roads){const s=by[r.id];if(s&&s.walk!==undefined)r.walk=s.walk>0?[s.walk,s.walk]:[0,0];if(r.name==='')r.name='';}REAL.deck=[];return D;};
+MAPS.real.def=((f)=>function(){return this.regionMode?regionDef():f.call(this);})(MAPS.real.def);
+MAPS.real.build=((f)=>function(B,w){if(!this.regionMode)return f.call(this,B,w);realSegs();buildSignMeshes(B);buildStreetLights(B,{filter:r=>r.type!=='RES'});buildGuardPipes(B,{filter:r=>r.type==='ART'});buildStreetTrees(B,{filter:r=>r.type!=='RES'&&r.walk[0]>3,step:13});realPlaza(B);realRoadDetail(B);realGuideLines(B);})(MAPS.real.build);
+const sjPoseAlong=(c,d)=>{const q=sjPose('',c[0],c[1],c[2]);if(!q)return null;const P=edgePos(q.road,clamp(q.s+q.dir*d,8,q.road.len-8),q.dir,PLAYER.W/2+0.45);return P;};
+// 突き当たりの丁字路では、右折レーンを足すと真ん中の車線の行き先がなくなるので、足さない
+addPatch=((f)=>function(r,o){if(RG.id&&o.kind==='turnR'){const nd=o.dir>0?r.endNode:r.startNode,L=o.dir>0?r.endLeg:r.startLeg;if(nd&&L){const P=r.at(o.dir>0?r.len:0),hi=o.dir>0?P.h:wrapA(P.h+Math.PI);let st=false;for(const M in nd.legs){if(M===L)continue;const e=nd.legs[M],r2=e.road;if(!r2.lanes(e.end==='start'?1:-1).length)continue;const Q=r2.at(e.end==='start'?0:r2.len);if(polyTurn(nd,L,M,hi,e.end==='start'?Q.h:wrapA(Q.h+Math.PI))==='S')st=true;}if(!st)return null;const L2=Math.min(95,Math.round(r.len-40));/* 黄色の線の手前で移れるように、長めにする */if(o.dir>0&&-o.s0<L2)o=Object.assign({},o,{s0:-L2});else if(o.dir<0&&o.s1<L2)o=Object.assign({},o,{s1:L2});}}return f(r,o);})(addPatch);
+// お手本の自動運転：横浜のように交差点の間が100mほどの街では、追い越すと次に曲がる車線へ戻れない。止まっている車をよけるとき以外は、前の車について走る
+tryLaneChange=((f)=>function(v,side,mand){if(RG.id&&v.decideOnly&&!mand&&!(v.obGap<15))return false;return f(v,side,mand);})(tryLaneChange);
+
 // ===== src/real/92_ui.js : 西新宿 REAL の画面（入口・設定・比較・計測） =====
 MENU_CATS.length=0;MENU_CATS.push({k:'real',t:'リアル日本ドライブ',sub:'西新宿'});
 const REAL_QN={auto:'自動',ultra:'最高',high:'高',mid:'中',low:'低'};
 function showMenu(){STAGE.running=false;STAGE.menu=true;$('hud').hidden=true;applyMirrors();$('eew').hidden=true;$('phone').hidden=true;const b=BEST.r1;
-  ov(`<div class="card" role="dialog" aria-label="西新宿 REAL"><header><div><div class="eyebrow">リアル日本ドライブ</div><h1>西新宿 REAL</h1></div><div class="plate">試作版</div></header>
-  <div class="body"><p class="lede">東京・西新宿の高層ビル街、約600mの試験区間です。建物は国土交通省 PLATEAU の実在の形と外観画像、道路の形・車線数は地図データから作っています。1〜2階の店構え・舗装・植栽・標識の位置などは推定です。</p>
-  <h3 class="hh">コースを走る</h3><div class="realEntry">${realBtn('r1')}${realBtn('r5')}${realBtn('r2')}</div>
-  <h3 class="hh">危険な場面を1つずつ練習</h3><div class="realEntry two">${STAGES.filter(s=>s.cat==='haz').map(s=>realBtn(s.id)).join('')}</div>
-  <h3 class="hh">車の動きを練習・画質</h3><div class="realEntry two">${realBtn('r3')}<button id="bCmp"><b>画質の比較</b><span>もとのゲームと見比べる</span></button></div>
+  const D=RG.data,nm=D?D.name:'西新宿';const areas=[{id:'',name:'西新宿'}].concat(window.REAL_REGIONS||[]);
+  ov(`<div class="card" role="dialog" aria-label="${esc(nm)} REAL"><header><div><div class="eyebrow">リアル日本ドライブ</div><h1>${esc(nm)} REAL</h1></div><div class="plate">試作版</div></header>
+  <div class="body"><p class="small">地域</p><div class="envPick" role="group" aria-label="地域">${areas.map(r=>`<button class="tab" data-area="${r.id}" aria-selected="${r.id===(RG.id||'')}"><b>${esc(r.name)}</b></button>`).join('')}</div>
+  <p class="lede">${D?esc(D.lead)+' 建物の形と道路の位置・幅は国土交通省 PLATEAU のデータから作っています。'+esc(D.notes.join('。'))+'。':'東京・西新宿の高層ビル街、約600mの試験区間です。建物は国土交通省 PLATEAU の実在の形と外観画像、道路の形・車線数は地図データから作っています。1〜2階の店構え・舗装・植栽・標識の位置などは推定です。'}</p>
+  <h3 class="hh">コースを走る</h3><div class="realEntry">${(D?D.courses.map(c=>c.id):['r1','r5','r2']).map(realBtn).join('')}</div>
+  ${D?'':`<h3 class="hh">危険な場面を1つずつ練習</h3><div class="realEntry two">${STAGES.filter(s=>s.cat==='haz').map(s=>realBtn(s.id)).join('')}</div>`}
+  <h3 class="hh">車の動きを練習${D?'':'・画質'}</h3><div class="realEntry two">${realBtn('r3')}${D?'':'<button id="bCmp"><b>画質の比較</b><span>もとのゲームと見比べる</span></button>'}</div>
   <div class="btnRow"><button class="ghost" id="bSet">設定（画質：${REAL_QN[REAL.q]}）</button><button class="ghost" id="bRules">ルールと判定</button><button class="ghost" id="bHelp">操作方法</button><button class="ghost" id="bAbout">出典・注意</button><a class="ghost" style="text-decoration:none;color:inherit" href="index.html">もとのゲームへもどる</a></div>
   <p class="small">評価はゲーム独自です。運転免許の技能試験の採点基準とは別のものです。記録はもとのゲームとは別に保存されます。</p></div></div>`);
-  document.querySelectorAll('.realEntry [data-i]').forEach(e=>e.onclick=()=>showIntro(+e.dataset.i));$('bCmp').onclick=()=>realCompare(true);$('bSet').onclick=()=>showSettings(showMenu);$('bHelp').onclick=()=>showHelp(showMenu);$('bAbout').onclick=showAbout;$('bRules').onclick=()=>showRules(showMenu);}
+  document.querySelectorAll('.realEntry [data-i]').forEach(e=>e.onclick=()=>showIntro(+e.dataset.i));document.querySelectorAll('[data-area]').forEach(e=>e.onclick=()=>{if(e.dataset.area===(RG.id||''))return;if(window.REAL_NOQUERY){try{sessionStorage.setItem('mdkreal_region',e.dataset.area);}catch(x){}location.reload();return;}const u=new URL(location.href);u.search='';if(e.dataset.area)u.searchParams.set('region',e.dataset.area);location.href=u.toString();});if($('bCmp'))$('bCmp').onclick=()=>realCompare(true);$('bSet').onclick=()=>showSettings(showMenu);$('bHelp').onclick=()=>showHelp(showMenu);$('bAbout').onclick=showAbout;$('bRules').onclick=()=>showRules(showMenu);}
 function realBtn(id){const i=STAGES.findIndex(s=>s.id===id),s=STAGES[i],b=BEST[id];return`<button data-i="${i}"><b>${esc(s.name.replace('西新宿 REAL：',''))}${b&&s.scoring!==false?`　<small>最高 ${b.total||b.score}点${b.pass?'・合格':''}</small>`:''}</b><span>${esc(s.desc)}</span></button>`;}
 // 開始前：天気・交通量・シード番号を選ぶ
-function showIntro(i){const s=STAGES[i];const chips=(id,list,cur)=>`<div class="envPick" role="radiogroup">${list.map(e=>`<button class="tab" data-${id}="${e[0]}" aria-selected="${e[0]===cur}"><b>${e[1]}</b></button>`).join('')}</div>`;const dens=realDens()[0];
-  ov(`<div class="card"><header><div><div class="eyebrow">西新宿 REAL</div><h2>${esc(s.name.replace('西新宿 REAL：',''))}</h2></div></header><div class="body"><p class="lede">${esc(s.intro)}</p><p class="small">天気・時間帯</p>${chips('env',REAL_ENV,REAL.env||'day')}${s.fixTraffic?'':`<p class="small">交通量</p>${chips('den',REAL_DENS,dens)}`}
+function showIntro(i){const s=STAGES[i],nm=RG.data?RG.data.name:'西新宿';const chips=(id,list,cur)=>`<div class="envPick" role="radiogroup">${list.map(e=>`<button class="tab" data-${id}="${e[0]}" aria-selected="${e[0]===cur}"><b>${e[1]}</b></button>`).join('')}</div>`;const dens=realDens()[0];
+  ov(`<div class="card"><header><div><div class="eyebrow">${esc(nm)} REAL</div><h2>${esc(s.name.replace('西新宿 REAL：',''))}</h2></div></header><div class="body"><p class="lede">${esc(s.intro)}</p><p class="small">時間帯</p>${chips('tod',REAL_TOD,envParts(REAL.env)[0])}<p class="small">天気</p>${chips('wx',REAL_WX,envParts(REAL.env)[1])}${s.fixTraffic?'':`<p class="small">交通量</p>${chips('den',REAL_DENS,dens)}`}
   <ul class="vlist">${s.points.map(t=>`<li class="good">${esc(tx(t))}</li>`).join('')}</ul><label class="opt" for="sSeed"><span>シード番号（空欄なら毎回変わる）<br><small style="font-weight:400;color:#4d5d55">同じ番号を入れると、同じ状況を再現します</small></span><input id="sSeed" inputmode="numeric" pattern="[0-9]*" maxlength="6" style="width:7em;font:inherit;padding:8px" value="${REAL.nextSeed||''}"></label>
   <p class="small">${LIM_EST}。</p>${isTouch()?`<p class="small">左下のハンドルを指で回し、右下のペダルを押して運転します。スマホは横向きが操作しやすくなります。</p>`:''}<div class="btnRow"><button class="go" id="bGo">運転をはじめる</button><button class="ghost" id="bBack">もどる</button><button class="ghost" id="bHelp2">操作方法</button></div></div></div>`);
-  const sel=(id,f)=>document.querySelectorAll(`[data-${id}]`).forEach(b=>b.onclick=()=>{f(b.dataset[id]);document.querySelectorAll(`[data-${id}]`).forEach(q=>q.setAttribute('aria-selected',q===b));});sel('env',v=>{REAL.env=v;store('env',v);});sel('den',v=>store('dens',v));
+  const sel=(id,f)=>document.querySelectorAll(`[data-${id}]`).forEach(b=>b.onclick=()=>{f(b.dataset[id]);document.querySelectorAll(`[data-${id}]`).forEach(q=>q.setAttribute('aria-selected',q===b));});const setE=(i,v)=>{const q=envParts(REAL.env);q[i]=v;REAL.env=q.join(':');store('env',REAL.env);};sel('tod',v=>setE(0,v));sel('wx',v=>setE(1,v));sel('den',v=>store('dens',v));
   $('bGo').onclick=()=>{const n=parseInt($('sSeed').value,10);REAL.nextSeed=n>0?n:null;SFX.init();try{SFX.ctx&&SFX.ctx.resume&&SFX.ctx.resume();}catch(e){}SFX.setOn(SETTINGS.sound);closeOv();startStage(i);};$('bBack').onclick=()=>showMenu();$('bHelp2').onclick=()=>showHelp(()=>showIntro(i));}
-function showAbout(){ov(`<div class="card"><header><h2>出典・注意</h2></header><div class="body"><ul class="vlist"><li class="good"><b>実在のデータをもとにした部分</b>道路の位置・車線数・信号の有無（OpenStreetMap）、建物の形・高さ・上の階の外観（国土交通省 PLATEAU 新宿区 2025。航空写真による画像を加工）、太陽の位置（緯度と10月15日の時刻から計算）</li>
+function showAbout(){if(RG.data)return regionAbout();ov(`<div class="card"><header><h2>出典・注意</h2></header><div class="body"><ul class="vlist"><li class="good"><b>実在のデータをもとにした部分</b>道路の位置・車線数・信号の有無（OpenStreetMap）、建物の形・高さ・上の階の外観（国土交通省 PLATEAU 新宿区 2025。航空写真による画像を加工）、太陽の位置（緯度と10月15日の時刻から計算）</li>
   <li class="info"><b>仮の見た目の部分</b>建物の1〜2階の外壁と店構え・柱・庇、遠くの建物の外壁、歩道の舗装、街路樹の本数と種類、街路灯・ガードパイプ・標識・点字ブロック・マンホールの位置、補修跡、議事堂通りの橋の高さ（6.2m は推定）</li><li><b>再現していない部分</b>地形の高低差（坂道は、架空の練習路だけにあります）、中央通りの地下車道、現在の店の並び。独自に作った看板・店名は架空です（建物の外観画像には、撮影時の実在の看板が写っている所があります。提携・後援を示すものではありません）</li></ul>
   <p class="small">${REAL_CREDITS}。出典のデータを加工して作成しています。実際の運転では、現地の標識・標示と最新の公式情報に従ってください。</p><p class="small"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap の著作権</a>　<a href="https://www.mlit.go.jp/plateau/site-policy/" target="_blank" rel="noopener">PLATEAU サイトポリシー</a></p><div class="btnRow"><button class="go" id="bOk">もどる</button></div></div></div>`);$('bOk').onclick=()=>showMenu();}
+function regionAbout(){const D=RG.data;ov(`<div class="card"><header><h2>出典・注意</h2></header><div class="body"><ul class="vlist"><li class="good"><b>実在のデータをもとにした部分</b>道路の位置・形・全体の幅（${D.roadSource==='osm'?'OpenStreetMap':'PLATEAU の道路の面'}）、建物の位置・形・高さ・一部の外観（PLATEAU）、太陽の位置</li><li class="info"><b>推定・仮の部分</b>車線数・信号・一時停止・制限速度・標識・道路の名前、建物の1〜2階と、外観画像のない外壁、歩道の舗装・街路樹・街路灯</li>${D.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul><p class="small">${D.credits.map(esc).join('／')}</p><p class="small">実際の運転では、現地の標識・標示と最新の公式情報に従ってください。</p><p class="small"><a href="https://www.mlit.go.jp/plateau/site-policy/" target="_blank" rel="noopener">PLATEAU サイトポリシー</a></p><div class="btnRow"><button class="go" id="bOk">もどる</button></div></div></div>`);$('bOk').onclick=()=>showMenu();}
 function showSettings(back){const row=(id,l,v)=>`<label class="opt" for="${id}"><span>${l}</span><input type="checkbox" id="${id}" ${v?'checked':''}></label>`;
   ov(`<div class="card"><header><h2>設定</h2></header><div class="body"><label class="opt" for="sQual"><span>画質（変えるとページを読み込み直します）<br><small style="font-weight:400;color:#4d5d55">重いときは「中」か「低」に。画面の細かさは動きに合わせて自動で変わります</small></span><select id="sQual">${REAL_Q.map(k=>`<option value="${k}">${REAL_QN[k]}</option>`).join('')}</select></label>
   ${row('sStat','計測の表示（FPS・描画負荷）',!!store('stats'))}${row('sSound','効果音',SETTINGS.sound)}${row('sVoice','教官の音声案内（ブラウザの読み上げ）',SETTINGS.voice)}${row('sMir','ミラーを表示',SETTINGS.mirrors)}${row('sSide','狭い画面でもサイドミラーを表示',SETTINGS.sideOnPhone)}
@@ -6661,7 +6692,7 @@ function showSettings(back){const row=(id,l,v)=>`<label class="opt" for="${id}">
 // ---- 計測の表示 ----
 let realStatT=null;
 function realStats(on){let e=$('realStats');clearInterval(realStatT);if(!on){if(e)e.remove();return;}if(!e){e=document.createElement('div');e.id='realStats';e.innerHTML='<div></div><button>結果をコピー</button>';document.body.appendChild(e);e.querySelector('button').onclick=()=>{const t=JSON.stringify(Object.assign({ua:navigator.userAgent,dpr:devicePixelRatio,win:innerWidth+'x'+innerHeight},REAL.gfx.stats()));(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{e.querySelector('button').textContent='コピーしました';},()=>{prompt('コピーしてください',t);});};}
-  const f=()=>{if(!REAL.gfx)return;const s=REAL.gfx.stats();e.firstChild.textContent=`${s.fps} FPS（${s.frameMs}ms、遅いとき ${s.worstMs}ms）\n${s.gpuMs===null?'GPU時間：このブラウザでは測れません':'GPU '+s.gpuMs+'ms'}　CPU ${s.cpuMs}ms\n描画の呼び出し ${s.calls}　三角形 ${(s.triangles/1e6).toFixed(2)}M\n解像度 ${s.res}　画質 ${REAL_QN[s.quality]}`;};f();realStatT=setInterval(f,500);}
+  const f=()=>{if(!REAL.gfx)return;const s=REAL.gfx.stats();e.firstChild.textContent=`${s.fps} FPS（${s.frameMs}ms、遅いとき ${s.worstMs}ms）\n${s.gpuMs===null?'GPU時間：このブラウザでは測れません':'GPU '+s.gpuMs+'ms'}　CPU ${s.cpuMs}ms\n描画の呼び出し ${s.calls}　三角形 ${(s.triangles/1e6).toFixed(2)}M\n解像度 ${s.res}　画質 ${REAL_QN[s.quality]}${s.tiles?`\nタイル 詳しい ${s.tiles.fine}・画像つき ${s.tiles.photo}／${s.tiles.tiles}　読み込み中 ${s.tiles.loading}${s.tiles.wait?`　再試行待ち ${s.tiles.wait}`:''}　画像メモリ 約${s.tiles.mb}MB`:''}`;};f();realStatT=setInterval(f,500);}
 // ---- 固定カメラと比較 ----
 // 位置・向きは運転席の目の位置（既存の運転席視点と同じ計算）。docs/real/compare/before_*.jpg は、もとのゲームの同じ位置で撮ったもの
 const REAL_CAMS=[{id:'c1',name:'北通り',x:-642.24,z:-223.54,h:1.381},{id:'c2',name:'東通り 北',x:-529.44,z:-182.33,h:2.931},{id:'c3',name:'東通り 南',x:-487.73,z:38.29,h:2.943},{id:'c4',name:'ふれあい通り',x:-520,z:138.2,h:-1.75}];
@@ -6682,13 +6713,13 @@ function realParams(){const u=new URLSearchParams(location.search);if(u.get('sta
 const CAR={wb:2.5,frontOH:0.83,track:1.48,// ホイールベース・前オーバーハング（全長 3.99m の残りが後ろ）・左右の車輪の間隔（m）
   steerMax:0.58,ratio:16.2,// 前輪の最大の切れ角（rad）と、ハンドルの角度との比（いっぱいで約1.5回転）
   latMax:6.5,under:0.0017,// 操作でかけられる横向きの加速度の上限（m/s²）と、速度による曲がりにくさ（s²/m²）
-  mu:{dry:0.75,wet:0.5},// 路面との摩擦係数（乾いた舗装・ぬれた舗装）
+  mu:{dry:0.75,wet:0.5,heavy:0.45,snow:0.28},// 路面との摩擦係数（乾いた舗装・ぬれた舗装・大雨・冬用タイヤでの圧雪。どれもゲーム用に決めた仮定）
   acc:3.0,pw:45,creep:0.62,creepV:1.85,brk:8.2,roll:0.12,aero:0.00036,pb:5.0,
   gear:[3.6,2.05,1.42,1.0,0.76,0.6],fd:4.1,tyre:0.3,idle:720};
 // 重心ではなく車体の中央を位置の基準にする（既存と同じ）。後輪の車軸は、中央からこれだけ後ろ
 const rearAxle=(p)=>p.L/2-(p.L-CAR.wb-CAR.frontOH);
-const wetRoad=()=>ENV.mode==='rain';
-const roadMu=()=>wetRoad()?CAR.mu.wet:CAR.mu.dry;
+const wetRoad=()=>ENV.mode==='rain'||ENV.mode==='snow';// すべりやすい路面
+const roadMu=()=>ENV.wx==='snow'?CAR.mu.snow:ENV.wx==='rain2'?CAR.mu.heavy:ENV.mode==='rain'?CAR.mu.wet:CAR.mu.dry;
 // ハンドルをいっぱいに切ったとき（またはある切れ角のとき）の、車輪・車体の角が通る円の半径（m）
 function turnRadii(st){const d=Math.max(1e-4,Math.abs(st)),R=CAR.wb/Math.tan(d),t=CAR.track/2,p=PLAYER,out=R+p.W/2,ro=p.L-CAR.wb-CAR.frontOH;
   return{rearIn:R-t,rearOut:R+t,frontIn:Math.hypot(R-t,CAR.wb),frontOut:Math.hypot(R+t,CAR.wb),bodyOut:Math.hypot(out,CAR.wb+CAR.frontOH),bodyRear:Math.hypot(out,ro),bodyIn:R-p.W/2,
@@ -6759,8 +6790,16 @@ placeCams=((f)=>function(dt){f(dt);const p=PLAYER,gr=Math.atan(p.grade||0);if(vi
 
 // ===== src/real/93b_env.js : 天気（晴れ・雨・薄暮）と音 =====
 ENVDEF.dusk=Object.assign({},ENVDEF.evening,{dark:true});// 日没後（10月15日の東京の日の入りは17時すぎ）：前照灯が必要な時間帯として扱う
-const REAL_ENV=[['day','昼・晴れ'],['rain','雨'],['dusk','薄暮（日没後）']];
-setEnv=((f)=>function(m){f(m);if(REAL.gfx&&REAL.gfx.setWeather&&REAL.gfx.weather!==m)REAL.gfx.setWeather(m==='rain'||m==='dusk'?m:'day');})(setEnv);
+ENVDEF.snow=Object.assign({},ENVDEF.rain,{mu:0.4});
+// 時間帯と天気は別々に選べる。'night:rain2' のように「時間帯:天気」で表す。'day'・'rain'・'dusk' は以前の名前（そのまま使える）
+const REAL_TOD=[['dawn','早朝'],['day','昼'],['evening','夕方'],['dusk','薄暮'],['night','夜'],['late','深夜']];
+const REAL_WX=[['clear','晴れ'],['cloud','曇り'],['rain1','小雨'],['rain2','大雨'],['fog','霧'],['snow','雪']];
+const ENV_ALIAS={day:'day:clear',rain:'day:rain1',dusk:'dusk:clear',night:'night:clear',evening:'evening:clear',fog:'day:fog',snow:'day:snow'};
+function envParts(m){const[t,w]=String(ENV_ALIAS[m]||m||'').split(':');return[REAL_TOD.some(q=>q[0]===t)?t:'day',REAL_WX.some(q=>q[0]===w)?w:'clear'];}
+const envName=(m)=>{const[t,w]=envParts(m);return REAL_TOD.find(q=>q[0]===t)[1]+'・'+REAL_WX.find(q=>q[0]===w)[1];};
+setEnv=((f)=>function(m){const[t,w]=envParts(m);// 既存の処理（採点・案内・自動運転）が見る名前に直す
+  f(w==='rain1'||w==='rain2'?'rain':w==='fog'||w==='snow'?w:t==='night'||t==='late'?'night':t==='evening'||t==='dawn'?'evening':t==='dusk'?'dusk':'day');
+  ENV.tod=t;ENV.wx=w;ENV.key=t+':'+w;ENV.dark=t==='night'||t==='late'||t==='dusk'||w==='fog';if(REAL.gfx&&REAL.gfx.setWeather&&REAL.gfx.weather!==ENV.key)REAL.gfx.setWeather(ENV.key);})(setEnv);
 rainMesh=null;buildRain=function(){rainMesh=null;};// 雨筋は新しい描画の側で作る
 // ---- 音：エンジンは4気筒の爆発の周期（回転数÷60×2）を基音にし、回転と踏み込みで音色を変える。録音素材は使わず、すべて合成 ----
 SFX.init=((f)=>function(){if(this.ctx)return;f.call(this);const c=this.ctx;if(!c||!this.master)return;try{this.engG.disconnect();this.wind.disconnect();}catch(e){}
@@ -6773,7 +6812,7 @@ SFX.init=((f)=>function(){if(this.ctx)return;f.call(this);const c=this.ctx;if(!c
   const nz=(type,f0,q,rate=1)=>{const s=c.createBufferSource();s.buffer=this.noiseBuf;s.loop=true;s.playbackRate.value=rate;const b=c.createBiquadFilter();b.type=type;b.frequency.value=f0;b.Q.value=q;const g=c.createGain();g.gain.value=0;s.connect(b);b.connect(g);g.connect(M);s.start();return{g,b};};
   this.intake=nz('bandpass',420,0.8);this.road=nz('lowpass',190,0.5,0.7);this.tyre=nz('bandpass',900,0.45);this.air=nz('bandpass',520,0.35);this.wetN=nz('highpass',2600,0.4);this.roof=nz('bandpass',3400,0.6);this.skid=nz('bandpass',1250,5);})(SFX.init);
 SFX.relay=function(on){if(!this.ctx)return;this.noiseHit(0.018,on?0.16:0.11,on?5200:3600);this.tone(on?2350:1750,0.012,'triangle',on?0.045:0.035);};// 合図の作動音（リレーの「カチ・カチ」）：点灯と消灯に合わせる
-SFX.update=((f)=>function(dt){this.clickT=-1e9;f.call(this,dt);if(!this.ctx||!this.eg||!PLAYER)return;const t=this.ctx.currentTime,p=PLAYER,v=Math.abs(p.v),live=STAGE.running&&!STAGE.paused&&p.engine,th=p.th||0,wet=wetRoad();const S=(a,x,k=0.06)=>a.setTargetAtTime(x,t,k);
+SFX.update=((f)=>function(dt){this.clickT=-1e9;f.call(this,dt);if(!this.ctx||!this.eg||!PLAYER)return;const t=this.ctx.currentTime,p=PLAYER,v=Math.abs(p.v),live=STAGE.running&&!STAGE.paused&&p.engine,th=p.th||0,wet=ENV.mode==='rain';const S=(a,x,k=0.06)=>a.setTargetAtTime(x,t,k);
   const f0=Math.max(300,p.rpm||0)/60;S(this.o1.frequency,f0);S(this.o2.frequency,f0);const load=0.25+0.75*th,r=clamp((p.rpm-700)/5000,0,1);S(this.ef.frequency,170+r*620+load*380);S(this.eg.gain,live?0.050+0.05*r+0.055*th:0,0.09);S(this.o2g.gain,0.12+0.5*th);
   S(this.intake.g.gain,live?0.004+0.030*th*(0.3+r):0);S(this.intake.b.frequency,260+r*900);
   S(this.road.g.gain,live?Math.min(0.30,v*0.0135):0,0.15);S(this.tyre.g.gain,live?Math.min(0.055,v*v*0.00012+v*0.0011):0,0.15);S(this.tyre.b.frequency,520+v*28,0.2);S(this.air.g.gain,live?Math.min(0.10,v*v*0.00022):0,0.2);
@@ -6913,7 +6952,7 @@ REAL.traffic=()=>({taxi:VEH.filter(v=>v.taxi).length,bus:VEH.filter(v=>v.busPh>0
 // 公平さ：相手が動き出すのは「制限速度以内で走っていて、気づいてから 1.2 秒でブレーキを踏めば手前で止まれる距離」が残っているときだけ。残っていなければ出てこない
 const HZ={seed:0,rng:Math.random,cur:[],log:[],react:1.2};
 const hr=()=>HZ.rng();const hpick=(a)=>a[Math.floor(hr()*a.length)%a.length];const hrange=(a,b)=>a+(b-a)*hr();
-const hzDec=()=>wetRoad()?3.6:5.5;// 見込む減速度（m/s²）。タイヤが出せる力の7割ほど
+const hzDec=()=>ENV.wx==='snow'?2.0:ENV.wx==='rain2'?3.2:wetRoad()?3.6:5.5;// 見込む減速度（m/s²）。タイヤが出せる力の7割ほど
 const hzNeed=(v)=>v*HZ.react+v*v/(2*hzDec())+1.5;
 const hzV=()=>Math.min(Math.max(0,PLAYER.v),J.limit.v/KMH);// 制限速度をこえている分は見込まない
 // 見えた（動き出した）瞬間の記録：公平さの確認と、反応の評価に使う
@@ -6991,7 +7030,7 @@ const nodeCtx=(x,z,leg)=>({n:sjNodeAt(x,z),leg});
 const sig0=new Map();
 loadMap=((f)=>function(id){f(id);if(NET.map&&NET.map.id==='real'){if(!sig0.size)for(const[k,s]of SIGS)sig0.set(k,[s.i,s.t]);}})(loadMap);
 startStage=((f)=>function(i){const ext=window.__seed;const sd=ext!==undefined?ext:(REAL.nextSeed||1+Math.floor(Math.random()*9999));REAL.nextSeed=null;REAL.seed=sd;HZ.seed=sd;HZ.rng=rng(sd*7919+17);HZ.cur=[];HZ.log=[];for(const[k,q]of sig0){const s=SIGS.get(k);if(s){s.i=q[0];s.t=q[1];s.hold=0;}}
-  const s=STAGES[i],d=realDens(),T=s.traffic0||(s.traffic0=s.traffic||MAPS.real.traffic);s.traffic=Object.assign({},T,{n:s.fixTraffic?T.n:Math.round((T.n||0)*d[2])});if(s.envSel!==false){const e=REAL.env||'day';s.env=e;s.envLabel=(REAL_ENV.find(q=>q[0]===e)||REAL_ENV[0])[1];}
+  const s=STAGES[i],d=realDens(),T=s.traffic0||(s.traffic0=s.traffic||MAPS.real.traffic);s.traffic=Object.assign({},T,{n:s.fixTraffic?T.n:Math.round((T.n||0)*d[2])});if(s.envSel!==false){const e=REAL.env||'day';s.env=e;s.envLabel=envName(e);}
   TRAFFIC.recT=0;window.__seed=sd;try{f(i);}finally{if(ext===undefined)delete window.__seed;else window.__seed=ext;}REV.start();})(startStage);
 // ---- 教習 ----
 const drillEnd=(dist=22)=>{const e=HZ.cur[0];if(!e||STAGE.over)return;if(e.state!=='done'){if(PLAYER.odo>280||STAGE.time>150){STAGE.lessonHint=null;finishStage({off:true});}return;}/* 道を外れた・止まったまま：そこで終わる */if(e.o0===undefined){e.o0=PLAYER.odo;e.t0=STAGE.time;}if((PLAYER.odo-e.o0>dist&&!J.N)||STAGE.time-e.t0>16)finishStage({});};
@@ -7028,7 +7067,7 @@ STAGES.push({id:'r3',cat:'real',map:'real',name:'運転操作の練習（架空�
 // 交差点の先の渋滞・見通しの悪い交差点では、停止線の手前で待つ
 function autoHold(){const A=J.A;if(!A||J.N)return null;for(const e of HZ.cur){if(e.state==='done')continue;if(e.k==='jamAhead'&&e.ph===1&&A.dLine<45)return Math.max(0,A.dLine-1.2);if(e.k==='blindX'&&e.rv)return Math.max(0,A.dEdge-0.8);}
   if(AUTO.pbSet&&PLAYER.pbrake){act('pb',true);AUTO.pbSet=false;}return null;}
-function autoTune(){const a=AUTO.agent;STAGE.autoStop=autoHold;if(!a){return;}const w=a.next&&!a.next.conn&&a.next.need&&a.lane&&!a.lc&&!a.next.need.includes(a.lane);AUTO.maxKmh=w?24:0;}
+function autoTune(){const a=AUTO.agent;STAGE.autoStop=autoHold;if(!a){return;}const w=a.next&&!a.next.conn&&a.next.need&&a.lane&&!a.lc&&!a.next.need.includes(a.lane);const lim=ENV.wx==='snow'?28:ENV.wx==='rain2'?38:0;/* 雪・大雨では速度を抑える */AUTO.maxKmh=w?24:lim;}
 
 // ===== src/real/97_rules.js : 交通ルールの一覧（法令・教習上の推奨・ゲーム独自の基準を分ける）と、足りなかった判定 =====
 // 確認日 2026-12-23。e-Gov の条文はページの仕組み上この作業環境から本文を直接読めなかったため、src の資料（教則・警察庁・都道府県警察）で内容を確かめ、根拠の場所として e-Gov の URL を付けている
@@ -7272,7 +7311,7 @@ RULES.turnFast.x='徐行は「直ちに停止できる速度」で進むこと�
 RULES.tail.x='前の車が急に止まっても追突しない距離を保ちます。法令に秒数の定めはありません。目安として「2秒以上」がよく使われます。このゲームでは、1秒未満が3秒続くと減点します。';
 RULES.bike.x='自転車の右側を通るとき、十分な間隔がなければ、間隔に応じた安全な速度で進みます。法令に数値はなく、「1m程度」「20〜30km/h程度」は警察庁が示す目安です。';
 RULES.blinkLate.x='右左折の合図は、交差点の手前の側端から30mの地点に達したときに出します（施行令第21条）。このゲームでは24mより手前なら減点しません。';
-REAL.env=store('env')||'day';if(!REAL_ENV.some(e=>e[0]===REAL.env))REAL.env='day';REAL.sway=store('sway')!==false;
+REAL.env=envParts(store('env')||'day').join(':');REAL.sway=store('sway')!==false;
 Object.assign(REAL,{CAR,HZ,HAZ,RX,REV,RP,DRV,RULEDB,RDB,CATS,turnRadii,stopDist,steerCap,roadMu,hzNeed,stopSpotOK,realScore,replayOpen,replayPose,issues,bodyHit,updatePlayer,startStage:(i)=>startStage(i),violate:(...a)=>violate(...a),setEnv:(m)=>setEnv(m),PR,rearAxle,stopLineU,busPax:()=>busPax});
 
 })();

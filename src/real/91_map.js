@@ -109,6 +109,6 @@ STAGES.push({id:'r1',cat:'real',map:'real',name:'西新宿 REAL：高層ビル�
   startPose(){return sjStart('北通り',-645,-213,'E');},goalPose(){return sjGoal('ふれあい通り',-556,154,'W');},way:[],
   setup(){sjWay([-551,-228],[-478,140]);const n1=sjNodeAt(-551,-228);if(n1)evOncoming(n1,'W');
     // お手本の自動運転だけ：右折のために車線を移りたいのに隣の車と並んでいるときは、速度を落として後ろに入る
-    STAGE.tick=()=>{const a=AUTO.agent;if(!AUTO.on||!a)return;const w=a.next&&!a.next.conn&&a.next.need&&a.lane&&!a.lc&&!a.next.need.includes(a.lane);AUTO.maxKmh=w?24:0;};}},
+    STAGE.tick=()=>{const a=AUTO.agent;if(!AUTO.on||!a)return;const w=a.next&&!a.next.conn&&a.next.need&&a.lane&&!a.lc&&!a.next.need.includes(a.lane);AUTO.maxKmh=w?24:ENV.wx==='snow'?28:ENV.wx==='rain2'?38:0;};}},
  {id:'r2',cat:'real',map:'real',name:'西新宿 REAL：自由走行',desc:'採点なし。試験区間のまわりを自由に走る',env:'day',envLabel:'昼・晴れ',autoReady:true,scoring:false,intro:'採点なしで、試験区間のまわりを自由に走れます。',points:['違反の解説は表示されますが、点数はつきません','区間の端まで行くと、向きを変えて戻ります'],
   startPose(){return sjStart('北通り',-645,-213,'E');},goalPose(){return null;},way:[]});
