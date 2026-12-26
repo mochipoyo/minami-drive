@@ -32,7 +32,7 @@ spawnTraffic=((f)=>function(n,o){const k=VEH.length;f(n,o);for(let i=k;i<VEH.len
 buildWalkPaths=((f)=>function(){f();for(let i=WALKS.length-1;i>=0;i--)if(WALKS[i].r.def.practice)WALKS.splice(i,1);})(buildWalkPaths);
 // ---- 交通量 ----
 const REAL_DENS=[['low','少なめ',0.5],['mid','ふつう',1],['high','多め（渋滞ぎみ）',1.9]];
-const realDens=()=>{const k=store('dens');return(REAL_DENS.find(d=>d[0]===k)||REAL_DENS[1]);};
+const realDens=()=>{const k=(REAL.bench&&REAL.bench.dens)||store('dens');return(REAL_DENS.find(d=>d[0]===k)||REAL_DENS[1]);};
 // ---- 1台ごとの追加の動き ----
 // 譲り合い：合図を出して車線を変えたいプレイヤー・発進しようとするバスがいれば、おだやかな運転の車は少し間をあける
 function courtesy(v){if(v.kind!=='car'||v.conn||!v.lane||v.script||v.type==='amb')return null;const p=PLAYER,l=v.lane;let cap=null;

@@ -5,6 +5,8 @@ import { createSky } from '#sky';
 import { setAniso } from '#textures';
 import { createCity } from '#city';
 export { loadManifest } from '#plateau';
+export { frameStats, range, isSoftware, perfText } from '#perfstats';
+import { memoryEstimate } from '#perfstats';
 import { createActors, createCockpit } from '#actors';
 import { createParticles, parseEnv } from '#weather';
 import { createNight } from '#night';
@@ -93,6 +95,9 @@ export function create({ canvas, quality, legacy, map, mirrorEls, mini }) {
         renderer.setRenderTarget(null); renderer.autoClear = false; outM.uniforms.useA.value = 0; outM.uniforms.mir.value = 1; for (const k of mirrors) { const m = MR[k], el = mirrorEls[k]; if (!m.ok || !el) continue; const r = el.getBoundingClientRect(); if (r.width < 4) continue; outM.uniforms.tC.value = m.rt.texture; renderer.setViewport(r.left + 3, H - r.bottom + 3, r.width - 6, r.height - 6); renderer.setScissor(r.left + 3, H - r.bottom + 3, r.width - 6, r.height - 6); renderer.setScissorTest(true); qm.material = outM; renderer.render(qs, qc); } renderer.setScissorTest(false); renderer.setViewport(0, 0, W, H); renderer.autoClear = true; }
       if (tw) { gl.endQuery(ext.TIME_ELAPSED_EXT); tw = false; } else if (tq && gl.getQueryParameter(tq, gl.QUERY_RESULT_AVAILABLE)) { if (!gl.getParameter(ext.GPU_DISJOINT_EXT)) S.gpu = gl.getQueryParameter(tq, gl.QUERY_RESULT) / 1e6; gl.deleteQuery(tq); tq = null; }
       S.calls = renderer.info.render.calls; S.tris = renderer.info.render.triangles; S.cpu = performance.now() - now; S.frames++; },
+    // 1分計測（src/real/92c_perf.js）用。frameInfo は直前に描いた1コマの値だけを返す。memory は推計で、計測の終わりに1回だけ呼ぶ
+    frameInfo() { return { frames: S.frames, calls: S.calls, triangles: S.tris, w: Math.round(W * pr), h: Math.round(H * pr), gpuMs: S.gpu, lost }; }, dynamicRes: () => !api.fixedRes,
+    memory() { return memoryEstimate(scene, [...Object.values(U).map(u => u && u.value), rt, ao, ao2, small, stRT, ...exT, ...Object.values(MR).map(m => m.rt)]); },
     stats() { const a = S.ft.slice().sort((x, y) => x - y), av = a.reduce((x, y) => x + y, 0) / (a.length || 1); const dbg = gl.getExtension('WEBGL_debug_renderer_info'); return { fps: +(1000 / av).toFixed(1), frameMs: +av.toFixed(1), worstMs: +((a[Math.floor(a.length * 0.95)] || 0).toFixed(1)), gpuMs: S.gpu === null ? null : +S.gpu.toFixed(1), cpuMs: +S.cpu.toFixed(1), calls: S.calls, triangles: S.tris, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, res: `${Math.round(W * pr)}x${Math.round(H * pr)}`, quality: q, gpu: dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER), buildMs: Math.round(buildMs), tiles: city.stream ? city.stream.count() : null }; } };
   setTime(13.6); city.ready.then(n => { api.plateau = n; if (n) bakeStatic(); }).catch(e => { api.plateau = 'error: ' + e.message; console.error('PLATEAU の建物を読み込めませんでした', e); }); return api;
 }
