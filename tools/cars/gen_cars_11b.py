@@ -134,7 +134,7 @@ class Mesh:
 
 class Car:
     def __init__(self, kind, lod):
-        self.s = specs(kind); self.lod = lod; self.M = Mesh(); s = self.s; self.hw = s['W'] / 2; self.zr = s['roof']
+        self.s = specs(kind); self.lod = lod; self.layers = []; self.M = Mesh(); s = self.s; self.hw = s['W'] / 2; self.zr = s['roof']
 
     # ---- 平面形・側面形 ----
     def half(self, y):
@@ -198,7 +198,8 @@ class Car:
                 return INNER
             return PAINT
         m = Mesh(); P = [r + [r[0]] for r in rows]; m.grid(P, mat, flip=True)
-        m.add(P[0][:-1], [tuple(range(n))], PAINT); m.add(P[-1][:-1], [tuple(range(n))[::-1]], PAINT); return m
+        cap = tuple(range(n)); f0, f1 = (cap, cap[::-1]) if lod < 2 else (cap[::-1], cap)  # 近・中は、あとの切り抜きの処理で向きがそろう。遠は処理しないので、ここで外向きにする
+        m.add(P[0][:-1], [f0], PAINT); m.add(P[-1][:-1], [f1], PAINT); return m
 
     def arches(self, m):
         """タイヤの穴。閉じた車体から円柱を引く"""
@@ -289,11 +290,24 @@ class Car:
         for row in pts_dirs:
             q = []
             for o, d in row:
-                h, n = self.ray(o, d)
+                h, _n = self.ray(o, d)
                 if h is None:
                     return False
                 q.append(tuple(h - Vector(d).normalized() * off))
             P.append(q)
+        if self.lod:  # 中・遠は面が粗く、はり付けた灯火が車体に埋まる。埋まった深さだけ全体を外へ出す
+            up = 0.0; ds = np.array([[Vector(d).normalized() for _, d in row] for row in pts_dirs]); os_ = np.array([[o for o, _ in row] for row in pts_dirs]); Q = np.array(P)
+            for i in range(len(P) - 1):
+                for j in range(len(P[0]) - 1):
+                    for u in np.linspace(.04, .96, 7):
+                        for v in np.linspace(.04, .96, 7):
+                            k = ((i, j, (1 - u) * (1 - v)), (i + 1, j, u * (1 - v)), (i, j + 1, (1 - u) * v), (i + 1, j + 1, u * v)); o, d, q = (sum(w * A[a, b] for a, b, w in k) for A in (os_, ds, Q)); d = d / np.linalg.norm(d); t = float(np.dot(q - o, d))
+                            for T in [self.bvh] + self.layers:
+                                h = T.ray_cast(Vector(o), Vector(d))
+                                if h[0] is not None:
+                                    up = max(up, t - h[3] + .003)
+            Q = Q - ds * up; P = [[tuple(q) for q in row] for row in Q]; nj = len(P[0])
+            self.layers.append(BVHTree.FromPolygons([q for row in P for q in row], [(i * nj + j, (i + 1) * nj + j, (i + 1) * nj + j + 1, i * nj + j + 1) for i in range(len(P) - 1) for j in range(nj - 1)]))
         a, b, c = Vector(P[0][0]), Vector(P[1][0]), Vector(P[0][1]); d = Vector(pts_dirs[0][0][1]); fl = (b - a).cross(c - a).dot(d) > 0
         self.M.grid(P, mat, flip=fl); return True
 
@@ -301,7 +315,7 @@ class Car:
         """前後の角に回り込む灯火。a は正面から外側への角度（度）、z0・z1 は a の割合に対する下端・上端"""
         s = self.s; sg = 1 if front else -1; end = s['yF'] if front else s['yR']; cx, cy = sx * (self.hw - .30), end - sg * .42; R = []
         if self.lod:
-            n, m = (4, 1) if self.lod == 1 else (1, 1)
+            n, m = (min(n, 6), min(m, 2)) if self.lod == 1 else (2, 1)
         for i in range(n + 1):
             u = i / n; a = math.radians(lerp(a0, a1, u)); dx, dy = sx * math.sin(a), sg * math.cos(a)
             R.append([((cx + dx * 1.5, cy + dy * 1.5, lerp(z0(u), z1(u), j / m)), (-dx, -dy, 0)) for j in range(m + 1)])
@@ -425,7 +439,10 @@ class Car:
         t0 = s['belt'] - (.30 if not heavy else .60); t1 = s['belt'] - (.08 if not heavy else .30)
         if kind not in ('truck', 'big'):
             for sx in (-1, 1):
-                self.corner(sx, False, -8, 58, lambda u: t0, lambda u: t1, HOUSING if lod < 2 else TAIL, .004)
+                if lod < 2:
+                    self.corner(sx, False, -8, 58, lambda u: t0, lambda u: t1, HOUSING, .004)
+                else:  # 遠くでも、ブレーキと合図を見分けられるように分ける
+                    self.corner(sx, False, -8, 58, lambda u: lerp(t0, t1, .38), lambda u: t1, TAIL, .004); self.corner(sx, False, -8, 58, lambda u: t0, lambda u: lerp(t0, t1, .36), turn(sx), .004)
                 if lod < 2:
                     self.corner(sx, False, -5, 55, lambda u: lerp(t0, t1, .50), lambda u: t1 - .012, TAIL, .009); self.corner(sx, False, 6, 55, lambda u: t0 + .012, lambda u: lerp(t0, t1, .30), turn(sx), .009, 5, 1); self.corner(sx, False, -5, 4, lambda u: t0 + .012, lambda u: lerp(t0, t1, .42), REV, .009, 2, 1)
             self.flat(False, -hw * .70, hw * .70, zb + .155, zb + .26, PLASTIC, .004, 8, 1)
