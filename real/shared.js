@@ -16,6 +16,7 @@ export const U = {
   uShop: { value: 1 },                                    // 店の明かり
   uLampT: { value: px(0) }, uLampR: { value: new THREE.Vector4(0, 0, 0, 0) }, uLampK: { value: 0 }, // 街路灯と店の明かりを焼いた「光の地図」
   uRetro: { value: 0 },                                   // 標識の反射（自車の前照灯）
+  uLook: { value: 0 },                                    // 1：Phase 11B の見た目（夜の窓明かり）
   uDim: { value: 1 },                                     // 建物の影の外でも効く、日光の弱まり
 };
 const C = THREE.ShaderChunk;

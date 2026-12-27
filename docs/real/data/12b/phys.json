@@ -1,0 +1,7842 @@
+{
+ "build": "ce91df7f81",
+ "runs": {
+  "creep|day:clear|classic": {
+   "end": {
+    "x": -741.8901,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 1.7326
+   },
+   "odo": 14.1099,
+   "vmax": 1.7326,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [],
+   "vEnd": 1.7326,
+   "vSteady": 1.7326,
+   "t90": 3.4833
+  },
+  "creep|day:clear|four": {
+   "end": {
+    "x": -741.9004,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 1.737
+   },
+   "odo": 14.1104,
+   "vmax": 1.737,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [],
+   "vEnd": 1.737,
+   "vSteady": 1.737,
+   "t90": 3.5333
+  },
+  "creepb2|day:clear|classic": {
+   "end": {
+    "x": -744.0469,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 1.5738
+   },
+   "odo": 11.9531,
+   "vmax": 1.5738,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1167
+    ]
+   ],
+   "vEnd": 1.5738,
+   "vSteady": 1.5738,
+   "t90": 4.4
+  },
+  "creepb2|day:clear|four": {
+   "end": {
+    "x": -744.0351,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 1.5781
+   },
+   "odo": 11.9748,
+   "vmax": 1.5781,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ]
+   ],
+   "vEnd": 1.5781,
+   "vSteady": 1.5781,
+   "t90": 4.4167
+  },
+  "creepb4|day:clear|classic": {
+   "end": {
+    "x": -747.5898,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 1.4071
+   },
+   "odo": 8.4102,
+   "vmax": 1.4071,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1833
+    ]
+   ],
+   "vEnd": 1.4071,
+   "vSteady": 1.4071,
+   "t90": 7.2833
+  },
+  "creepb4|day:clear|four": {
+   "end": {
+    "x": -747.4878,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 1.4117
+   },
+   "odo": 8.521,
+   "vmax": 1.4117,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.15
+    ]
+   ],
+   "vEnd": 1.4117,
+   "vSteady": 1.4117,
+   "t90": 7.2
+  },
+  "creepb6|day:clear|classic": {
+   "end": {
+    "x": -755.3384,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 0.1062
+   },
+   "odo": 0.6616,
+   "vmax": 0.1062,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [
+    [
+     "stop",
+     0.0167
+    ],
+    [
+     "brakeInput",
+     2.9667
+    ],
+    [
+     "start",
+     2.9833
+    ],
+    [
+     "brakeInput",
+     2.9833
+    ]
+   ],
+   "vEnd": 0.1062,
+   "vSteady": 0.1062,
+   "t90": 8.6833
+  },
+  "creepb6|day:clear|four": {
+   "end": {
+    "x": -754.9722,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 0.1646
+   },
+   "odo": 1.0288,
+   "vmax": 0.1646,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [
+    [
+     "stop",
+     0.0167
+    ],
+    [
+     "brakeInput",
+     0.6667
+    ],
+    [
+     "start",
+     0.6833
+    ],
+    [
+     "brakeInput",
+     0.6833
+    ]
+   ],
+   "vEnd": 0.1646,
+   "vSteady": 0.1646,
+   "t90": 8.6667
+  },
+  "inch|day:clear|classic": {
+   "end": {
+    "x": -749.5729,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 6.4271,
+   "vmax": 1.6972,
+   "v0": 1.6972,
+   "stopInput": 0.9474,
+   "stopInputSec": 1.0833,
+   "stopForce": 0.8913,
+   "stopForceSec": 1.05,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     5
+    ],
+    [
+     "brakeForce",
+     5.0333
+    ],
+    [
+     "brakeFull",
+     5.15
+    ],
+    [
+     "stop",
+     6.0833
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "inch|day:clear|four": {
+   "end": {
+    "x": -749.5476,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 6.4523,
+   "vmax": 1.699,
+   "v0": 1.6991,
+   "stopInput": 0.9911,
+   "stopInputSec": 1.1333,
+   "stopForce": 0.9349,
+   "stopForceSec": 1.1,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     5
+    ],
+    [
+     "brakeForce",
+     5.0333
+    ],
+    [
+     "brakeFull",
+     5.15
+    ],
+    [
+     "stop",
+     6.1333
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "revlock|day:clear|classic": {
+   "end": {
+    "x": -711.357,
+    "z": 1211.6921,
+    "h": 1.6981,
+    "v": -1.7328
+   },
+   "odo": 17.5754,
+   "vmax": -0.0083,
+   "rRear": 3.8352,
+   "rFrontOut": 5.2136,
+   "innerDiff": 0.8835,
+   "viol": [
+    "backLook"
+   ],
+   "violT": [
+    0.6167
+   ],
+   "score": 90,
+   "major": false,
+   "events": [],
+   "vEnd": -1.7328
+  },
+  "revlock|day:clear|four": {
+   "end": {
+    "x": -711.4821,
+    "z": 1211.6313,
+    "h": 1.664,
+    "v": -1.7571
+   },
+   "odo": 17.7191,
+   "vmax": -0.0095,
+   "rRear": 3.8357,
+   "rFrontOut": 5.214,
+   "innerDiff": 0.8834,
+   "viol": [
+    "backLook"
+   ],
+   "violT": [
+    0.6167
+   ],
+   "score": 90,
+   "major": false,
+   "events": [],
+   "vEnd": -1.7571
+  },
+  "hill5|day:clear|classic": {
+   "end": {
+    "x": -610.7477,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": -0.2454
+   },
+   "odo": 0.7477,
+   "vmax": -0.0007,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [
+    [
+     "stop",
+     0.0167
+    ],
+    [
+     "start",
+     1.2167
+    ]
+   ],
+   "vEnd": -0.2454
+  },
+  "hill5|day:clear|four": {
+   "end": {
+    "x": -610.499,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": -0.134
+   },
+   "odo": 0.4999,
+   "vmax": -0.0024,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [
+    [
+     "stop",
+     0.0167
+    ],
+    [
+     "start",
+     0.9167
+    ]
+   ],
+   "vEnd": -0.1341
+  },
+  "turn10|day:clear|classic": {
+   "end": {
+    "x": -712.9592,
+    "z": 1221.6454,
+    "h": -2.4887,
+    "v": 5.1317
+   },
+   "odo": 31.5481,
+   "vmax": 5.1317,
+   "rRear": 8.3481,
+   "rFrontOut": 9.4434,
+   "innerDiff": 0.4002,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [],
+   "vEnd": 5.1317
+  },
+  "turn10|day:clear|four": {
+   "end": {
+    "x": -712.8668,
+    "z": 1221.695,
+    "h": -2.4751,
+    "v": 5.0561
+   },
+   "odo": 31.7634,
+   "vmax": 5.0561,
+   "rRear": 8.4225,
+   "rFrontOut": 9.4924,
+   "innerDiff": 0.3965,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [],
+   "vEnd": 5.0561
+  },
+  "stop10|day:clear|classic": {
+   "end": {
+    "x": -747.7518,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 2.2482,
+   "vmax": 2.7743,
+   "v0": 2.7376,
+   "stopInput": 1.697,
+   "stopInputSec": 1.2833,
+   "stopForce": 1.6516,
+   "stopForceSec": 1.2667,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.2
+    ],
+    [
+     "brakeForce",
+     0.2167
+    ],
+    [
+     "brakeFull",
+     0.35
+    ],
+    [
+     "stop",
+     1.4833
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "stop10|day:clear|four": {
+   "end": {
+    "x": -747.6531,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 2.3295,
+   "vmax": 2.7745,
+   "v0": 2.7391,
+   "stopInput": 1.7782,
+   "stopInputSec": 1.35,
+   "stopForce": 1.7328,
+   "stopForceSec": 1.3333,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.2
+    ],
+    [
+     "brakeForce",
+     0.2167
+    ],
+    [
+     "brakeFull",
+     0.35
+    ],
+    [
+     "stop",
+     1.55
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "turn20|day:clear|classic": {
+   "end": {
+    "x": -710.4206,
+    "z": 1220.7575,
+    "h": 1.2428,
+    "v": 6.7459
+   },
+   "odo": 30.4529,
+   "vmax": 6.7459,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [],
+   "vEnd": 6.7459
+  },
+  "turn20|day:clear|four": {
+   "end": {
+    "x": -713.0192,
+    "z": 1220.2116,
+    "h": 1.1914,
+    "v": 6.1135
+   },
+   "odo": 28.6951,
+   "vmax": 6.1135,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [],
+   "vEnd": 6.1135
+  },
+  "stop30s|day:clear|classic": {
+   "end": {
+    "x": -736.7488,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 13.2512,
+   "vmax": 8.3209,
+   "v0": 8.1836,
+   "stopInput": 11.6005,
+   "stopInputSec": 3.0667,
+   "stopForce": 11.4645,
+   "stopForceSec": 3.05,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.2
+    ],
+    [
+     "brakeForce",
+     0.2167
+    ],
+    [
+     "brakeFull",
+     0.35
+    ],
+    [
+     "stop",
+     3.2667
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "stop30s|day:clear|four": {
+   "end": {
+    "x": -736.3263,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 13.6216,
+   "vmax": 8.3221,
+   "v0": 8.1902,
+   "stopInput": 11.9703,
+   "stopInputSec": 3.2,
+   "stopForce": 11.8342,
+   "stopForceSec": 3.1833,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.2
+    ],
+    [
+     "brakeForce",
+     0.2167
+    ],
+    [
+     "brakeFull",
+     0.35
+    ],
+    [
+     "stop",
+     3.4
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "lane50|day:clear|classic": {
+   "end": {
+    "x": -1131.0974,
+    "z": 1622.1588,
+    "h": 1.5688,
+    "v": 16.9224
+   },
+   "odo": 138.9952,
+   "vmax": 16.9224,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [],
+   "vEnd": 16.9224,
+   "lat": 2.1588,
+   "latMax": 2.3234,
+   "ayMax": 1.7059,
+   "settle": 0,
+   "hEnd": -0.0019
+  },
+  "lane50|day:clear|four": {
+   "end": {
+    "x": -1131.0394,
+    "z": 1622.1804,
+    "h": 1.5689,
+    "v": 16.9533
+   },
+   "odo": 139.0702,
+   "vmax": 16.9533,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [],
+   "vEnd": 16.9533,
+   "lat": 2.1805,
+   "latMax": 2.3265,
+   "ayMax": 1.6836,
+   "settle": 0.1,
+   "hEnd": -0.0019
+  },
+  "coast50|day:clear|classic": {
+   "end": {
+    "x": -1176.5429,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 9.5512
+   },
+   "odo": 93.4571,
+   "vmax": 13.8789,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [],
+   "vEnd": 9.5512,
+   "dec": 0.5513
+  },
+  "coast50|day:clear|four": {
+   "end": {
+    "x": -1175.8507,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 9.713
+   },
+   "odo": 94.1232,
+   "vmax": 13.8801,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [],
+   "vEnd": 9.713,
+   "dec": 0.5306
+  },
+  "lane80|day:clear|classic": {
+   "end": {
+    "x": -1052.6465,
+    "z": 1622.9687,
+    "h": 1.5707,
+    "v": 26.0209
+   },
+   "odo": 217.4493,
+   "vmax": 26.0209,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [],
+   "vEnd": 26.0209,
+   "lat": 2.9687,
+   "latMax": 2.9832,
+   "ayMax": 2.1286,
+   "settle": 0,
+   "hEnd": -0.0001
+  },
+  "lane80|day:clear|four": {
+   "end": {
+    "x": -1052.5336,
+    "z": 1622.9323,
+    "h": 1.5709,
+    "v": 26.0719
+   },
+   "odo": 217.5786,
+   "vmax": 26.0719,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [],
+   "vEnd": 26.0719,
+   "lat": 2.9323,
+   "latMax": 2.9323,
+   "ayMax": 2.1043,
+   "settle": 0.0333,
+   "hEnd": 0.0001
+  },
+  "lane100|day:clear|classic": {
+   "end": {
+    "x": -1011.9512,
+    "z": 1623.2188,
+    "h": 1.5709,
+    "v": 29.664
+   },
+   "odo": 258.1396,
+   "vmax": 29.664,
+   "viol": [
+    "speed"
+   ],
+   "violT": [
+    4.5167
+   ],
+   "score": 90,
+   "major": false,
+   "events": [],
+   "vEnd": 29.664,
+   "lat": 3.2188,
+   "latMax": 3.2188,
+   "ayMax": 2.2475,
+   "settle": 0,
+   "hEnd": 0.0001
+  },
+  "lane100|day:clear|four": {
+   "end": {
+    "x": -1011.7441,
+    "z": 1623.268,
+    "h": 1.5714,
+    "v": 29.7353
+   },
+   "odo": 258.3544,
+   "vmax": 29.7353,
+   "viol": [
+    "speed"
+   ],
+   "violT": [
+    4.4833
+   ],
+   "score": 90,
+   "major": false,
+   "events": [],
+   "vEnd": 29.7353,
+   "lat": 3.268,
+   "latMax": 3.268,
+   "ayMax": 2.3338,
+   "settle": 0.3333,
+   "hEnd": 0.0006
+  },
+  "step100|day:clear|classic": {
+   "end": {
+    "x": -1185.658,
+    "z": 1621.7089,
+    "h": 1.6283,
+    "v": 28.5751
+   },
+   "odo": 84.3756,
+   "vmax": 28.5751,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [],
+   "vEnd": 28.5751,
+   "yr": 0.0288,
+   "ay": 0.823,
+   "over": 0,
+   "rise": 0.0167
+  },
+  "step100|day:clear|four": {
+   "end": {
+    "x": -1185.6083,
+    "z": 1621.4289,
+    "h": 1.627,
+    "v": 28.6047
+   },
+   "odo": 84.4221,
+   "vmax": 28.6047,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [],
+   "vEnd": 28.6047,
+   "yr": 0.0282,
+   "ay": 0.8067,
+   "over": 0.1915,
+   "rise": 0.1667
+  },
+  "acc100|day:clear|classic": {
+   "end": {
+    "x": -711.1351,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 37.0007
+   },
+   "odo": 558.8649,
+   "vmax": 37.0007,
+   "viol": [
+    "speed",
+    "speedBig"
+   ],
+   "violT": [
+    15.1833,
+    18.8333
+   ],
+   "score": 70,
+   "major": true,
+   "events": [],
+   "vEnd": 37.0007,
+   "t40": 3.9,
+   "t60": 6.0333,
+   "t100": 12.6833
+  },
+  "acc100|day:clear|four": {
+   "end": {
+    "x": -714.8719,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 37.0693
+   },
+   "odo": 555.3597,
+   "vmax": 37.0693,
+   "viol": [
+    "speed",
+    "speedBig"
+   ],
+   "violT": [
+    15.3,
+    18.8667
+   ],
+   "score": 70,
+   "major": true,
+   "events": [],
+   "vEnd": 37.0693,
+   "t40": 4.0333,
+   "t60": 6.1667,
+   "t100": 12.8
+  },
+  "full10|day:clear|classic": {
+   "end": {
+    "x": -1269.1287,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 0.8713,
+   "vmax": 2.7743,
+   "v0": 2.7574,
+   "stopInput": 0.5947,
+   "stopInputSec": 0.4167,
+   "stopForce": 0.5494,
+   "stopForceSec": 0.4,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.2167
+    ],
+    [
+     "abs",
+     0.25
+    ],
+    [
+     "stop",
+     0.5167
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full10|day:clear|four": {
+   "end": {
+    "x": -1269.0496,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 0.9331,
+   "vmax": 2.7745,
+   "v0": 2.7582,
+   "stopInput": 0.6565,
+   "stopInputSec": 0.4667,
+   "stopForce": 0.6111,
+   "stopForceSec": 0.45,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.2167
+    ],
+    [
+     "stop",
+     0.5667
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full10|day:rain1|classic": {
+   "end": {
+    "x": -1268.9166,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 1.0834,
+   "vmax": 2.7743,
+   "v0": 2.7574,
+   "stopInput": 0.8069,
+   "stopInputSec": 0.6,
+   "stopForce": 0.7615,
+   "stopForceSec": 0.5833,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.15
+    ],
+    [
+     "abs",
+     0.1667
+    ],
+    [
+     "stop",
+     0.7
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full10|day:rain1|four": {
+   "end": {
+    "x": -1268.876,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 1.1067,
+   "vmax": 2.7745,
+   "v0": 2.7582,
+   "stopInput": 0.8301,
+   "stopInputSec": 0.6,
+   "stopForce": 0.7847,
+   "stopForceSec": 0.5833,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.15
+    ],
+    [
+     "abs",
+     0.1667
+    ],
+    [
+     "stop",
+     0.7
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full10|day:rain2|classic": {
+   "end": {
+    "x": -1268.8352,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 1.1648,
+   "vmax": 2.7743,
+   "v0": 2.7574,
+   "stopInput": 0.8882,
+   "stopInputSec": 0.6667,
+   "stopForce": 0.8428,
+   "stopForceSec": 0.65,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.15
+    ],
+    [
+     "abs",
+     0.15
+    ],
+    [
+     "stop",
+     0.7667
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full10|day:rain2|four": {
+   "end": {
+    "x": -1268.7994,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 1.1833,
+   "vmax": 2.7745,
+   "v0": 2.7582,
+   "stopInput": 0.9066,
+   "stopInputSec": 0.6667,
+   "stopForce": 0.8612,
+   "stopForceSec": 0.65,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.15
+    ],
+    [
+     "abs",
+     0.1667
+    ],
+    [
+     "stop",
+     0.7667
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full10|day:snow|classic": {
+   "end": {
+    "x": -1268.3006,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 1.6994,
+   "vmax": 2.7743,
+   "v0": 2.7574,
+   "stopInput": 1.4229,
+   "stopInputSec": 1.1,
+   "stopForce": 1.3775,
+   "stopForceSec": 1.0833,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.5333
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.1333
+    ],
+    [
+     "abs",
+     0.1333
+    ],
+    [
+     "stop",
+     1.2
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full10|day:snow|four": {
+   "end": {
+    "x": -1268.3052,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 1.6775,
+   "vmax": 2.7745,
+   "v0": 2.7582,
+   "stopInput": 1.4008,
+   "stopInputSec": 1.0333,
+   "stopForce": 1.3554,
+   "stopForceSec": 1.0167,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.5333
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.1333
+    ],
+    [
+     "abs",
+     0.1333
+    ],
+    [
+     "stop",
+     1.1333
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full20|day:clear|classic": {
+   "end": {
+    "x": -1267.3802,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 2.6198,
+   "vmax": 5.5433,
+   "v0": 5.4821,
+   "stopInput": 2.0685,
+   "stopInputSec": 0.7667,
+   "stopForce": 1.9779,
+   "stopForceSec": 0.75,
+   "viol": [
+    "hardBrake"
+   ],
+   "violT": [
+    0.4333
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.2167
+    ],
+    [
+     "abs",
+     0.25
+    ],
+    [
+     "stop",
+     0.8667
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full20|day:clear|four": {
+   "end": {
+    "x": -1267.1636,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 2.8017,
+   "vmax": 5.5443,
+   "v0": 5.4855,
+   "stopInput": 2.2502,
+   "stopInputSec": 0.8333,
+   "stopForce": 2.1595,
+   "stopForceSec": 0.8167,
+   "viol": [
+    "hardBrake"
+   ],
+   "violT": [
+    0.45
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.2167
+    ],
+    [
+     "abs",
+     0.2167
+    ],
+    [
+     "stop",
+     0.9333
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full20|day:rain1|classic": {
+   "end": {
+    "x": -1266.5887,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 3.4113,
+   "vmax": 5.5433,
+   "v0": 5.4821,
+   "stopInput": 2.86,
+   "stopInputSec": 1.1,
+   "stopForce": 2.7694,
+   "stopForceSec": 1.0833,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.5667
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.15
+    ],
+    [
+     "abs",
+     0.1667
+    ],
+    [
+     "stop",
+     1.2
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full20|day:rain1|four": {
+   "end": {
+    "x": -1266.2936,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 3.6717,
+   "vmax": 5.5443,
+   "v0": 5.4857,
+   "stopInput": 3.1202,
+   "stopInputSec": 1.15,
+   "stopForce": 3.0295,
+   "stopForceSec": 1.1333,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.55
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.15
+    ],
+    [
+     "abs",
+     0.15
+    ],
+    [
+     "stop",
+     1.25
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full20|day:rain2|classic": {
+   "end": {
+    "x": -1266.3144,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 3.6856,
+   "vmax": 5.5433,
+   "v0": 5.4821,
+   "stopInput": 3.1344,
+   "stopInputSec": 1.2167,
+   "stopForce": 3.0437,
+   "stopForceSec": 1.2,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.55
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.15
+    ],
+    [
+     "abs",
+     0.15
+    ],
+    [
+     "stop",
+     1.3167
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full20|day:rain2|four": {
+   "end": {
+    "x": -1265.9733,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 3.9921,
+   "vmax": 5.5444,
+   "v0": 5.4858,
+   "stopInput": 3.4406,
+   "stopInputSec": 1.2667,
+   "stopForce": 3.3498,
+   "stopForceSec": 1.25,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.55
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.15
+    ],
+    [
+     "abs",
+     0.15
+    ],
+    [
+     "stop",
+     1.3667
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full20|day:snow|classic": {
+   "end": {
+    "x": -1264.6431,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 5.3569,
+   "vmax": 5.5433,
+   "v0": 5.4821,
+   "stopInput": 4.8057,
+   "stopInputSec": 1.9333,
+   "stopForce": 4.7151,
+   "stopForceSec": 1.9167,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.5333
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.1333
+    ],
+    [
+     "abs",
+     0.1333
+    ],
+    [
+     "stop",
+     2.0333
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full20|day:snow|four": {
+   "end": {
+    "x": -1264.0426,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 5.9227,
+   "vmax": 5.5445,
+   "v0": 5.4862,
+   "stopInput": 5.3712,
+   "stopInputSec": 1.9833,
+   "stopForce": 5.2803,
+   "stopForceSec": 1.9667,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.5333
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.1333
+    ],
+    [
+     "abs",
+     0.1333
+    ],
+    [
+     "stop",
+     2.0833
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full30|day:clear|classic": {
+   "end": {
+    "x": -1264.6585,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 5.3415,
+   "vmax": 8.3209,
+   "v0": 8.2585,
+   "stopInput": 4.5125,
+   "stopInputSec": 1.1167,
+   "stopForce": 4.3756,
+   "stopForceSec": 1.1,
+   "viol": [
+    "hardBrake"
+   ],
+   "violT": [
+    0.4333
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.2167
+    ],
+    [
+     "abs",
+     0.25
+    ],
+    [
+     "stop",
+     1.2167
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full30|day:clear|four": {
+   "end": {
+    "x": -1264.2411,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 5.7069,
+   "vmax": 8.3221,
+   "v0": 8.2621,
+   "stopInput": 4.8777,
+   "stopInputSec": 1.2,
+   "stopForce": 4.7407,
+   "stopForceSec": 1.1833,
+   "viol": [
+    "hardBrake"
+   ],
+   "violT": [
+    0.45
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.2167
+    ],
+    [
+     "abs",
+     0.2167
+    ],
+    [
+     "stop",
+     1.3
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full30|day:rain1|classic": {
+   "end": {
+    "x": -1262.8604,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 7.1396,
+   "vmax": 8.3209,
+   "v0": 8.2585,
+   "stopInput": 6.3106,
+   "stopInputSec": 1.6,
+   "stopForce": 6.1737,
+   "stopForceSec": 1.5833,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.5667
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.15
+    ],
+    [
+     "abs",
+     0.1667
+    ],
+    [
+     "stop",
+     1.7
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full30|day:rain1|four": {
+   "end": {
+    "x": -1262.1212,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 7.8268,
+   "vmax": 8.3221,
+   "v0": 8.2623,
+   "stopInput": 6.9976,
+   "stopInputSec": 1.7,
+   "stopForce": 6.8605,
+   "stopForceSec": 1.6833,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.5667
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.15
+    ],
+    [
+     "abs",
+     0.1667
+    ],
+    [
+     "stop",
+     1.8
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full30|day:rain2|classic": {
+   "end": {
+    "x": -1262.2556,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 7.7444,
+   "vmax": 8.3209,
+   "v0": 8.2585,
+   "stopInput": 6.9154,
+   "stopInputSec": 1.7667,
+   "stopForce": 6.7785,
+   "stopForceSec": 1.75,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.55
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.15
+    ],
+    [
+     "abs",
+     0.15
+    ],
+    [
+     "stop",
+     1.8667
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full30|day:rain2|four": {
+   "end": {
+    "x": -1261.3913,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 8.5567,
+   "vmax": 8.3222,
+   "v0": 8.2623,
+   "stopInput": 7.7275,
+   "stopInputSec": 1.8833,
+   "stopForce": 7.5904,
+   "stopForceSec": 1.8667,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.55
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.15
+    ],
+    [
+     "abs",
+     0.15
+    ],
+    [
+     "stop",
+     1.9833
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full30|day:snow|classic": {
+   "end": {
+    "x": -1258.7387,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 11.2613,
+   "vmax": 8.3209,
+   "v0": 8.2585,
+   "stopInput": 10.4322,
+   "stopInputSec": 2.75,
+   "stopForce": 10.2953,
+   "stopForceSec": 2.7333,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.5333
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.1333
+    ],
+    [
+     "abs",
+     0.1333
+    ],
+    [
+     "stop",
+     2.85
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full30|day:snow|four": {
+   "end": {
+    "x": -1257.0288,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 12.9192,
+   "vmax": 8.3223,
+   "v0": 8.2627,
+   "stopInput": 12.09,
+   "stopInputSec": 2.9667,
+   "stopForce": 11.9528,
+   "stopForceSec": 2.95,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.5333
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.1333
+    ],
+    [
+     "abs",
+     0.1333
+    ],
+    [
+     "stop",
+     3.0667
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full40|day:clear|classic": {
+   "end": {
+    "x": -1260.8263,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 9.1737,
+   "vmax": 11.1016,
+   "v0": 11.0539,
+   "stopInput": 8.066,
+   "stopInputSec": 1.4833,
+   "stopForce": 7.8824,
+   "stopForceSec": 1.4667,
+   "viol": [
+    "hardBrake"
+   ],
+   "violT": [
+    0.4333
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.2167
+    ],
+    [
+     "abs",
+     0.25
+    ],
+    [
+     "stop",
+     1.5833
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full40|day:clear|four": {
+   "end": {
+    "x": -1260.1884,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 9.7422,
+   "vmax": 11.1026,
+   "v0": 11.0567,
+   "stopInput": 8.6342,
+   "stopInputSec": 1.5833,
+   "stopForce": 8.4506,
+   "stopForceSec": 1.5667,
+   "viol": [
+    "hardBrake"
+   ],
+   "violT": [
+    0.45
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.2167
+    ],
+    [
+     "abs",
+     0.2167
+    ],
+    [
+     "stop",
+     1.6833
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full40|day:rain1|classic": {
+   "end": {
+    "x": -1257.5106,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 12.4894,
+   "vmax": 11.1016,
+   "v0": 11.0539,
+   "stopInput": 11.3816,
+   "stopInputSec": 2.1333,
+   "stopForce": 11.1981,
+   "stopForceSec": 2.1167,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.5667
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.15
+    ],
+    [
+     "abs",
+     0.1667
+    ],
+    [
+     "stop",
+     2.2333
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full40|day:rain1|four": {
+   "end": {
+    "x": -1256.362,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 13.5686,
+   "vmax": 11.1026,
+   "v0": 11.0568,
+   "stopInput": 12.4607,
+   "stopInputSec": 2.2667,
+   "stopForce": 12.277,
+   "stopForceSec": 2.25,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.5667
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.15
+    ],
+    [
+     "abs",
+     0.1667
+    ],
+    [
+     "stop",
+     2.3667
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full40|day:rain2|classic": {
+   "end": {
+    "x": -1256.4121,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 13.5879,
+   "vmax": 11.1016,
+   "v0": 11.0539,
+   "stopInput": 12.4801,
+   "stopInputSec": 2.35,
+   "stopForce": 12.2966,
+   "stopForceSec": 2.3333,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.55
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.15
+    ],
+    [
+     "abs",
+     0.15
+    ],
+    [
+     "stop",
+     2.45
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full40|day:rain2|four": {
+   "end": {
+    "x": -1255.0608,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 14.8698,
+   "vmax": 11.1026,
+   "v0": 11.0568,
+   "stopInput": 13.7618,
+   "stopInputSec": 2.5167,
+   "stopForce": 13.5781,
+   "stopForceSec": 2.5,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.55
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.15
+    ],
+    [
+     "abs",
+     0.15
+    ],
+    [
+     "stop",
+     2.6167
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full40|day:snow|classic": {
+   "end": {
+    "x": -1249.9854,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 20.0146,
+   "vmax": 11.1016,
+   "v0": 11.0539,
+   "stopInput": 18.9069,
+   "stopInputSec": 3.65,
+   "stopForce": 18.7233,
+   "stopForceSec": 3.6333,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.5333
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.1333
+    ],
+    [
+     "abs",
+     0.1333
+    ],
+    [
+     "stop",
+     3.75
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full40|day:snow|four": {
+   "end": {
+    "x": -1247.2697,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 22.6609,
+   "vmax": 11.1027,
+   "v0": 11.0569,
+   "stopInput": 21.5529,
+   "stopInputSec": 3.9333,
+   "stopForce": 21.3691,
+   "stopForceSec": 3.9167,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.5333
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.1333
+    ],
+    [
+     "abs",
+     0.1333
+    ],
+    [
+     "stop",
+     4.0333
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full60|day:clear|classic": {
+   "end": {
+    "x": -1250.4292,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 19.5708,
+   "vmax": 16.6562,
+   "v0": 16.6039,
+   "stopInput": 17.9078,
+   "stopInputSec": 2.1833,
+   "stopForce": 17.6318,
+   "stopForceSec": 2.1667,
+   "viol": [
+    "hardBrake"
+   ],
+   "violT": [
+    0.4333
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.2167
+    ],
+    [
+     "abs",
+     0.25
+    ],
+    [
+     "stop",
+     2.2833
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full60|day:clear|four": {
+   "end": {
+    "x": -1249.1064,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 20.7895,
+   "vmax": 16.6575,
+   "v0": 16.6072,
+   "stopInput": 19.1263,
+   "stopInputSec": 2.3167,
+   "stopForce": 18.8501,
+   "stopForceSec": 2.3,
+   "viol": [
+    "hardBrake"
+   ],
+   "violT": [
+    0.45
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.2167
+    ],
+    [
+     "abs",
+     0.2167
+    ],
+    [
+     "stop",
+     2.4167
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full60|day:rain1|classic": {
+   "end": {
+    "x": -1242.8661,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 27.1339,
+   "vmax": 16.6562,
+   "v0": 16.6039,
+   "stopInput": 25.4709,
+   "stopInputSec": 3.15,
+   "stopForce": 25.1949,
+   "stopForceSec": 3.1333,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.5667
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.15
+    ],
+    [
+     "abs",
+     0.1667
+    ],
+    [
+     "stop",
+     3.25
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full60|day:rain1|four": {
+   "end": {
+    "x": -1240.3963,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 29.4996,
+   "vmax": 16.6576,
+   "v0": 16.6073,
+   "stopInput": 27.8364,
+   "stopInputSec": 3.3667,
+   "stopForce": 27.5602,
+   "stopForceSec": 3.35,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.5667
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.15
+    ],
+    [
+     "abs",
+     0.1667
+    ],
+    [
+     "stop",
+     3.4667
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full60|day:rain2|classic": {
+   "end": {
+    "x": -1240.3944,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 29.6056,
+   "vmax": 16.6562,
+   "v0": 16.6039,
+   "stopInput": 27.9426,
+   "stopInputSec": 3.4667,
+   "stopForce": 27.6666,
+   "stopForceSec": 3.45,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.55
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.15
+    ],
+    [
+     "abs",
+     0.15
+    ],
+    [
+     "stop",
+     3.5667
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full60|day:rain2|four": {
+   "end": {
+    "x": -1237.4774,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 32.4184,
+   "vmax": 16.6576,
+   "v0": 16.6073,
+   "stopInput": 30.7552,
+   "stopInputSec": 3.7333,
+   "stopForce": 30.479,
+   "stopForceSec": 3.7167,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.5667
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.15
+    ],
+    [
+     "abs",
+     0.1667
+    ],
+    [
+     "stop",
+     3.8333
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full60|day:snow|classic": {
+   "end": {
+    "x": -1226.3041,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 43.6959,
+   "vmax": 16.6562,
+   "v0": 16.6039,
+   "stopInput": 42.0329,
+   "stopInputSec": 5.3167,
+   "stopForce": 41.7569,
+   "stopForceSec": 5.3,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.5333
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.1333
+    ],
+    [
+     "abs",
+     0.1333
+    ],
+    [
+     "stop",
+     5.4167
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full60|day:snow|four": {
+   "end": {
+    "x": -1220.1593,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 49.7365,
+   "vmax": 16.6576,
+   "v0": 16.6074,
+   "stopInput": 48.0733,
+   "stopInputSec": 5.85,
+   "stopForce": 47.797,
+   "stopForceSec": 5.8333,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.5333
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.1333
+    ],
+    [
+     "abs",
+     0.1333
+    ],
+    [
+     "stop",
+     5.95
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full80|day:clear|classic": {
+   "end": {
+    "x": -1236.2733,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 33.7267,
+   "vmax": 22.2105,
+   "v0": 22.1517,
+   "stopInput": 31.5086,
+   "stopInputSec": 2.8667,
+   "stopForce": 31.1402,
+   "stopForceSec": 2.85,
+   "viol": [
+    "hardBrake"
+   ],
+   "violT": [
+    0.4333
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.2167
+    ],
+    [
+     "abs",
+     0.25
+    ],
+    [
+     "stop",
+     2.9667
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full80|day:clear|four": {
+   "end": {
+    "x": -1234.0075,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 35.8536,
+   "vmax": 22.2121,
+   "v0": 22.1556,
+   "stopInput": 33.6352,
+   "stopInputSec": 3.0667,
+   "stopForce": 33.2666,
+   "stopForceSec": 3.05,
+   "viol": [
+    "hardBrake"
+   ],
+   "violT": [
+    0.45
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.2167
+    ],
+    [
+     "abs",
+     0.2333
+    ],
+    [
+     "stop",
+     3.1667
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full80|day:rain1|classic": {
+   "end": {
+    "x": -1222.7828,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 47.2172,
+   "vmax": 22.2105,
+   "v0": 22.1517,
+   "stopInput": 44.9991,
+   "stopInputSec": 4.1667,
+   "stopForce": 44.6306,
+   "stopForceSec": 4.15,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.5667
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.15
+    ],
+    [
+     "abs",
+     0.1667
+    ],
+    [
+     "stop",
+     4.2667
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full80|day:rain1|four": {
+   "end": {
+    "x": -1218.5796,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 51.2815,
+   "vmax": 22.2121,
+   "v0": 22.1557,
+   "stopInput": 49.0632,
+   "stopInputSec": 4.4667,
+   "stopForce": 48.6945,
+   "stopForceSec": 4.45,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.5667
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.15
+    ],
+    [
+     "abs",
+     0.1667
+    ],
+    [
+     "stop",
+     4.5667
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full80|day:rain2|classic": {
+   "end": {
+    "x": -1218.4203,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 51.5797,
+   "vmax": 22.2105,
+   "v0": 22.1517,
+   "stopInput": 49.3616,
+   "stopInputSec": 4.5833,
+   "stopForce": 48.9931,
+   "stopForceSec": 4.5667,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.55
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.15
+    ],
+    [
+     "abs",
+     0.15
+    ],
+    [
+     "stop",
+     4.6833
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full80|day:rain2|four": {
+   "end": {
+    "x": -1213.4504,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 56.4107,
+   "vmax": 22.2121,
+   "v0": 22.1557,
+   "stopInput": 54.1923,
+   "stopInputSec": 4.9333,
+   "stopForce": 53.8236,
+   "stopForceSec": 4.9167,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.5667
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.15
+    ],
+    [
+     "abs",
+     0.1667
+    ],
+    [
+     "stop",
+     5.0333
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full80|day:snow|classic": {
+   "end": {
+    "x": -1193.6981,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 76.3019,
+   "vmax": 22.2105,
+   "v0": 22.1517,
+   "stopInput": 74.0838,
+   "stopInputSec": 6.9833,
+   "stopForce": 73.7153,
+   "stopForceSec": 6.9667,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.5333
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.1333
+    ],
+    [
+     "abs",
+     0.1333
+    ],
+    [
+     "stop",
+     7.0833
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full80|day:snow|four": {
+   "end": {
+    "x": -1183.2642,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 86.5969,
+   "vmax": 22.2122,
+   "v0": 22.1558,
+   "stopInput": 84.3785,
+   "stopInputSec": 7.7333,
+   "stopForce": 84.0098,
+   "stopForceSec": 7.7167,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.5333
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.1333
+    ],
+    [
+     "abs",
+     0.1333
+    ],
+    [
+     "stop",
+     7.8333
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full100|day:clear|classic": {
+   "end": {
+    "x": -1218.411,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 51.589,
+   "vmax": 27.7644,
+   "v0": 27.6973,
+   "stopInput": 48.816,
+   "stopInputSec": 3.5667,
+   "stopForce": 48.3551,
+   "stopForceSec": 3.55,
+   "viol": [
+    "hardBrake"
+   ],
+   "violT": [
+    0.4333
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.2167
+    ],
+    [
+     "abs",
+     0.25
+    ],
+    [
+     "stop",
+     3.6667
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full100|day:clear|four": {
+   "end": {
+    "x": -1215.026,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 54.8005,
+   "vmax": 27.7663,
+   "v0": 27.7018,
+   "stopInput": 52.0271,
+   "stopInputSec": 3.8,
+   "stopForce": 51.566,
+   "stopForceSec": 3.7833,
+   "viol": [
+    "hardBrake"
+   ],
+   "violT": [
+    0.45
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.2167
+    ],
+    [
+     "abs",
+     0.2333
+    ],
+    [
+     "stop",
+     3.9
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full100|day:rain1|classic": {
+   "end": {
+    "x": -1197.5382,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 72.4618,
+   "vmax": 27.7644,
+   "v0": 27.6973,
+   "stopInput": 69.6887,
+   "stopInputSec": 5.15,
+   "stopForce": 69.2278,
+   "stopForceSec": 5.1333,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.5667
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.15
+    ],
+    [
+     "abs",
+     0.1667
+    ],
+    [
+     "stop",
+     5.25
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full100|day:rain1|four": {
+   "end": {
+    "x": -1191.1878,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 78.6386,
+   "vmax": 27.7663,
+   "v0": 27.7019,
+   "stopInput": 75.8652,
+   "stopInputSec": 5.5333,
+   "stopForce": 75.4041,
+   "stopForceSec": 5.5167,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.5667
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.15
+    ],
+    [
+     "abs",
+     0.1667
+    ],
+    [
+     "stop",
+     5.6333
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full100|day:rain2|classic": {
+   "end": {
+    "x": -1190.7645,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 79.2355,
+   "vmax": 27.7644,
+   "v0": 27.6973,
+   "stopInput": 76.4624,
+   "stopInputSec": 5.6667,
+   "stopForce": 76.0015,
+   "stopForceSec": 5.65,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.55
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.15
+    ],
+    [
+     "abs",
+     0.15
+    ],
+    [
+     "stop",
+     5.7667
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full100|day:rain2|four": {
+   "end": {
+    "x": -1183.3192,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 86.5072,
+   "vmax": 27.7663,
+   "v0": 27.7019,
+   "stopInput": 83.7338,
+   "stopInputSec": 6.1167,
+   "stopForce": 83.2727,
+   "stopForceSec": 6.1,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.5667
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.15
+    ],
+    [
+     "abs",
+     0.1667
+    ],
+    [
+     "stop",
+     6.2167
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full100|day:snow|classic": {
+   "end": {
+    "x": -1152.8592,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 117.1408,
+   "vmax": 27.7644,
+   "v0": 27.6973,
+   "stopInput": 114.3677,
+   "stopInputSec": 8.6,
+   "stopForce": 113.9068,
+   "stopForceSec": 8.5833,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.5333
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.1333
+    ],
+    [
+     "abs",
+     0.1333
+    ],
+    [
+     "stop",
+     8.7
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "full100|day:snow|four": {
+   "end": {
+    "x": -1137.3624,
+    "z": 1620,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 132.464,
+   "vmax": 27.7664,
+   "v0": 27.702,
+   "stopInput": 129.6906,
+   "stopInputSec": 9.55,
+   "stopForce": 129.2294,
+   "stopForceSec": 9.5333,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.55
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.1
+    ],
+    [
+     "brakeForce",
+     0.1167
+    ],
+    [
+     "brakeFull",
+     0.1333
+    ],
+    [
+     "abs",
+     0.15
+    ],
+    [
+     "stop",
+     9.65
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 0,
+   "dh": 0
+  },
+  "brkturn40|day:clear|classic": {
+   "end": {
+    "x": -736.4275,
+    "z": 1231.5983,
+    "h": 1.0322,
+    "v": 0
+   },
+   "odo": 14.4068,
+   "vmax": 11.2753,
+   "v0": 11.2753,
+   "stopInput": 8.8213,
+   "stopInputSec": 1.55,
+   "stopForce": 8.6338,
+   "stopForceSec": 1.5333,
+   "viol": [
+    "hardBrake"
+   ],
+   "violT": [
+    0.85
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.5
+    ],
+    [
+     "brakeForce",
+     0.5167
+    ],
+    [
+     "abs",
+     0.5833
+    ],
+    [
+     "brakeFull",
+     0.6167
+    ],
+    [
+     "stop",
+     2.05
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 4.3912,
+   "dh": 0.5312
+  },
+  "brkturn40|day:clear|four": {
+   "end": {
+    "x": -735.8591,
+    "z": 1231.4773,
+    "h": 0.9889,
+    "v": 0
+   },
+   "odo": 14.9754,
+   "vmax": 11.2099,
+   "v0": 11.2099,
+   "stopInput": 9.401,
+   "stopInputSec": 1.6667,
+   "stopForce": 9.2145,
+   "stopForceSec": 1.65,
+   "viol": [
+    "hardBrake"
+   ],
+   "violT": [
+    0.9
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.5
+    ],
+    [
+     "brakeForce",
+     0.5167
+    ],
+    [
+     "abs",
+     0.5833
+    ],
+    [
+     "brakeFull",
+     0.6167
+    ],
+    [
+     "stop",
+     2.1667
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 4.5127,
+   "dh": 0.5745
+  },
+  "brkturn40|day:rain1|classic": {
+   "end": {
+    "x": -732.6509,
+    "z": 1230.2156,
+    "h": 0.9896,
+    "v": 0
+   },
+   "odo": 18.4788,
+   "vmax": 11.2753,
+   "v0": 11.2753,
+   "stopInput": 12.8933,
+   "stopInputSec": 2.2833,
+   "stopForce": 12.7057,
+   "stopForceSec": 2.2667,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.9167
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.5
+    ],
+    [
+     "brakeForce",
+     0.5167
+    ],
+    [
+     "abs",
+     0.5167
+    ],
+    [
+     "brakeFull",
+     0.55
+    ],
+    [
+     "stop",
+     2.7833
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 5.7745,
+   "dh": 0.5743
+  },
+  "brkturn40|day:rain1|four": {
+   "end": {
+    "x": -731.6155,
+    "z": 1228.5562,
+    "h": 0.817,
+    "v": 0
+   },
+   "odo": 20.2276,
+   "vmax": 11.2072,
+   "v0": 11.2071,
+   "stopInput": 14.6528,
+   "stopInputSec": 2.5167,
+   "stopForce": 14.4664,
+   "stopForceSec": 2.5,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.95
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.5
+    ],
+    [
+     "brakeForce",
+     0.5167
+    ],
+    [
+     "brakeFull",
+     0.55
+    ],
+    [
+     "abs",
+     0.55
+    ],
+    [
+     "stop",
+     3.0167
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 7.4339,
+   "dh": 0.7464
+  },
+  "brkturn40|day:rain2|classic": {
+   "end": {
+    "x": -731.3671,
+    "z": 1230.1502,
+    "h": 1.0007,
+    "v": 0
+   },
+   "odo": 19.7276,
+   "vmax": 11.2753,
+   "v0": 11.2753,
+   "stopInput": 14.1421,
+   "stopInputSec": 2.5167,
+   "stopForce": 13.9544,
+   "stopForceSec": 2.5,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.9167
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.5
+    ],
+    [
+     "brakeForce",
+     0.5167
+    ],
+    [
+     "abs",
+     0.5167
+    ],
+    [
+     "brakeFull",
+     0.55
+    ],
+    [
+     "stop",
+     3.0167
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 5.8408,
+   "dh": 0.5638
+  },
+  "brkturn40|day:rain2|four": {
+   "end": {
+    "x": -729.9995,
+    "z": 1227.2667,
+    "h": 0.7507,
+    "v": 0
+   },
+   "odo": 22.3628,
+   "vmax": 11.1676,
+   "v0": 11.1676,
+   "stopInput": 16.8042,
+   "stopInputSec": 2.85,
+   "stopForce": 16.6185,
+   "stopForceSec": 2.8333,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.95
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.5
+    ],
+    [
+     "brakeForce",
+     0.5167
+    ],
+    [
+     "brakeFull",
+     0.55
+    ],
+    [
+     "abs",
+     0.55
+    ],
+    [
+     "stop",
+     3.35
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 8.7234,
+   "dh": 0.8127
+  },
+  "brkturn40|day:snow|classic": {
+   "end": {
+    "x": -724.2066,
+    "z": 1229.6766,
+    "h": 1.0307,
+    "v": 0
+   },
+   "odo": 26.8036,
+   "vmax": 11.2753,
+   "v0": 11.2753,
+   "stopInput": 21.2181,
+   "stopInputSec": 3.8833,
+   "stopForce": 21.0304,
+   "stopForceSec": 3.8667,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.9167
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.5
+    ],
+    [
+     "brakeForce",
+     0.5167
+    ],
+    [
+     "abs",
+     0.5167
+    ],
+    [
+     "brakeFull",
+     0.5333
+    ],
+    [
+     "stop",
+     4.3833
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 6.3179,
+   "dh": 0.5362
+  },
+  "brkturn40|day:snow|four": {
+   "end": {
+    "x": -719.8366,
+    "z": 1220.5779,
+    "h": 0.5088,
+    "v": 0
+   },
+   "odo": 35.4105,
+   "vmax": 11.1009,
+   "v0": 10.988,
+   "stopInput": 29.9195,
+   "stopInputSec": 4.9333,
+   "stopForce": 29.7367,
+   "stopForceSec": 4.9167,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.9333
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.5
+    ],
+    [
+     "brakeForce",
+     0.5167
+    ],
+    [
+     "brakeFull",
+     0.5333
+    ],
+    [
+     "abs",
+     0.5333
+    ],
+    [
+     "stop",
+     5.4333
+    ]
+   ],
+   "vEnd": 0,
+   "drift": 15.4123,
+   "dh": 1.0547
+  },
+  "launch|day:clear|classic": {
+   "end": {
+    "x": -699.7473,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 13.4348
+   },
+   "odo": 56.2527,
+   "vmax": 14.0803,
+   "t30": 3.5,
+   "t50": 5.5,
+   "viol": [
+    "speed"
+   ],
+   "violT": [
+    6.1167
+   ],
+   "score": 90,
+   "major": false,
+   "events": []
+  },
+  "launch|day:clear|four": {
+   "end": {
+    "x": -701.6031,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 13.1208
+   },
+   "odo": 54.4788,
+   "vmax": 13.737,
+   "t30": 3.6,
+   "t50": null,
+   "viol": [
+    "speed"
+   ],
+   "violT": [
+    6.2333
+   ],
+   "score": 90,
+   "major": false,
+   "events": []
+  },
+  "launch|day:rain1|classic": {
+   "end": {
+    "x": -699.7473,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 13.4348
+   },
+   "odo": 56.2527,
+   "vmax": 14.0803,
+   "t30": 3.5,
+   "t50": 5.5,
+   "viol": [
+    "speed"
+   ],
+   "violT": [
+    6.1167
+   ],
+   "score": 90,
+   "major": false,
+   "events": []
+  },
+  "launch|day:rain1|four": {
+   "end": {
+    "x": -705.5854,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 12.0792
+   },
+   "odo": 50.4901,
+   "vmax": 12.6886,
+   "t30": 3.8,
+   "t50": null,
+   "viol": [
+    "speed"
+   ],
+   "violT": [
+    6.6
+   ],
+   "score": 90,
+   "major": false,
+   "events": []
+  },
+  "launch|day:rain2|classic": {
+   "end": {
+    "x": -699.7473,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 13.4348
+   },
+   "odo": 56.2527,
+   "vmax": 14.0803,
+   "t30": 3.5,
+   "t50": 5.5,
+   "viol": [
+    "speed"
+   ],
+   "violT": [
+    6.1167
+   ],
+   "score": 90,
+   "major": false,
+   "events": []
+  },
+  "launch|day:rain2|four": {
+   "end": {
+    "x": -709.6952,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 11.0139
+   },
+   "odo": 46.3736,
+   "vmax": 11.6297,
+   "t30": 4.1,
+   "t50": null,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "launch|day:snow|classic": {
+   "end": {
+    "x": -703.9646,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 12.3528
+   },
+   "odo": 52.0354,
+   "vmax": 12.9871,
+   "t30": 3.7,
+   "t50": null,
+   "viol": [
+    "speed"
+   ],
+   "violT": [
+    6.4667
+   ],
+   "score": 90,
+   "major": false,
+   "events": []
+  },
+  "launch|day:snow|four": {
+   "end": {
+    "x": -725.9588,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 6.934
+   },
+   "odo": 30.0845,
+   "vmax": 7.5408,
+   "t30": null,
+   "t50": null,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "brake30|day:clear|classic": {
+   "end": {
+    "x": -749.9061,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 6.0939,
+   "vmax": 8.3209,
+   "v0": 8.1836,
+   "stopInput": 4.4435,
+   "stopInputSec": 1.1,
+   "stopForce": 4.3078,
+   "stopForceSec": 1.0833,
+   "viol": [
+    "hardBrake"
+   ],
+   "violT": [
+    0.5333
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.2
+    ],
+    [
+     "brakeForce",
+     0.2167
+    ],
+    [
+     "brakeFull",
+     0.3167
+    ],
+    [
+     "abs",
+     0.35
+    ],
+    [
+     "stop",
+     1.3
+    ]
+   ]
+  },
+  "brake30|day:clear|four": {
+   "end": {
+    "x": -749.5037,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 6.4443,
+   "vmax": 8.3221,
+   "v0": 8.1902,
+   "stopInput": 4.7931,
+   "stopInputSec": 1.1833,
+   "stopForce": 4.6572,
+   "stopForceSec": 1.1667,
+   "viol": [
+    "hardBrake"
+   ],
+   "violT": [
+    0.55
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.2
+    ],
+    [
+     "brakeForce",
+     0.2167
+    ],
+    [
+     "brakeFull",
+     0.3167
+    ],
+    [
+     "abs",
+     0.3167
+    ],
+    [
+     "stop",
+     1.3833
+    ]
+   ]
+  },
+  "brake30|day:rain1|classic": {
+   "end": {
+    "x": -748.1347,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 7.8653,
+   "vmax": 8.3209,
+   "v0": 8.1836,
+   "stopInput": 6.2149,
+   "stopInputSec": 1.6,
+   "stopForce": 6.0793,
+   "stopForceSec": 1.5833,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.6667
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.2
+    ],
+    [
+     "brakeForce",
+     0.2167
+    ],
+    [
+     "brakeFull",
+     0.25
+    ],
+    [
+     "abs",
+     0.2667
+    ],
+    [
+     "stop",
+     1.8
+    ]
+   ]
+  },
+  "brake30|day:rain1|four": {
+   "end": {
+    "x": -747.4242,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 8.5238,
+   "vmax": 8.3221,
+   "v0": 8.1905,
+   "stopInput": 6.8725,
+   "stopInputSec": 1.7,
+   "stopForce": 6.7367,
+   "stopForceSec": 1.6833,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.6667
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.2
+    ],
+    [
+     "brakeForce",
+     0.2167
+    ],
+    [
+     "brakeFull",
+     0.25
+    ],
+    [
+     "abs",
+     0.2667
+    ],
+    [
+     "stop",
+     1.9
+    ]
+   ]
+  },
+  "brake30|day:rain2|classic": {
+   "end": {
+    "x": -747.5397,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 8.4603,
+   "vmax": 8.3209,
+   "v0": 8.1836,
+   "stopInput": 6.8099,
+   "stopInputSec": 1.75,
+   "stopForce": 6.6742,
+   "stopForceSec": 1.7333,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.65
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.2
+    ],
+    [
+     "brakeForce",
+     0.2167
+    ],
+    [
+     "brakeFull",
+     0.25
+    ],
+    [
+     "abs",
+     0.25
+    ],
+    [
+     "stop",
+     1.95
+    ]
+   ]
+  },
+  "brake30|day:rain2|four": {
+   "end": {
+    "x": -746.7075,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 9.2405,
+   "vmax": 8.3222,
+   "v0": 8.1906,
+   "stopInput": 7.5892,
+   "stopInputSec": 1.8667,
+   "stopForce": 7.4534,
+   "stopForceSec": 1.85,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.65
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.2
+    ],
+    [
+     "brakeForce",
+     0.2167
+    ],
+    [
+     "brakeFull",
+     0.25
+    ],
+    [
+     "abs",
+     0.25
+    ],
+    [
+     "stop",
+     2.0667
+    ]
+   ]
+  },
+  "brake30|day:snow|classic": {
+   "end": {
+    "x": -744.0702,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 11.9298,
+   "vmax": 8.3209,
+   "v0": 8.1836,
+   "stopInput": 10.2793,
+   "stopInputSec": 2.7333,
+   "stopForce": 10.1437,
+   "stopForceSec": 2.7167,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.6333
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.2
+    ],
+    [
+     "brakeForce",
+     0.2167
+    ],
+    [
+     "brakeFull",
+     0.2333
+    ],
+    [
+     "abs",
+     0.2333
+    ],
+    [
+     "stop",
+     2.9333
+    ]
+   ]
+  },
+  "brake30|day:snow|four": {
+   "end": {
+    "x": -742.4157,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 13.5322,
+   "vmax": 8.3223,
+   "v0": 8.1911,
+   "stopInput": 11.8809,
+   "stopInputSec": 2.9333,
+   "stopForce": 11.7449,
+   "stopForceSec": 2.9167,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.6333
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.2
+    ],
+    [
+     "brakeForce",
+     0.2167
+    ],
+    [
+     "brakeFull",
+     0.2333
+    ],
+    [
+     "abs",
+     0.2333
+    ],
+    [
+     "stop",
+     3.1333
+    ]
+   ]
+  },
+  "brake50|day:clear|classic": {
+   "end": {
+    "x": -740.8124,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 15.1876,
+   "vmax": 13.8789,
+   "v0": 13.7695,
+   "stopInput": 12.4227,
+   "stopInputSec": 1.8167,
+   "stopForce": 12.1939,
+   "stopForceSec": 1.8,
+   "viol": [
+    "hardBrake"
+   ],
+   "violT": [
+    0.5333
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.2
+    ],
+    [
+     "brakeForce",
+     0.2167
+    ],
+    [
+     "brakeFull",
+     0.3167
+    ],
+    [
+     "abs",
+     0.35
+    ],
+    [
+     "stop",
+     2.0167
+    ]
+   ]
+  },
+  "brake50|day:clear|four": {
+   "end": {
+    "x": -739.8894,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 16.0238,
+   "vmax": 13.8801,
+   "v0": 13.7749,
+   "stopInput": 13.2583,
+   "stopInputSec": 1.95,
+   "stopForce": 13.0294,
+   "stopForceSec": 1.9333,
+   "viol": [
+    "hardBrake"
+   ],
+   "violT": [
+    0.55
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.2
+    ],
+    [
+     "brakeForce",
+     0.2167
+    ],
+    [
+     "brakeFull",
+     0.3167
+    ],
+    [
+     "abs",
+     0.3167
+    ],
+    [
+     "stop",
+     2.15
+    ]
+   ]
+  },
+  "brake50|day:rain1|classic": {
+   "end": {
+    "x": -735.6272,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 20.3728,
+   "vmax": 13.8789,
+   "v0": 13.7695,
+   "stopInput": 17.6079,
+   "stopInputSec": 2.6333,
+   "stopForce": 17.3792,
+   "stopForceSec": 2.6167,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.6667
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.2
+    ],
+    [
+     "brakeForce",
+     0.2167
+    ],
+    [
+     "brakeFull",
+     0.25
+    ],
+    [
+     "abs",
+     0.2667
+    ],
+    [
+     "stop",
+     2.8333
+    ]
+   ]
+  },
+  "brake50|day:rain1|four": {
+   "end": {
+    "x": -733.911,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 22.0023,
+   "vmax": 13.8801,
+   "v0": 13.7749,
+   "stopInput": 19.2368,
+   "stopInputSec": 2.8167,
+   "stopForce": 19.0078,
+   "stopForceSec": 2.8,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.6667
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.2
+    ],
+    [
+     "brakeForce",
+     0.2167
+    ],
+    [
+     "brakeFull",
+     0.25
+    ],
+    [
+     "abs",
+     0.2667
+    ],
+    [
+     "stop",
+     3.0167
+    ]
+   ]
+  },
+  "brake50|day:rain2|classic": {
+   "end": {
+    "x": -733.9186,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 22.0814,
+   "vmax": 13.8789,
+   "v0": 13.7695,
+   "stopInput": 19.3165,
+   "stopInputSec": 2.9,
+   "stopForce": 19.0877,
+   "stopForceSec": 2.8833,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.65
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.2
+    ],
+    [
+     "brakeForce",
+     0.2167
+    ],
+    [
+     "brakeFull",
+     0.25
+    ],
+    [
+     "abs",
+     0.25
+    ],
+    [
+     "stop",
+     3.1
+    ]
+   ]
+  },
+  "brake50|day:rain2|four": {
+   "end": {
+    "x": -731.8954,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 24.0179,
+   "vmax": 13.8801,
+   "v0": 13.775,
+   "stopInput": 21.2524,
+   "stopInputSec": 3.1167,
+   "stopForce": 21.0233,
+   "stopForceSec": 3.1,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.6667
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.2
+    ],
+    [
+     "brakeForce",
+     0.2167
+    ],
+    [
+     "brakeFull",
+     0.25
+    ],
+    [
+     "abs",
+     0.2667
+    ],
+    [
+     "stop",
+     3.3167
+    ]
+   ]
+  },
+  "brake50|day:snow|classic": {
+   "end": {
+    "x": -724.1343,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 31.8657,
+   "vmax": 13.8789,
+   "v0": 13.7695,
+   "stopInput": 29.1009,
+   "stopInputSec": 4.4667,
+   "stopForce": 28.8721,
+   "stopForceSec": 4.45,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.6333
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.2
+    ],
+    [
+     "brakeForce",
+     0.2167
+    ],
+    [
+     "brakeFull",
+     0.2333
+    ],
+    [
+     "abs",
+     0.2333
+    ],
+    [
+     "stop",
+     4.6667
+    ]
+   ]
+  },
+  "brake50|day:snow|four": {
+   "end": {
+    "x": -719.8746,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 0
+   },
+   "odo": 36.0387,
+   "vmax": 13.8802,
+   "v0": 13.7752,
+   "stopInput": 33.2732,
+   "stopInputSec": 4.8833,
+   "stopForce": 33.0441,
+   "stopForceSec": 4.8667,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.6333
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.2
+    ],
+    [
+     "brakeForce",
+     0.2167
+    ],
+    [
+     "brakeFull",
+     0.2333
+    ],
+    [
+     "abs",
+     0.2333
+    ],
+    [
+     "stop",
+     5.0833
+    ]
+   ]
+  },
+  "circleR|day:clear|classic": {
+   "end": {
+    "x": -722.4843,
+    "z": 1207.9365,
+    "h": 0.9543,
+    "v": 1.7328
+   },
+   "odo": 58.7899,
+   "vmax": 1.7328,
+   "rRear": 8.1231,
+   "rFrontOut": 9.2089,
+   "innerDiff": 0.4118,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "circleR|day:clear|four": {
+   "end": {
+    "x": -722.2041,
+    "z": 1207.8062,
+    "h": 0.9918,
+    "v": 1.7423
+   },
+   "odo": 59.0985,
+   "vmax": 1.7423,
+   "rRear": 8.1236,
+   "rFrontOut": 9.2094,
+   "innerDiff": 0.4118,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "circleR|day:rain1|classic": {
+   "end": {
+    "x": -722.4843,
+    "z": 1207.9365,
+    "h": 0.9543,
+    "v": 1.7328
+   },
+   "odo": 58.7899,
+   "vmax": 1.7328,
+   "rRear": 8.1231,
+   "rFrontOut": 9.2089,
+   "innerDiff": 0.4118,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "circleR|day:rain1|four": {
+   "end": {
+    "x": -722.2047,
+    "z": 1207.8065,
+    "h": 0.9918,
+    "v": 1.7423
+   },
+   "odo": 59.0979,
+   "vmax": 1.7423,
+   "rRear": 8.1236,
+   "rFrontOut": 9.2094,
+   "innerDiff": 0.4118,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "circleR|day:rain2|classic": {
+   "end": {
+    "x": -722.4843,
+    "z": 1207.9365,
+    "h": 0.9543,
+    "v": 1.7328
+   },
+   "odo": 58.7899,
+   "vmax": 1.7328,
+   "rRear": 8.1231,
+   "rFrontOut": 9.2089,
+   "innerDiff": 0.4118,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "circleR|day:rain2|four": {
+   "end": {
+    "x": -722.2048,
+    "z": 1207.8065,
+    "h": 0.9917,
+    "v": 1.7423
+   },
+   "odo": 59.0978,
+   "vmax": 1.7423,
+   "rRear": 8.1236,
+   "rFrontOut": 9.2094,
+   "innerDiff": 0.4118,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "circleR|day:snow|classic": {
+   "end": {
+    "x": -722.4843,
+    "z": 1207.9365,
+    "h": 0.9543,
+    "v": 1.7328
+   },
+   "odo": 58.7899,
+   "vmax": 1.7328,
+   "rRear": 8.1231,
+   "rFrontOut": 9.2089,
+   "innerDiff": 0.4118,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "circleR|day:snow|four": {
+   "end": {
+    "x": -722.2046,
+    "z": 1207.8064,
+    "h": 0.9918,
+    "v": 1.7423
+   },
+   "odo": 59.098,
+   "vmax": 1.7423,
+   "rRear": 8.1236,
+   "rFrontOut": 9.2094,
+   "innerDiff": 0.4118,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "circleL|day:clear|classic": {
+   "end": {
+    "x": -711.5157,
+    "z": 1207.9365,
+    "h": -0.9543,
+    "v": 1.7328
+   },
+   "odo": 58.7899,
+   "vmax": 1.7328,
+   "rRear": 8.1231,
+   "rFrontOut": 9.2089,
+   "innerDiff": 0.4118,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "circleL|day:clear|four": {
+   "end": {
+    "x": -711.7959,
+    "z": 1207.8062,
+    "h": -0.9918,
+    "v": 1.7423
+   },
+   "odo": 59.0985,
+   "vmax": 1.7423,
+   "rRear": 8.1236,
+   "rFrontOut": 9.2094,
+   "innerDiff": 0.4118,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "circleL|day:rain1|classic": {
+   "end": {
+    "x": -711.5157,
+    "z": 1207.9365,
+    "h": -0.9543,
+    "v": 1.7328
+   },
+   "odo": 58.7899,
+   "vmax": 1.7328,
+   "rRear": 8.1231,
+   "rFrontOut": 9.2089,
+   "innerDiff": 0.4118,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "circleL|day:rain1|four": {
+   "end": {
+    "x": -711.7953,
+    "z": 1207.8065,
+    "h": -0.9918,
+    "v": 1.7423
+   },
+   "odo": 59.0979,
+   "vmax": 1.7423,
+   "rRear": 8.1236,
+   "rFrontOut": 9.2094,
+   "innerDiff": 0.4118,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "circleL|day:rain2|classic": {
+   "end": {
+    "x": -711.5157,
+    "z": 1207.9365,
+    "h": -0.9543,
+    "v": 1.7328
+   },
+   "odo": 58.7899,
+   "vmax": 1.7328,
+   "rRear": 8.1231,
+   "rFrontOut": 9.2089,
+   "innerDiff": 0.4118,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "circleL|day:rain2|four": {
+   "end": {
+    "x": -711.7952,
+    "z": 1207.8065,
+    "h": -0.9917,
+    "v": 1.7423
+   },
+   "odo": 59.0978,
+   "vmax": 1.7423,
+   "rRear": 8.1236,
+   "rFrontOut": 9.2094,
+   "innerDiff": 0.4118,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "circleL|day:snow|classic": {
+   "end": {
+    "x": -711.5157,
+    "z": 1207.9365,
+    "h": -0.9543,
+    "v": 1.7328
+   },
+   "odo": 58.7899,
+   "vmax": 1.7328,
+   "rRear": 8.1231,
+   "rFrontOut": 9.2089,
+   "innerDiff": 0.4118,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "circleL|day:snow|four": {
+   "end": {
+    "x": -711.7954,
+    "z": 1207.8064,
+    "h": -0.9918,
+    "v": 1.7423
+   },
+   "odo": 59.098,
+   "vmax": 1.7423,
+   "rRear": 8.1236,
+   "rFrontOut": 9.2094,
+   "innerDiff": 0.4118,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "lockR|day:clear|classic": {
+   "end": {
+    "x": -715.9362,
+    "z": 1211.9414,
+    "h": 1.8168,
+    "v": 1.7328
+   },
+   "odo": 31.0647,
+   "vmax": 1.7328,
+   "rRear": 3.8353,
+   "rFrontOut": 5.2138,
+   "innerDiff": 0.8835,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "lockR|day:clear|four": {
+   "end": {
+    "x": -715.6027,
+    "z": 1212.1849,
+    "h": 1.9185,
+    "v": 1.7571
+   },
+   "odo": 31.4597,
+   "vmax": 1.7571,
+   "rRear": 3.8358,
+   "rFrontOut": 5.2142,
+   "innerDiff": 0.8834,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "lockR|day:rain1|classic": {
+   "end": {
+    "x": -715.9362,
+    "z": 1211.9414,
+    "h": 1.8168,
+    "v": 1.7328
+   },
+   "odo": 31.0647,
+   "vmax": 1.7328,
+   "rRear": 3.8353,
+   "rFrontOut": 5.2138,
+   "innerDiff": 0.8835,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "lockR|day:rain1|four": {
+   "end": {
+    "x": -715.6025,
+    "z": 1212.1851,
+    "h": 1.9185,
+    "v": 1.7571
+   },
+   "odo": 31.4599,
+   "vmax": 1.7571,
+   "rRear": 3.8358,
+   "rFrontOut": 5.2142,
+   "innerDiff": 0.8834,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "lockR|day:rain2|classic": {
+   "end": {
+    "x": -715.9362,
+    "z": 1211.9414,
+    "h": 1.8168,
+    "v": 1.7328
+   },
+   "odo": 31.0647,
+   "vmax": 1.7328,
+   "rRear": 3.8353,
+   "rFrontOut": 5.2138,
+   "innerDiff": 0.8835,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "lockR|day:rain2|four": {
+   "end": {
+    "x": -715.6025,
+    "z": 1212.1851,
+    "h": 1.9186,
+    "v": 1.7571
+   },
+   "odo": 31.46,
+   "vmax": 1.7571,
+   "rRear": 3.8358,
+   "rFrontOut": 5.2142,
+   "innerDiff": 0.8834,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "lockR|day:snow|classic": {
+   "end": {
+    "x": -715.9362,
+    "z": 1211.9414,
+    "h": 1.8168,
+    "v": 1.7328
+   },
+   "odo": 31.0647,
+   "vmax": 1.7328,
+   "rRear": 3.8353,
+   "rFrontOut": 5.2138,
+   "innerDiff": 0.8835,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "lockR|day:snow|four": {
+   "end": {
+    "x": -715.6019,
+    "z": 1212.1856,
+    "h": 1.9187,
+    "v": 1.7571
+   },
+   "odo": 31.4607,
+   "vmax": 1.7571,
+   "rRear": 3.8358,
+   "rFrontOut": 5.2142,
+   "innerDiff": 0.8834,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "lockL|day:clear|classic": {
+   "end": {
+    "x": -718.0638,
+    "z": 1211.9414,
+    "h": -1.8168,
+    "v": 1.7328
+   },
+   "odo": 31.0647,
+   "vmax": 1.7328,
+   "rRear": 3.8353,
+   "rFrontOut": 5.2138,
+   "innerDiff": 0.8835,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "lockL|day:clear|four": {
+   "end": {
+    "x": -718.3973,
+    "z": 1212.1849,
+    "h": -1.9185,
+    "v": 1.7571
+   },
+   "odo": 31.4597,
+   "vmax": 1.7571,
+   "rRear": 3.8358,
+   "rFrontOut": 5.2142,
+   "innerDiff": 0.8834,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "lockL|day:rain1|classic": {
+   "end": {
+    "x": -718.0638,
+    "z": 1211.9414,
+    "h": -1.8168,
+    "v": 1.7328
+   },
+   "odo": 31.0647,
+   "vmax": 1.7328,
+   "rRear": 3.8353,
+   "rFrontOut": 5.2138,
+   "innerDiff": 0.8835,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "lockL|day:rain1|four": {
+   "end": {
+    "x": -718.3975,
+    "z": 1212.1851,
+    "h": -1.9185,
+    "v": 1.7571
+   },
+   "odo": 31.4599,
+   "vmax": 1.7571,
+   "rRear": 3.8358,
+   "rFrontOut": 5.2142,
+   "innerDiff": 0.8834,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "lockL|day:rain2|classic": {
+   "end": {
+    "x": -718.0638,
+    "z": 1211.9414,
+    "h": -1.8168,
+    "v": 1.7328
+   },
+   "odo": 31.0647,
+   "vmax": 1.7328,
+   "rRear": 3.8353,
+   "rFrontOut": 5.2138,
+   "innerDiff": 0.8835,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "lockL|day:rain2|four": {
+   "end": {
+    "x": -718.3975,
+    "z": 1212.1851,
+    "h": -1.9186,
+    "v": 1.7571
+   },
+   "odo": 31.46,
+   "vmax": 1.7571,
+   "rRear": 3.8358,
+   "rFrontOut": 5.2142,
+   "innerDiff": 0.8834,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "lockL|day:snow|classic": {
+   "end": {
+    "x": -718.0638,
+    "z": 1211.9414,
+    "h": -1.8168,
+    "v": 1.7328
+   },
+   "odo": 31.0647,
+   "vmax": 1.7328,
+   "rRear": 3.8353,
+   "rFrontOut": 5.2138,
+   "innerDiff": 0.8835,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "lockL|day:snow|four": {
+   "end": {
+    "x": -718.3981,
+    "z": 1212.1856,
+    "h": -1.9187,
+    "v": 1.7571
+   },
+   "odo": 31.4607,
+   "vmax": 1.7571,
+   "rRear": 3.8358,
+   "rFrontOut": 5.2142,
+   "innerDiff": 0.8834,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "fastR|day:clear|classic": {
+   "end": {
+    "x": -718.8229,
+    "z": 1206.3413,
+    "h": 1.3823,
+    "v": 7.954
+   },
+   "odo": 66.8236,
+   "vmax": 7.954,
+   "rRear": 8.7902,
+   "rFrontOut": 9.8681,
+   "innerDiff": 0.3793,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "fastR|day:clear|four": {
+   "end": {
+    "x": -725.166,
+    "z": 1209.3128,
+    "h": 0.5994,
+    "v": 6.4855
+   },
+   "odo": 60.4369,
+   "vmax": 6.4855,
+   "rRear": 8.8614,
+   "rFrontOut": 9.8629,
+   "innerDiff": 0.3761,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "fastR|day:rain1|classic": {
+   "end": {
+    "x": -730.6887,
+    "z": 1207.3431,
+    "h": 0.3577,
+    "v": 7.954
+   },
+   "odo": 66.8236,
+   "vmax": 7.954,
+   "rRear": 11.0199,
+   "rFrontOut": 12.2637,
+   "innerDiff": 0.2996,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "fastR|day:rain1|four": {
+   "end": {
+    "x": -726.382,
+    "z": 1210.8456,
+    "h": 0.3884,
+    "v": 6.2926
+   },
+   "odo": 59.5712,
+   "vmax": 6.2926,
+   "rRear": 9.0418,
+   "rFrontOut": 10.0291,
+   "innerDiff": 0.3683,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "fastR|day:rain2|classic": {
+   "end": {
+    "x": -734.7685,
+    "z": 1213.8409,
+    "h": -0.1068,
+    "v": 7.954
+   },
+   "odo": 66.8236,
+   "vmax": 7.954,
+   "rRear": 12.2413,
+   "rFrontOut": 13.4935,
+   "innerDiff": 0.2686,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "fastR|day:rain2|four": {
+   "end": {
+    "x": -726.908,
+    "z": 1211.7547,
+    "h": 0.2786,
+    "v": 6.2016
+   },
+   "odo": 59.1587,
+   "vmax": 6.2016,
+   "rRear": 9.1506,
+   "rFrontOut": 10.1315,
+   "innerDiff": 0.3637,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "fastR|day:snow|classic": {
+   "end": {
+    "x": -703.8546,
+    "z": 1238.5012,
+    "h": -2.3519,
+    "v": 7.954
+   },
+   "odo": 66.8236,
+   "vmax": 7.954,
+   "rRear": 19.7026,
+   "rFrontOut": 21.064,
+   "innerDiff": 0.1641,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "fastR|day:snow|four": {
+   "end": {
+    "x": -717.9083,
+    "z": 1229.6047,
+    "h": -1.5774,
+    "v": 5.9139
+   },
+   "odo": 56.6049,
+   "vmax": 5.9139,
+   "rRear": 12.6826,
+   "rFrontOut": 13.6967,
+   "innerDiff": 0.2589,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": []
+  },
+  "sbend|day:clear|classic": {
+   "end": {
+    "x": -693.7324,
+    "z": 1213.0943,
+    "h": 1.5601,
+    "v": 0
+   },
+   "odo": 54.6269,
+   "vmax": 5.0788,
+   "v0": 5.0788,
+   "stopInput": 3.1967,
+   "stopInputSec": 1.2833,
+   "stopForce": 3.1123,
+   "stopForceSec": 1.2667,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     12
+    ],
+    [
+     "brakeForce",
+     12.0167
+    ],
+    [
+     "brakeFull",
+     12.15
+    ],
+    [
+     "stop",
+     13.2833
+    ]
+   ]
+  },
+  "sbend|day:clear|four": {
+   "end": {
+    "x": -693.4164,
+    "z": 1213.5465,
+    "h": 1.5842,
+    "v": 0
+   },
+   "odo": 54.9472,
+   "vmax": 5.0499,
+   "v0": 5.0499,
+   "stopInput": 3.2032,
+   "stopInputSec": 1.3333,
+   "stopForce": 3.1198,
+   "stopForceSec": 1.3167,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     12
+    ],
+    [
+     "brakeForce",
+     12.0167
+    ],
+    [
+     "brakeFull",
+     12.15
+    ],
+    [
+     "stop",
+     13.3333
+    ]
+   ]
+  },
+  "sbend|day:rain1|classic": {
+   "end": {
+    "x": -693.7324,
+    "z": 1213.0943,
+    "h": 1.5601,
+    "v": 0
+   },
+   "odo": 54.6269,
+   "vmax": 5.0788,
+   "v0": 5.0788,
+   "stopInput": 3.1967,
+   "stopInputSec": 1.2833,
+   "stopForce": 3.1123,
+   "stopForceSec": 1.2667,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     12
+    ],
+    [
+     "brakeForce",
+     12.0167
+    ],
+    [
+     "brakeFull",
+     12.15
+    ],
+    [
+     "stop",
+     13.2833
+    ]
+   ]
+  },
+  "sbend|day:rain1|four": {
+   "end": {
+    "x": -693.187,
+    "z": 1213.6303,
+    "h": 1.6015,
+    "v": 0
+   },
+   "odo": 55.1718,
+   "vmax": 5.0457,
+   "v0": 5.0457,
+   "stopInput": 3.447,
+   "stopInputSec": 1.4167,
+   "stopForce": 3.3634,
+   "stopForceSec": 1.4,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     12
+    ],
+    [
+     "brakeForce",
+     12.0167
+    ],
+    [
+     "brakeFull",
+     12.15
+    ],
+    [
+     "abs",
+     12.1667
+    ],
+    [
+     "stop",
+     13.4167
+    ]
+   ]
+  },
+  "sbend|day:rain2|classic": {
+   "end": {
+    "x": -693.7324,
+    "z": 1213.0943,
+    "h": 1.5601,
+    "v": 0
+   },
+   "odo": 54.6269,
+   "vmax": 5.0788,
+   "v0": 5.0788,
+   "stopInput": 3.1967,
+   "stopInputSec": 1.2833,
+   "stopForce": 3.1123,
+   "stopForceSec": 1.2667,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     12
+    ],
+    [
+     "brakeForce",
+     12.0167
+    ],
+    [
+     "brakeFull",
+     12.15
+    ],
+    [
+     "stop",
+     13.2833
+    ]
+   ]
+  },
+  "sbend|day:rain2|four": {
+   "end": {
+    "x": -693.0783,
+    "z": 1213.652,
+    "h": 1.6048,
+    "v": 0
+   },
+   "odo": 55.2787,
+   "vmax": 5.0443,
+   "v0": 5.0443,
+   "stopInput": 3.5594,
+   "stopInputSec": 1.45,
+   "stopForce": 3.4758,
+   "stopForceSec": 1.4333,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    12.5333
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     12
+    ],
+    [
+     "brakeForce",
+     12.0167
+    ],
+    [
+     "abs",
+     12.1333
+    ],
+    [
+     "brakeFull",
+     12.15
+    ],
+    [
+     "stop",
+     13.45
+    ]
+   ]
+  },
+  "sbend|day:snow|classic": {
+   "end": {
+    "x": -692.5182,
+    "z": 1213.0814,
+    "h": 1.5601,
+    "v": 0
+   },
+   "odo": 55.8412,
+   "vmax": 5.0788,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    12.4833
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     12
+    ],
+    [
+     "brakeForce",
+     12.0167
+    ],
+    [
+     "brakeFull",
+     12.0667
+    ],
+    [
+     "abs",
+     12.0833
+    ]
+   ]
+  },
+  "sbend|day:snow|four": {
+   "end": {
+    "x": -691.751,
+    "z": 1213.7899,
+    "h": 1.6145,
+    "v": 0
+   },
+   "odo": 56.5915,
+   "vmax": 5.0348,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    12.45
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     12
+    ],
+    [
+     "brakeForce",
+     12.0167
+    ],
+    [
+     "abs",
+     12.05
+    ],
+    [
+     "brakeFull",
+     12.0667
+    ]
+   ]
+  },
+  "hill|day:clear|classic": {
+   "end": {
+    "x": -602.1007,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 2.1124
+   },
+   "odo": 7.8993,
+   "vmax": 4.9748,
+   "v0": 4.3954,
+   "stopInput": 1.5695,
+   "stopInputSec": 0.7167,
+   "stopForce": 1.497,
+   "stopForceSec": 0.7,
+   "back": 0,
+   "viol": [
+    "hardBrake"
+   ],
+   "violT": [
+    0.7833
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.4
+    ],
+    [
+     "brakeForce",
+     0.4167
+    ],
+    [
+     "brakeFull",
+     0.55
+    ],
+    [
+     "stop",
+     1.1167
+    ],
+    [
+     "start",
+     6.9
+    ]
+   ]
+  },
+  "hill|day:clear|four": {
+   "end": {
+    "x": -601.8428,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 2.162
+   },
+   "odo": 8.1395,
+   "vmax": 4.9761,
+   "v0": 4.4205,
+   "stopInput": 1.715,
+   "stopInputSec": 0.8,
+   "stopForce": 1.642,
+   "stopForceSec": 0.7833,
+   "back": 0,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.4
+    ],
+    [
+     "brakeForce",
+     0.4167
+    ],
+    [
+     "brakeFull",
+     0.55
+    ],
+    [
+     "stop",
+     1.2
+    ],
+    [
+     "start",
+     6.9
+    ]
+   ]
+  },
+  "hill|day:rain1|classic": {
+   "end": {
+    "x": -601.9598,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 2.1124
+   },
+   "odo": 8.0402,
+   "vmax": 4.9748,
+   "v0": 4.3954,
+   "stopInput": 1.7104,
+   "stopInputSec": 0.8,
+   "stopForce": 1.6379,
+   "stopForceSec": 0.7833,
+   "back": 0,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.4
+    ],
+    [
+     "brakeForce",
+     0.4167
+    ],
+    [
+     "brakeFull",
+     0.5
+    ],
+    [
+     "abs",
+     0.5333
+    ],
+    [
+     "stop",
+     1.2
+    ],
+    [
+     "start",
+     6.9
+    ]
+   ]
+  },
+  "hill|day:rain1|four": {
+   "end": {
+    "x": -601.8234,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 2.1135
+   },
+   "odo": 8.1587,
+   "vmax": 4.9761,
+   "v0": 4.4219,
+   "stopInput": 1.8468,
+   "stopInputSec": 0.85,
+   "stopForce": 1.7739,
+   "stopForceSec": 0.8333,
+   "back": 0,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.9
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.4
+    ],
+    [
+     "brakeForce",
+     0.4167
+    ],
+    [
+     "brakeFull",
+     0.5
+    ],
+    [
+     "abs",
+     0.5
+    ],
+    [
+     "stop",
+     1.25
+    ],
+    [
+     "start",
+     6.9
+    ]
+   ]
+  },
+  "hill|day:rain2|classic": {
+   "end": {
+    "x": -601.8343,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 2.1124
+   },
+   "odo": 8.1657,
+   "vmax": 4.9748,
+   "v0": 4.3954,
+   "stopInput": 1.8359,
+   "stopInputSec": 0.8667,
+   "stopForce": 1.7635,
+   "stopForceSec": 0.85,
+   "back": 0,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.9
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.4
+    ],
+    [
+     "brakeForce",
+     0.4167
+    ],
+    [
+     "brakeFull",
+     0.4833
+    ],
+    [
+     "abs",
+     0.5
+    ],
+    [
+     "stop",
+     1.2667
+    ],
+    [
+     "start",
+     6.9
+    ]
+   ]
+  },
+  "hill|day:rain2|four": {
+   "end": {
+    "x": -601.7459,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 2.0971
+   },
+   "odo": 8.236,
+   "vmax": 4.9762,
+   "v0": 4.4223,
+   "stopInput": 1.9619,
+   "stopInputSec": 0.9,
+   "stopForce": 1.8889,
+   "stopForceSec": 0.8833,
+   "back": 0,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.8833
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.4
+    ],
+    [
+     "brakeForce",
+     0.4167
+    ],
+    [
+     "brakeFull",
+     0.4833
+    ],
+    [
+     "abs",
+     0.4833
+    ],
+    [
+     "stop",
+     1.3
+    ],
+    [
+     "start",
+     6.9
+    ]
+   ]
+  },
+  "hill|day:snow|classic": {
+   "end": {
+    "x": -601.0852,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 2.1124
+   },
+   "odo": 8.9148,
+   "vmax": 4.9748,
+   "v0": 4.3954,
+   "stopInput": 2.585,
+   "stopInputSec": 1.25,
+   "stopForce": 2.5125,
+   "stopForceSec": 1.2333,
+   "back": 0,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.85
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.4
+    ],
+    [
+     "brakeForce",
+     0.4167
+    ],
+    [
+     "brakeFull",
+     0.45
+    ],
+    [
+     "abs",
+     0.45
+    ],
+    [
+     "stop",
+     1.65
+    ],
+    [
+     "start",
+     6.9
+    ]
+   ]
+  },
+  "hill|day:snow|four": {
+   "end": {
+    "x": -601.1792,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 1.9937
+   },
+   "odo": 8.802,
+   "vmax": 4.9764,
+   "v0": 4.4251,
+   "stopInput": 2.7615,
+   "stopInputSec": 1.2667,
+   "stopForce": 2.6884,
+   "stopForceSec": 1.25,
+   "back": 0,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.85
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.4
+    ],
+    [
+     "brakeForce",
+     0.4167
+    ],
+    [
+     "brakeFull",
+     0.45
+    ],
+    [
+     "abs",
+     0.45
+    ],
+    [
+     "stop",
+     1.6667
+    ],
+    [
+     "start",
+     6.9167
+    ]
+   ]
+  },
+  "hillroll|day:clear|classic": {
+   "end": {
+    "x": -600.0325,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 4.0002
+   },
+   "odo": 9.9744,
+   "vmax": 4.9748,
+   "v0": 4.3954,
+   "stopInput": 1.5695,
+   "stopInputSec": 0.7167,
+   "stopForce": 1.497,
+   "stopForceSec": 0.7,
+   "back": 0.0031,
+   "viol": [
+    "hardBrake"
+   ],
+   "violT": [
+    0.7833
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.4
+    ],
+    [
+     "brakeForce",
+     0.4167
+    ],
+    [
+     "brakeFull",
+     0.55
+    ],
+    [
+     "stop",
+     1.1167
+    ],
+    [
+     "start",
+     5.7667
+    ]
+   ]
+  },
+  "hillroll|day:clear|four": {
+   "end": {
+    "x": -600.1485,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 3.8969
+   },
+   "odo": 9.864,
+   "vmax": 4.9761,
+   "v0": 4.4205,
+   "stopInput": 1.715,
+   "stopInputSec": 0.8,
+   "stopForce": 1.642,
+   "stopForceSec": 0.7833,
+   "back": 0.0096,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.4
+    ],
+    [
+     "brakeForce",
+     0.4167
+    ],
+    [
+     "brakeFull",
+     0.55
+    ],
+    [
+     "stop",
+     1.2
+    ],
+    [
+     "start",
+     5.7833
+    ]
+   ]
+  },
+  "hillroll|day:rain1|classic": {
+   "end": {
+    "x": -599.8916,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 4.0002
+   },
+   "odo": 10.1153,
+   "vmax": 4.9748,
+   "v0": 4.3954,
+   "stopInput": 1.7104,
+   "stopInputSec": 0.8,
+   "stopForce": 1.6379,
+   "stopForceSec": 0.7833,
+   "back": 0.0031,
+   "viol": [],
+   "violT": [],
+   "score": 100,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.4
+    ],
+    [
+     "brakeForce",
+     0.4167
+    ],
+    [
+     "brakeFull",
+     0.5
+    ],
+    [
+     "abs",
+     0.5333
+    ],
+    [
+     "stop",
+     1.2
+    ],
+    [
+     "start",
+     5.7667
+    ]
+   ]
+  },
+  "hillroll|day:rain1|four": {
+   "end": {
+    "x": -600.2201,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 3.7918
+   },
+   "odo": 9.7918,
+   "vmax": 4.9761,
+   "v0": 4.4219,
+   "stopInput": 1.8468,
+   "stopInputSec": 0.85,
+   "stopForce": 1.7739,
+   "stopForceSec": 0.8333,
+   "back": 0.0095,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.9
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.4
+    ],
+    [
+     "brakeForce",
+     0.4167
+    ],
+    [
+     "brakeFull",
+     0.5
+    ],
+    [
+     "abs",
+     0.5
+    ],
+    [
+     "stop",
+     1.25
+    ],
+    [
+     "start",
+     5.8
+    ]
+   ]
+  },
+  "hillroll|day:rain2|classic": {
+   "end": {
+    "x": -599.766,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 4.0002
+   },
+   "odo": 10.2409,
+   "vmax": 4.9748,
+   "v0": 4.3954,
+   "stopInput": 1.8359,
+   "stopInputSec": 0.8667,
+   "stopForce": 1.7635,
+   "stopForceSec": 0.85,
+   "back": 0.0031,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.9
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.4
+    ],
+    [
+     "brakeForce",
+     0.4167
+    ],
+    [
+     "brakeFull",
+     0.4833
+    ],
+    [
+     "abs",
+     0.5
+    ],
+    [
+     "stop",
+     1.2667
+    ],
+    [
+     "start",
+     5.7667
+    ]
+   ]
+  },
+  "hillroll|day:rain2|four": {
+   "end": {
+    "x": -600.1753,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 3.7549
+   },
+   "odo": 9.8362,
+   "vmax": 4.9762,
+   "v0": 4.4223,
+   "stopInput": 1.9619,
+   "stopInputSec": 0.9,
+   "stopForce": 1.8889,
+   "stopForceSec": 0.8833,
+   "back": 0.0095,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.8833
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.4
+    ],
+    [
+     "brakeForce",
+     0.4167
+    ],
+    [
+     "brakeFull",
+     0.4833
+    ],
+    [
+     "abs",
+     0.4833
+    ],
+    [
+     "stop",
+     1.3
+    ],
+    [
+     "start",
+     5.8
+    ]
+   ]
+  },
+  "hillroll|day:snow|classic": {
+   "end": {
+    "x": -599.017,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 4.0002
+   },
+   "odo": 10.99,
+   "vmax": 4.9748,
+   "v0": 4.3954,
+   "stopInput": 2.585,
+   "stopInputSec": 1.25,
+   "stopForce": 2.5125,
+   "stopForceSec": 1.2333,
+   "back": 0.0032,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.85
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.4
+    ],
+    [
+     "brakeForce",
+     0.4167
+    ],
+    [
+     "brakeFull",
+     0.45
+    ],
+    [
+     "abs",
+     0.45
+    ],
+    [
+     "stop",
+     1.65
+    ],
+    [
+     "start",
+     5.7667
+    ]
+   ]
+  },
+  "hillroll|day:snow|four": {
+   "end": {
+    "x": -601.7058,
+    "z": 1248.5,
+    "h": 1.5708,
+    "v": 2.2118
+   },
+   "odo": 8.296,
+   "vmax": 4.9764,
+   "v0": 4.4251,
+   "stopInput": 2.7615,
+   "stopInputSec": 1.2667,
+   "stopForce": 2.6884,
+   "stopForceSec": 1.25,
+   "back": 0.0095,
+   "viol": [
+    "wetBrake"
+   ],
+   "violT": [
+    0.85
+   ],
+   "score": 95,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     0.4
+    ],
+    [
+     "brakeForce",
+     0.4167
+    ],
+    [
+     "brakeFull",
+     0.45
+    ],
+    [
+     "abs",
+     0.45
+    ],
+    [
+     "stop",
+     1.6667
+    ],
+    [
+     "start",
+     5.8
+    ]
+   ]
+  },
+  "dr|day:clear|classic": {
+   "end": {
+    "x": -717,
+    "z": 1222.4584,
+    "h": 0,
+    "v": 0
+   },
+   "odo": 11.1329,
+   "vmax": 1.6318,
+   "v0": 1.6318,
+   "stopInput": 0.3635,
+   "stopInputSec": 0.4167,
+   "stopForce": 0.3366,
+   "stopForceSec": 0.4,
+   "viol": [
+    "backLook"
+   ],
+   "violT": [
+    7.5333
+   ],
+   "score": 90,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     4
+    ],
+    [
+     "brakeForce",
+     4.0167
+    ],
+    [
+     "brakeFull",
+     4.15
+    ],
+    [
+     "stop",
+     4.4167
+    ],
+    [
+     "gear",
+     6.0167
+    ],
+    [
+     "start",
+     7.0333
+    ],
+    [
+     "brakeInput",
+     11
+    ],
+    [
+     "brakeForce",
+     11.0167
+    ],
+    [
+     "brakeFull",
+     11.15
+    ],
+    [
+     "stop",
+     11.4167
+    ],
+    [
+     "gear",
+     13.0167
+    ],
+    [
+     "start",
+     14.0333
+    ],
+    [
+     "brakeInput",
+     17
+    ],
+    [
+     "brakeForce",
+     17.0167
+    ],
+    [
+     "brakeFull",
+     17.15
+    ],
+    [
+     "stop",
+     17.3833
+    ]
+   ]
+  },
+  "dr|day:clear|four": {
+   "end": {
+    "x": -717,
+    "z": 1222.4462,
+    "h": 0,
+    "v": 0
+   },
+   "odo": 11.2022,
+   "vmax": 1.6301,
+   "v0": 1.6301,
+   "stopInput": 0.3986,
+   "stopInputSec": 0.4667,
+   "stopForce": 0.3718,
+   "stopForceSec": 0.45,
+   "viol": [
+    "backLook"
+   ],
+   "violT": [
+    7.5333
+   ],
+   "score": 90,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     4
+    ],
+    [
+     "brakeForce",
+     4.0167
+    ],
+    [
+     "brakeFull",
+     4.15
+    ],
+    [
+     "stop",
+     4.4667
+    ],
+    [
+     "gear",
+     6.0167
+    ],
+    [
+     "start",
+     7.0167
+    ],
+    [
+     "brakeInput",
+     11
+    ],
+    [
+     "brakeForce",
+     11.0167
+    ],
+    [
+     "brakeFull",
+     11.15
+    ],
+    [
+     "stop",
+     11.4667
+    ],
+    [
+     "gear",
+     13.0167
+    ],
+    [
+     "start",
+     14.0167
+    ],
+    [
+     "brakeInput",
+     17
+    ],
+    [
+     "brakeForce",
+     17.0167
+    ],
+    [
+     "brakeFull",
+     17.15
+    ],
+    [
+     "stop",
+     17.4333
+    ]
+   ]
+  },
+  "dr|day:rain1|classic": {
+   "end": {
+    "x": -717,
+    "z": 1222.4584,
+    "h": 0,
+    "v": 0
+   },
+   "odo": 11.1329,
+   "vmax": 1.6318,
+   "v0": 1.6318,
+   "stopInput": 0.3635,
+   "stopInputSec": 0.4167,
+   "stopForce": 0.3366,
+   "stopForceSec": 0.4,
+   "viol": [
+    "backLook"
+   ],
+   "violT": [
+    7.5333
+   ],
+   "score": 90,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     4
+    ],
+    [
+     "brakeForce",
+     4.0167
+    ],
+    [
+     "brakeFull",
+     4.15
+    ],
+    [
+     "stop",
+     4.4167
+    ],
+    [
+     "gear",
+     6.0167
+    ],
+    [
+     "start",
+     7.0333
+    ],
+    [
+     "brakeInput",
+     11
+    ],
+    [
+     "brakeForce",
+     11.0167
+    ],
+    [
+     "brakeFull",
+     11.15
+    ],
+    [
+     "stop",
+     11.4167
+    ],
+    [
+     "gear",
+     13.0167
+    ],
+    [
+     "start",
+     14.0333
+    ],
+    [
+     "brakeInput",
+     17
+    ],
+    [
+     "brakeForce",
+     17.0167
+    ],
+    [
+     "brakeFull",
+     17.15
+    ],
+    [
+     "stop",
+     17.3833
+    ]
+   ]
+  },
+  "dr|day:rain1|four": {
+   "end": {
+    "x": -717,
+    "z": 1222.4606,
+    "h": 0,
+    "v": 0
+   },
+   "odo": 11.1635,
+   "vmax": 1.6261,
+   "v0": 1.6261,
+   "stopInput": 0.4147,
+   "stopInputSec": 0.4833,
+   "stopForce": 0.3879,
+   "stopForceSec": 0.4667,
+   "viol": [
+    "backLook"
+   ],
+   "violT": [
+    7.5333
+   ],
+   "score": 90,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     4
+    ],
+    [
+     "brakeForce",
+     4.0167
+    ],
+    [
+     "brakeFull",
+     4.15
+    ],
+    [
+     "stop",
+     4.4833
+    ],
+    [
+     "gear",
+     6.0167
+    ],
+    [
+     "start",
+     7.0167
+    ],
+    [
+     "brakeInput",
+     11
+    ],
+    [
+     "brakeForce",
+     11.0167
+    ],
+    [
+     "brakeFull",
+     11.15
+    ],
+    [
+     "stop",
+     11.4833
+    ],
+    [
+     "gear",
+     13.0167
+    ],
+    [
+     "start",
+     14.0167
+    ],
+    [
+     "brakeInput",
+     17
+    ],
+    [
+     "brakeForce",
+     17.0167
+    ],
+    [
+     "brakeFull",
+     17.15
+    ],
+    [
+     "stop",
+     17.45
+    ]
+   ]
+  },
+  "dr|day:rain2|classic": {
+   "end": {
+    "x": -717,
+    "z": 1222.4466,
+    "h": 0,
+    "v": 0
+   },
+   "odo": 11.1771,
+   "vmax": 1.6318,
+   "v0": 1.6318,
+   "stopInput": 0.3795,
+   "stopInputSec": 0.45,
+   "stopForce": 0.3526,
+   "stopForceSec": 0.4333,
+   "viol": [
+    "backLook"
+   ],
+   "violT": [
+    7.5333
+   ],
+   "score": 90,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     4
+    ],
+    [
+     "brakeForce",
+     4.0167
+    ],
+    [
+     "brakeFull",
+     4.1167
+    ],
+    [
+     "stop",
+     4.45
+    ],
+    [
+     "gear",
+     6.0167
+    ],
+    [
+     "start",
+     7.0333
+    ],
+    [
+     "brakeInput",
+     11
+    ],
+    [
+     "brakeForce",
+     11.0167
+    ],
+    [
+     "brakeFull",
+     11.1167
+    ],
+    [
+     "stop",
+     11.45
+    ],
+    [
+     "gear",
+     13.0167
+    ],
+    [
+     "start",
+     14.0333
+    ],
+    [
+     "brakeInput",
+     17
+    ],
+    [
+     "brakeForce",
+     17.0167
+    ],
+    [
+     "brakeFull",
+     17.1167
+    ],
+    [
+     "stop",
+     17.4167
+    ]
+   ]
+  },
+  "dr|day:rain2|four": {
+   "end": {
+    "x": -717,
+    "z": 1222.4708,
+    "h": 0,
+    "v": 0
+   },
+   "odo": 11.1564,
+   "vmax": 1.6248,
+   "v0": 1.6248,
+   "stopInput": 0.4201,
+   "stopInputSec": 0.5,
+   "stopForce": 0.3933,
+   "stopForceSec": 0.4833,
+   "viol": [
+    "backLook"
+   ],
+   "violT": [
+    7.5333
+   ],
+   "score": 90,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     4
+    ],
+    [
+     "brakeForce",
+     4.0167
+    ],
+    [
+     "brakeFull",
+     4.1167
+    ],
+    [
+     "stop",
+     4.5
+    ],
+    [
+     "gear",
+     6.0167
+    ],
+    [
+     "start",
+     7.0167
+    ],
+    [
+     "brakeInput",
+     11
+    ],
+    [
+     "brakeForce",
+     11.0167
+    ],
+    [
+     "brakeFull",
+     11.1167
+    ],
+    [
+     "stop",
+     11.5167
+    ],
+    [
+     "gear",
+     13.0167
+    ],
+    [
+     "start",
+     14.0167
+    ],
+    [
+     "brakeInput",
+     17
+    ],
+    [
+     "brakeForce",
+     17.0167
+    ],
+    [
+     "brakeFull",
+     17.1167
+    ],
+    [
+     "stop",
+     17.45
+    ]
+   ]
+  },
+  "dr|day:snow|classic": {
+   "end": {
+    "x": -717,
+    "z": 1222.283,
+    "h": 0,
+    "v": 0
+   },
+   "odo": 11.7462,
+   "vmax": 1.6318,
+   "v0": 1.6318,
+   "stopInput": 0.5807,
+   "stopInputSec": 0.7167,
+   "stopForce": 0.5538,
+   "stopForceSec": 0.7,
+   "viol": [
+    "backLook"
+   ],
+   "violT": [
+    7.5333
+   ],
+   "score": 90,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     4
+    ],
+    [
+     "brakeForce",
+     4.0167
+    ],
+    [
+     "brakeFull",
+     4.05
+    ],
+    [
+     "abs",
+     4.0667
+    ],
+    [
+     "stop",
+     4.7167
+    ],
+    [
+     "gear",
+     6.0167
+    ],
+    [
+     "start",
+     7.0333
+    ],
+    [
+     "brakeInput",
+     11
+    ],
+    [
+     "brakeForce",
+     11.0167
+    ],
+    [
+     "brakeFull",
+     11.05
+    ],
+    [
+     "abs",
+     11.0667
+    ],
+    [
+     "stop",
+     11.7167
+    ],
+    [
+     "gear",
+     13.0167
+    ],
+    [
+     "start",
+     14.0333
+    ],
+    [
+     "brakeInput",
+     17
+    ],
+    [
+     "brakeForce",
+     17.0167
+    ],
+    [
+     "brakeFull",
+     17.05
+    ],
+    [
+     "stop",
+     17.65
+    ]
+   ]
+  },
+  "dr|day:snow|four": {
+   "end": {
+    "x": -717,
+    "z": 1222.4695,
+    "h": 0,
+    "v": 0
+   },
+   "odo": 11.2705,
+   "vmax": 1.6162,
+   "v0": 1.6162,
+   "stopInput": 0.5206,
+   "stopInputSec": 0.6333,
+   "stopForce": 0.4939,
+   "stopForceSec": 0.6167,
+   "viol": [
+    "backLook"
+   ],
+   "violT": [
+    7.55
+   ],
+   "score": 90,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     4
+    ],
+    [
+     "brakeForce",
+     4.0167
+    ],
+    [
+     "brakeFull",
+     4.05
+    ],
+    [
+     "stop",
+     4.6333
+    ],
+    [
+     "gear",
+     6.0167
+    ],
+    [
+     "start",
+     7.0167
+    ],
+    [
+     "brakeInput",
+     11
+    ],
+    [
+     "brakeForce",
+     11.0167
+    ],
+    [
+     "brakeFull",
+     11.05
+    ],
+    [
+     "stop",
+     11.6667
+    ],
+    [
+     "gear",
+     13.0167
+    ],
+    [
+     "start",
+     14.0167
+    ],
+    [
+     "brakeInput",
+     17
+    ],
+    [
+     "brakeForce",
+     17.0167
+    ],
+    [
+     "brakeFull",
+     17.05
+    ],
+    [
+     "stop",
+     17.5667
+    ]
+   ]
+  },
+  "garage|day:clear|classic": {
+   "end": {
+    "x": -731.3063,
+    "z": 1221.1359,
+    "h": 0.0034,
+    "v": 0
+   },
+   "odo": 16.5209,
+   "vmax": 1.6972,
+   "v0": 1.6972,
+   "stopInput": 0.3875,
+   "stopInputSec": 0.4333,
+   "stopForce": 0.3595,
+   "stopForceSec": 0.4167,
+   "viol": [
+    "backLook"
+   ],
+   "violT": [
+    8.1333
+   ],
+   "score": 90,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     5
+    ],
+    [
+     "brakeForce",
+     5.0167
+    ],
+    [
+     "brakeFull",
+     5.15
+    ],
+    [
+     "stop",
+     5.4333
+    ],
+    [
+     "gear",
+     6.6167
+    ],
+    [
+     "start",
+     7.6333
+    ],
+    [
+     "brakeInput",
+     15.3
+    ],
+    [
+     "brakeForce",
+     15.3167
+    ],
+    [
+     "brakeFull",
+     15.45
+    ],
+    [
+     "stop",
+     15.7333
+    ]
+   ]
+  },
+  "garage|day:clear|four": {
+   "end": {
+    "x": -731.2515,
+    "z": 1221.211,
+    "h": -0.0072,
+    "v": 0
+   },
+   "odo": 16.6166,
+   "vmax": 1.699,
+   "v0": 1.6991,
+   "stopInput": 0.4265,
+   "stopInputSec": 0.4833,
+   "stopForce": 0.3985,
+   "stopForceSec": 0.4667,
+   "viol": [
+    "backLook"
+   ],
+   "violT": [
+    8.1333
+   ],
+   "score": 90,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     5
+    ],
+    [
+     "brakeForce",
+     5.0167
+    ],
+    [
+     "brakeFull",
+     5.15
+    ],
+    [
+     "stop",
+     5.4833
+    ],
+    [
+     "gear",
+     6.6167
+    ],
+    [
+     "start",
+     7.6167
+    ],
+    [
+     "brakeInput",
+     15.3
+    ],
+    [
+     "brakeForce",
+     15.3167
+    ],
+    [
+     "brakeFull",
+     15.45
+    ],
+    [
+     "stop",
+     15.7833
+    ]
+   ]
+  },
+  "garage|day:rain1|classic": {
+   "end": {
+    "x": -731.3062,
+    "z": 1221.136,
+    "h": 0.0034,
+    "v": 0
+   },
+   "odo": 16.521,
+   "vmax": 1.6972,
+   "v0": 1.6972,
+   "stopInput": 0.3876,
+   "stopInputSec": 0.4333,
+   "stopForce": 0.3596,
+   "stopForceSec": 0.4167,
+   "viol": [
+    "backLook"
+   ],
+   "violT": [
+    8.1333
+   ],
+   "score": 90,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     5
+    ],
+    [
+     "brakeForce",
+     5.0167
+    ],
+    [
+     "brakeFull",
+     5.15
+    ],
+    [
+     "stop",
+     5.4333
+    ],
+    [
+     "gear",
+     6.6167
+    ],
+    [
+     "start",
+     7.6333
+    ],
+    [
+     "brakeInput",
+     15.3
+    ],
+    [
+     "brakeForce",
+     15.3167
+    ],
+    [
+     "brakeFull",
+     15.45
+    ],
+    [
+     "stop",
+     15.7333
+    ]
+   ]
+  },
+  "garage|day:rain1|four": {
+   "end": {
+    "x": -731.274,
+    "z": 1221.1949,
+    "h": -0.0048,
+    "v": 0
+   },
+   "odo": 16.5863,
+   "vmax": 1.6975,
+   "v0": 1.6976,
+   "stopInput": 0.4448,
+   "stopInputSec": 0.5,
+   "stopForce": 0.4168,
+   "stopForceSec": 0.4833,
+   "viol": [
+    "backLook"
+   ],
+   "violT": [
+    8.1333
+   ],
+   "score": 90,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     5
+    ],
+    [
+     "brakeForce",
+     5.0167
+    ],
+    [
+     "brakeFull",
+     5.15
+    ],
+    [
+     "stop",
+     5.5
+    ],
+    [
+     "gear",
+     6.6167
+    ],
+    [
+     "start",
+     7.6167
+    ],
+    [
+     "brakeInput",
+     15.3
+    ],
+    [
+     "brakeForce",
+     15.3167
+    ],
+    [
+     "brakeFull",
+     15.45
+    ],
+    [
+     "stop",
+     15.8167
+    ]
+   ]
+  },
+  "garage|day:rain2|classic": {
+   "end": {
+    "x": -731.2885,
+    "z": 1221.1546,
+    "h": 0.0034,
+    "v": 0
+   },
+   "odo": 16.5574,
+   "vmax": 1.6972,
+   "v0": 1.6972,
+   "stopInput": 0.4053,
+   "stopInputSec": 0.4667,
+   "stopForce": 0.3774,
+   "stopForceSec": 0.45,
+   "viol": [
+    "backLook"
+   ],
+   "violT": [
+    8.1333
+   ],
+   "score": 90,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     5
+    ],
+    [
+     "brakeForce",
+     5.0167
+    ],
+    [
+     "brakeFull",
+     5.1167
+    ],
+    [
+     "stop",
+     5.4667
+    ],
+    [
+     "gear",
+     6.6167
+    ],
+    [
+     "start",
+     7.6333
+    ],
+    [
+     "brakeInput",
+     15.3
+    ],
+    [
+     "brakeForce",
+     15.3167
+    ],
+    [
+     "brakeFull",
+     15.4167
+    ],
+    [
+     "stop",
+     15.7667
+    ]
+   ]
+  },
+  "garage|day:rain2|four": {
+   "end": {
+    "x": -731.2812,
+    "z": 1221.197,
+    "h": -0.0041,
+    "v": 0
+   },
+   "odo": 16.5837,
+   "vmax": 1.697,
+   "v0": 1.697,
+   "stopInput": 0.451,
+   "stopInputSec": 0.5167,
+   "stopForce": 0.423,
+   "stopForceSec": 0.5,
+   "viol": [
+    "backLook"
+   ],
+   "violT": [
+    8.1333
+   ],
+   "score": 90,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     5
+    ],
+    [
+     "brakeForce",
+     5.0167
+    ],
+    [
+     "brakeFull",
+     5.1167
+    ],
+    [
+     "stop",
+     5.5167
+    ],
+    [
+     "gear",
+     6.6167
+    ],
+    [
+     "start",
+     7.6167
+    ],
+    [
+     "brakeInput",
+     15.3
+    ],
+    [
+     "brakeForce",
+     15.3167
+    ],
+    [
+     "brakeFull",
+     15.4167
+    ],
+    [
+     "stop",
+     15.8333
+    ]
+   ]
+  },
+  "garage|day:snow|classic": {
+   "end": {
+    "x": -731.0738,
+    "z": 1221.3774,
+    "h": 0.0034,
+    "v": 0
+   },
+   "odo": 16.9957,
+   "vmax": 1.6972,
+   "v0": 1.6972,
+   "stopInput": 0.6208,
+   "stopInputSec": 0.7333,
+   "stopForce": 0.5928,
+   "stopForceSec": 0.7167,
+   "viol": [
+    "backLook"
+   ],
+   "violT": [
+    8.1333
+   ],
+   "score": 90,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     5
+    ],
+    [
+     "brakeForce",
+     5.0167
+    ],
+    [
+     "brakeFull",
+     5.05
+    ],
+    [
+     "abs",
+     5.0667
+    ],
+    [
+     "stop",
+     5.7333
+    ],
+    [
+     "gear",
+     6.6167
+    ],
+    [
+     "start",
+     7.6333
+    ],
+    [
+     "brakeInput",
+     15.3
+    ],
+    [
+     "brakeForce",
+     15.3167
+    ],
+    [
+     "brakeFull",
+     15.35
+    ],
+    [
+     "abs",
+     15.3667
+    ],
+    [
+     "stop",
+     16.05
+    ]
+   ]
+  },
+  "garage|day:snow|four": {
+   "end": {
+    "x": -731.2479,
+    "z": 1221.2581,
+    "h": 0.0003,
+    "v": 0
+   },
+   "odo": 16.6934,
+   "vmax": 1.6938,
+   "v0": 1.6938,
+   "stopInput": 0.5658,
+   "stopInputSec": 0.65,
+   "stopForce": 0.5379,
+   "stopForceSec": 0.6333,
+   "viol": [
+    "backLook"
+   ],
+   "violT": [
+    8.15
+   ],
+   "score": 90,
+   "major": false,
+   "events": [
+    [
+     "brakeInput",
+     5
+    ],
+    [
+     "brakeForce",
+     5.0167
+    ],
+    [
+     "brakeFull",
+     5.05
+    ],
+    [
+     "abs",
+     5.0833
+    ],
+    [
+     "stop",
+     5.65
+    ],
+    [
+     "gear",
+     6.6167
+    ],
+    [
+     "start",
+     7.6167
+    ],
+    [
+     "brakeInput",
+     15.3
+    ],
+    [
+     "brakeForce",
+     15.3167
+    ],
+    [
+     "brakeFull",
+     15.35
+    ],
+    [
+     "abs",
+     15.3833
+    ],
+    [
+     "stop",
+     16
+    ]
+   ]
+  }
+ },
+ "firstDiff": []
+}

@@ -1,0 +1,42 @@
+# 自動テストの設定案（まだ有効ではない）。使うときは .github/workflows/test.yml に置く。
+# 読み取り権限だけ。公開・push・リリースの処理は入れていない。秘密情報も使わない。
+name: test
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: 生成したHTMLが、ソースから作り直したものと同じか
+        run: python3 build.py && python3 build_real.py && git diff --exit-code -- index.html real.html
+  suites:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        suites: ['boot,storage,input,timing,scoring,assets', 'lessons', 'special,shinjuku', 'real,real-drive,real-rules', 'real-hazard,real-world', 'real-perf,real-near']
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci && npx playwright install --with-deps chromium
+        working-directory: tests
+      - run: npm test
+        working-directory: tests
+        env: { SUITES: '${{ matrix.suites }}' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'results-${{ strategy.job-index }}', path: tests/results/latest.json }

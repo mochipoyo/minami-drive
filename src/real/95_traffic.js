@@ -10,6 +10,8 @@ MAPS.real.def=((f)=>function(){const D=f.call(this);const pt=(id,x,z)=>D.nodes.p
     feats:[{type:'xwalk',s:372,w:4}],prof:[[150,0],[210,4.8],[238,4.8],[298,0]],ySmooth:8});
   D.nodes.push({id:'px',x:PR.cx,z:PR.cz,kind:'x',filR:3});const leg={N:[0,-62],S:[0,62],E:[62,0],W:[-62,0]};
   for(const[a,b]of[['S','N'],['W','E']]){for(const[L,rev]of[[a,0],[b,1]]){const q=leg[L];pt('p'+L,PR.cx+q[0],PR.cz+q[1]);const P=[[PR.cx+q[0],PR.cz+q[1]],[PR.cx,PR.cz]];const d={id:'prx'+L,name:'練習路・裏通り（架空）',group:'prx',type:'RES',nF:1,nB:1,w:2.2,sh:[0.5,0],center:'none',walk:[0,0],limit:0,practice:1,feats:[]};if(rev)Object.assign(d,{from:'px',to:'p'+L,path:P.reverse()});else Object.assign(d,{from:'p'+L,to:'px',path:P});D.roads.push(d);}}
+  // 高速の試験路（架空、直線1.6km）。四輪モデル（試験設定）のときと ?track=1 のときだけ作る。ふだんの地図は変えない
+  if(TESTROAD){pt('ta',-1300,1620);pt('tb',300,1620);D.roads.push({id:'pt1',name:'高速の試験路（架空）',group:'pt',type:'ART',from:'ta',to:'tb',path:[[-1300,1620],[300,1620]],nF:3,nB:0,w:3.5,sh:[1.5,1.0],center:'none',walk:[0,0],limit:100,practice:1,feats:[]});}
   D.lots=(D.lots||[]).concat([{id:'PRL',poly:[[PR.x0+18,PR.z-68],[PR.x0+88,PR.z-68],[PR.x0+88,PR.z-3.5],[PR.x0+18,PR.z-3.5]]}]);// 広場（内輪差・最小回転半径を試す）
   return D;})(MAPS.real.def);
 MAPS.real.after=((f)=>function(){f.call(this);const q=sjPose('東通り',-522,-120,'N');this.busStops=q?[{name:'東通り',road:q.road,dir:q.dir,s:q.s}]:[];})(MAPS.real.after);
@@ -32,7 +34,7 @@ spawnTraffic=((f)=>function(n,o){const k=VEH.length;f(n,o);for(let i=k;i<VEH.len
 buildWalkPaths=((f)=>function(){f();for(let i=WALKS.length-1;i>=0;i--)if(WALKS[i].r.def.practice)WALKS.splice(i,1);})(buildWalkPaths);
 // ---- 交通量 ----
 const REAL_DENS=[['low','少なめ',0.5],['mid','ふつう',1],['high','多め（渋滞ぎみ）',1.9]];
-const realDens=()=>{const k=store('dens');return(REAL_DENS.find(d=>d[0]===k)||REAL_DENS[1]);};
+const realDens=()=>{const k=(REAL.bench&&REAL.bench.dens)||store('dens');return(REAL_DENS.find(d=>d[0]===k)||REAL_DENS[1]);};
 // ---- 1台ごとの追加の動き ----
 // 譲り合い：合図を出して車線を変えたいプレイヤー・発進しようとするバスがいれば、おだやかな運転の車は少し間をあける
 function courtesy(v){if(v.kind!=='car'||v.conn||!v.lane||v.script||v.type==='amb')return null;const p=PLAYER,l=v.lane;let cap=null;

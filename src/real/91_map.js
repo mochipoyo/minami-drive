@@ -89,10 +89,16 @@ function realRoadDetail(B){const r2=rng(411);for(const r of NET.roads){if(r.type
     for(const side of[-1,1])for(let s=9;s<r.len-6;s+=20){const[lo,hi]=r.tRange(s);const P=r.pt(s,side<0?lo+0.21:hi-0.21);const h=r.at(s).h;const f=fwd(h),t=rightV(h);const q=(a,b)=>({x:P.x+t.x*a*0.19+f.x*b*0.25,y:0.008,z:P.z+t.z*a*0.19+f.z*b*0.25});B.quad4('grate',q(-1,-1),q(1,-1),q(1,1),q(-1,1),0xffffff,[[0,0],[1,0],[1,1],[0,1]]);}}}
 // ---- 歩行者の形：箱ではなく丸みのある形（動き・当たり判定は既存のまま） ----
 function lathe(pts,seg=12){return new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),seg);}
+// 腕の寸法（身長1.7mのとき。m・ラジアン）。sh 肩の関節の位置、up 上腕の前への傾き、out 外への開き、fore ひじから先の前への傾き
+const PEDARM={sh:q=>new V3(q*0.182,1.318,0),up:-0.04,out:0.13,fore:0.22,L1:0.27,L2:0.27};
 function pedGeo(kind,top,bottom,hair){const K=PEDKIND[kind],s=K.h/1.7,skin=0xd9ab88;const M=(x,y,z,sx,sy,sz,rx=0,rz=0)=>new THREE.Matrix4().compose(new V3(x*s,y*s,z*s),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,0,rz)),new V3(sx*s,sy*s,sz*s));
   const torso=lathe([[0.001,0],[0.15,0.01],[0.165,0.1],[0.155,0.24],[0.19,0.42],[0.205,0.52],[0.15,0.6],[0.06,0.635],[0.055,0.7]],14);const limb=lathe([[0.001,-0.02],[0.036,0],[0.043,0.28],[0.052,0.5],[0.04,0.57],[0.001,0.59]],8);
   const P=[{geo:torso,m:M(0,0.8,0,1,1,0.62),c:top},{geo:GEO.sph,m:M(0,1.575,-0.012,0.082,0.112,0.098),c:skin},{geo:GEO.sph,m:M(0,1.612,0.016,0.092,0.092,0.104),c:hair},{geo:lathe([[0.001,0],[0.155,0.02],[0.16,0.12],[0.001,0.16]],12),m:M(0,0.74,0,1,1,0.66),c:bottom}];
-  for(const q of[-1,1])P.push({geo:limb,m:M(q*0.225,0.86,-0.01,1,1,1,q*0.05,-q*0.07),c:top},{geo:GEO.sph,m:M(q*0.25,0.83,-0.02,0.035,0.055,0.04),c:skin});
+  if(REAL.nearOld)for(const q of[-1,1])P.push({geo:limb,m:M(q*0.225,0.86,-0.01,1,1,1,q*0.05,-q*0.07),c:top},{geo:GEO.sph,m:M(q*0.25,0.83,-0.02,0.035,0.055,0.04),c:skin});
+  else{ // 腕：肩の関節（胴の中）を原点にして下へ伸ばす。前は手首側を原点にして上端が外へ開く向きに回していたので、肩から約4cm離れていた
+    const up=lathe([[0.001,-0.285],[0.041,-0.27],[0.047,-0.12],[0.056,-0.02],[0.05,0.03],[0.03,0.052],[0.001,0.058]],10),fo=lathe([[0.001,-0.255],[0.031,-0.25],[0.037,-0.1],[0.042,0],[0.03,0.03],[0.001,0.04]],10);
+    for(const q of[-1,1]){const S=PEDARM.sh(q),a=new THREE.Euler(PEDARM.up,0,q*PEDARM.out),b=new THREE.Euler(PEDARM.fore,0,q*PEDARM.out*0.5),el=new V3(0,-PEDARM.L1,0).applyEuler(a).add(S),hd=new V3(0,-PEDARM.L2,0).applyEuler(b).add(el);
+      P.push({geo:up,m:M(S.x,S.y,S.z,1,1,1,a.x,a.z),c:top},{geo:fo,m:M(el.x,el.y,el.z,1,1,1,b.x,b.z),c:top},{geo:GEO.sph,m:M(hd.x,hd.y,hd.z,0.034,0.06,0.042),c:skin});}}
   if(K.shirt)P.push({g:'box',x:0,y:1.33*s,z:-0.118*s,sx:0.07*s,sy:0.16*s,sz:0.02,c:0xf2f2f2,rx:0.12});
   if(K.hat)P.push({geo:GEO.sph,m:M(0,1.65,0.01,0.11,0.08,0.115),c:K.hat},{geo:GEO.cyl,m:M(0,1.63,-0.03,0.13,0.015,0.15),c:K.hat});
   if(K.bag)P.push({geo:GEO.sph,m:M(0,1.2,0.17,0.16,0.21,0.1),c:K.bag});
