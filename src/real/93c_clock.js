@@ -33,7 +33,7 @@ const CLK={mode:(()=>{if(physMode()==='four')return'fixed';/* 四輪モデルは
   one(end){this.in=true;try{this.consume(end);if(STAGE.paused)return false;if(STAGE.running){this.wheel();}IPL.keep();simStep(this.h);this.tick++;this.done++;this.dropRun=0;return!STAGE.paused;}finally{this.in=false;}},
   // 描画1コマぶん（raw 秒）進める。now は、そのコマの時刻（performance.now と同じ基準の ms）。進めた回数を返す
   advance(raw,now){this.attach();this.frames++;if(STAGE.time<this.stT)this.reset();this.stT=STAGE.time;if(!(raw>0))raw=0;
-    if(raw>this.gap){const n=this.slow?this.max:1;this.slow=true;this.gaps++;this.lost(raw-n*this.h,now);this.acc=0;raw=n*this.h+1e-9;}else this.slow=false;/* 長い中断のあとは1回だけ。続けて遅いときは中断ではなく遅い端末なので、上限まで進める */
+    if(raw>this.gap){const n=this.slow?this.max:1;this.slow=true;this.gaps++;this.lost(raw-n*this.h+this.acc,now);this.acc=0;raw=n*this.h+1e-9;}else this.slow=false;/* 長い中断のあとは1回だけ。続けて遅いときは中断ではなく遅い端末なので、上限まで進める */
     this.acc+=raw;let n=Math.floor(this.acc/this.h+1e-6);if(n>this.max){const d=(n-this.max)*this.h;this.lost(d,now);this.acc-=d;n=this.max;}
     const pend=this.q.some(e=>e.hw),hw1=pend||!this.hw?this.getHw():null;if(!pend||!this.hw)this.setHw(this.getHw());else this.setHw(this.hw);// まだ使っていない操作があるときは、使った所までの状態から始める
     let i=0;for(;i<n;i++){this.acc=Math.max(0,this.acc-this.h);if(!this.one(now-this.acc*1000)){this.acc=0;i++;break;}if(STAGE.time<this.stT){this.reset();break;}this.stT=STAGE.time;}
