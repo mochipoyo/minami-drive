@@ -19,17 +19,17 @@ const DRV={look:0,last:'key',pad:null,prev:{},cfg:null,
     return{acc:gp.buttons[7]?gp.buttons[7].value:0,brk:gp.buttons[6]?gp.buttons[6].value:0,steer:Math.sign(x)*Math.pow(Math.abs(x),1.7),direct:false,look:DRV.dead(gp.axes[2]||0,0.25)*1.5};},
   poll(){let list=[];try{list=(window.__pads||(navigator.getGamepads?navigator.getGamepads():[]));}catch(e){}let g=null;for(const x of list)if(x&&x.connected!==false&&(x.mapping==='standard'||(DRV.cfg&&DRV.cfg[x.id]))){g=x;if(DRV.cfg&&DRV.cfg[x.id])break;}DRV.pad=g;return g;},
   buttons(gp,wheel){const map=(DRV.cfg&&DRV.cfg[gp.id]&&DRV.cfg[gp.id].btn)||(wheel?{}:PADBTN);for(const k in map){const b=gp.buttons[k],dn=!!(b&&(b.pressed||b.value>0.5)),was=!!DRV.prev[k];if(dn===was)continue;DRV.prev[k]=dn;const id=map[k];if(id==='view'){if(dn)toggleView();}else if(id==='pause'){if(dn)togglePause();}else act(id,dn);}},
-  read(dt,p){const k=DRV.keys(dt,p),gp=DRV.poll();DRV.look=0;let r=k;if(INPUT.touchSteer!==null){r.steer=INPUT.touchSteer;if(Math.abs(r.steer)>0.05)k.on=true;}
+  read(dt,p){const fd=REC.feed();if(fd)return fd;/* 記録の再生中は、記録した操作だけを使う（93e） */const k=DRV.keys(dt,p),gp=DRV.poll();DRV.look=0;let r=k;if(INPUT.touchSteer!==null){r.steer=INPUT.touchSteer;if(Math.abs(r.steer)>0.05)k.on=true;}
     if(gp){const q=DRV.padOf(gp);if(q){const moved=q.acc>0.04||q.brk>0.04||Math.abs(q.steer)>0.04;if(k.on)DRV.last='key';else if(moved)DRV.last='pad';
         if(DRV.last==='pad'){// スティックは、ハンドルを回せる速さに合わせて少し遅らせる
           let s=q.steer;if(!q.direct){const mx=dt*3.4;s=p.steerIn+clamp(q.steer-p.steerIn,-mx,mx);}r={acc:q.acc,brk:q.brk,steer:s,direct:q.direct};DRV.look=q.look||0;}}}
-    return r;}};
+    REC.noteDrive(r);return r;}};
 // ボタンは一時停止中も見る（再開できるように）
 function padTick(){const gp=DRV.poll();if(gp&&STAGE.running&&!STAGE.over)DRV.buttons(gp,!!(DRV.cfg&&DRV.cfg[gp.id]&&DRV.cfg[gp.id].steer));requestAnimationFrame(padTick);}
 DRV.cfg=store('pads')||{};if(typeof requestAnimationFrame!=='undefined')requestAnimationFrame(padTick);
 // ---- ワイパー（T キー・ボタン）：切 → 低速 → 高速 ----
 BTNS.push(['wp','ワイパー','T','切/低速/高速']);KEYMAP.KeyT='wp';CTL.kb.wp='Tキー';CTL.touch.wp='［ワイパー］ボタン';
-act=((f)=>function(id,down){if(id==='wp'){const p=PLAYER;if(!down||!p||!STAGE.running||STAGE.over||STAGE.paused)return;p.wiper=((p.wiper||0)+1)%3;SFX.click&&SFX.click();hudT=0;return;}f(id,down);})(act);
+act=((f)=>function(id,down){if(CLK.hold(id,down))return;/* fixed：計算の順番が来るまで並べる（93c） */REC.noteAct(id,down);if(id==='wp'){const p=PLAYER;if(!down||!p||!STAGE.running||STAGE.over||STAGE.paused)return;p.wiper=((p.wiper||0)+1)%3;SFX.click&&SFX.click();hudT=0;return;}f(id,down);})(act);
 updateHud=((f)=>function(dt){f(dt);const w=$('cb_wp'),p=PLAYER;if(w&&p){const show=wetRoad()||p.wiper>0;if(w.hidden===show||document.body.classList.contains('wp')!==show){w.hidden=!show;document.body.classList.toggle('wp',show);}w.classList.toggle('on',p.wiper>0);w.classList.toggle('hint',wetRoad()&&!p.wiper&&hintId===null);w.querySelector('small').textContent=['切','低速','高速'][p.wiper||0];}
   const t=$('limitTag');if(t)t.textContent=limitTagText();})(updateHud);
 // ---- 設定：ゲームパッド・ハンドル型コントローラーの合わせ込み ----

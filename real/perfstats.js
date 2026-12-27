@@ -28,6 +28,7 @@ export function perfText(r) {
   L.push(`条件：${c.region}／${c.stage} ${c.stageName}／${c.envName}／交通量 ${c.trafficName}／シード ${c.seed}／${c.view === 'cockpit' ? '運転席' : '第三者視点'}／画質 ${c.quality}／${c.auto ? 'お手本の自動運転' : '手動'}`);
   L.push(`画面：${d.window}　DPR ${d.dpr}　描画 ${d.renderMin === d.renderMax ? d.renderMin : d.renderMin + '〜' + d.renderMax}（動的解像度 ${d.dynamicResolution ? 'あり' : 'なし'}・変化 ${d.resolutionChanges}回）`);
   L.push(`端末：${r.device.ua}`, `GPU：${r.device.gpu || '未取得'}${r.device.softwareRenderer ? '　※ソフトウェア描画。実機の速さではない' : ''}`);
+  if (r.clock) L.push(`計算：1/${r.clock.hz}秒ずつ　${r.clock.ticks}回　1コマ最大 ${r.clock.maxPerFrame}回　捨てた時間 ${r.clock.droppedSec}秒`);
   if (F) L.push(`平均 ${f1(F.avgFps)} FPS　1% Low ${f1(F.low1Fps)} FPS（遅い順 ${F.low1Count}区間の平均）　最大 ${f1(F.maxFps)} FPS`, `間隔：平均 ${f1(F.avgMs, 2)}ms　p95 ${f1(F.p95Ms, 2)}　p99 ${f1(F.p99Ms, 2)}　最大 ${f1(F.maxMs, 2)}　50ms超 ${F.over50}件（${F.count}区間・${f1(F.totalMs / 1000)}秒）`);
   else L.push('FPS：未取得');
   L.push(`描画（影・ミラーなど全パスの合計）：コール ${D.calls ? `平均${D.calls.avg}・${D.calls.min}〜${D.calls.max}` : '未取得'}　三角形 ${D.triangles ? `平均${(D.triangles.avg / 1e6).toFixed(2)}M・${(D.triangles.min / 1e6).toFixed(2)}〜${(D.triangles.max / 1e6).toFixed(2)}M` : '未取得'}`);

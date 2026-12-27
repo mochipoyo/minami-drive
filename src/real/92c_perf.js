@@ -12,18 +12,18 @@ const PERF={on:false,last:null,prep:10,run:60,cur:null,
     this.last=null;this.on=true;requestAnimationFrame(t=>this.tick(t));return true;},
   heap(){const m=performance.memory;return m&&m.usedJSHeapSize?Math.round(m.usedJSHeapSize/1e5)/10:null;},
   tick(t){if(!this.on)return;const c=this.cur,why=this.broken();if(why){this.stop(why);return;}
-    if(c.t0===null)c.t0=t;else if(c.phase==='prep'){if(t-c.t0>=this.prep*1000){c.phase='run';c.heap0=this.heap();}}
+    if(c.t0===null)c.t0=t;else if(c.phase==='prep'){if(t-c.t0>=this.prep*1000){c.phase='run';c.heap0=this.heap();c.clk0=CLK.info();}}
     else{const d=t-c.tp,g=REAL.gfx.frameInfo();c.ms.push(d);c.sum+=d;c.calls.add(g.calls);c.tris.add(g.triangles);const a=g.w*g.h;if(!c.wmin||a<c.wmin[0])c.wmin=[a,g.w+'x'+g.h];if(!c.wmax||a>c.wmax[0])c.wmax=[a,g.w+'x'+g.h];if(c.res!==null&&c.res!==a)c.chg++;c.res=a;
       if(c.sum>=this.run*1000){this.finish(null);return;}}
     c.tp=t;requestAnimationFrame(q=>this.tick(q));},
   stop(why){if(this.on)this.finish(why);},
   finish(why){const c=this.cur,s=STAGES[c.idx],st=REAL.gfx.stats(),E=envParts(s.env||'day'),D=realDens();this.on=false;const ok=!why,h1=this.heap(),n=c.ms.length;
     this.last={schema:'minami-real-perf/1',build:window.REAL_BUILD||null,at:c.at,status:ok?'complete':'incomplete',reason:why||null,prepSec:this.prep,targetSec:this.run,recordedSec:Math.round(c.sum/100)/10,
-      conditions:{region:RG.data?RG.data.name:'西新宿',stage:s.id,stageName:s.name.replace('西新宿 REAL：',''),timeOfDay:E[0],weather:E[1],envName:envName(s.env||'day'),traffic:s.fixTraffic?'fixed':D[0],trafficName:s.fixTraffic?'教習で固定':D[1],seed:c.seed,view:c.view,quality:st.quality,auto:!!c.auto,look:REAL.gfx.actors.on?'new':'old',near:REAL.nearOld?'old':'11a',mirrors:!!SETTINGS.mirrors},
+      conditions:{region:RG.data?RG.data.name:'西新宿',stage:s.id,stageName:s.name.replace('西新宿 REAL：',''),timeOfDay:E[0],weather:E[1],envName:envName(s.env||'day'),traffic:s.fixTraffic?'fixed':D[0],trafficName:s.fixTraffic?'教習で固定':D[1],seed:c.seed,view:c.view,quality:st.quality,auto:!!c.auto,look:REAL.gfx.actors.on?'new':'old',near:REAL.nearOld?'old':'11a',clock:CLK.mode,mirrors:!!SETTINGS.mirrors},
       display:{window:c.win,screen:screen.width+'x'+screen.height,dpr:devicePixelRatio,renderMin:c.wmin&&c.wmin[1],renderMax:c.wmax&&c.wmax[1],dynamicResolution:REAL.gfx.dynamicRes(),resolutionChanges:c.chg},
       device:{ua:navigator.userAgent,cores:navigator.hardwareConcurrency||null,memoryGB:navigator.deviceMemory||null,gpu:st.gpu||null,softwareRenderer:REALGFX.isSoftware(st.gpu)},
       frames:ok?REALGFX.frameStats(c.ms):null,partialFrames:ok?null:n,draw:{passes:'all',calls:c.calls.out(),triangles:c.tris.out()},
-      memory:{jsHeap:c.heap0!==null&&h1!==null?{startMB:c.heap0,endMB:h1}:null,estimate:REAL.gfx.memory()},tiles:st.tiles};
+      memory:{jsHeap:c.heap0!==null&&h1!==null?{startMB:c.heap0,endMB:h1}:null,estimate:REAL.gfx.memory()},clock:c.clk0&&CLK.mode==='fixed'?{hz:c.clk0.hz,ticks:CLK.done-c.clk0.ticks,droppedSec:Math.round((CLK.drop-c.clk0.droppedSec)*1000)/1000,maxPerFrame:CLK.most}:null,tiles:st.tiles};
     this.cur=null;if(this.onend)this.onend(this.last);},
   progress(){const c=this.cur;if(!c)return'';const t=c.phase==='prep'?`準備 あと${Math.max(0,Math.ceil(this.prep-((c.tp||0)-(c.t0||0))/1000))}秒`:`計測中 ${Math.floor(c.sum/1000)}／${this.run}秒`;return`${t}\nそのまま運転を続けてください`;},
   summary(){const r=this.last,F=r.frames;return r.status!=='complete'?`計測 未完了：${r.reason}\nもう一度「1分計測」を押してください`:`計測 完了（${r.recordedSec}秒）${r.device.softwareRenderer?'※ソフトウェア描画':''}\n平均 ${F.avgFps.toFixed(1)}　1% Low ${F.low1Fps.toFixed(1)}　最大 ${F.maxFps===null?'—':F.maxFps.toFixed(0)} FPS\np95 ${F.p95Ms.toFixed(1)}　p99 ${F.p99Ms.toFixed(1)}　最大 ${F.maxMs.toFixed(1)}ms　50ms超 ${F.over50}件`;},

@@ -67,7 +67,8 @@ function updatePlayer(dt){const p=PLAYER;p.t+=dt;const fine=STAGE.fine;
   p.model.grp.position.set(p.x,p.y,p.z);p.model.grp.rotation.set(Math.atan(p.grade||0)+p.pitch,-p.h,p.roll,'YXZ');
   // ---- 変速とエンジンの回転（メーターと音） ----
   const wheel=av/(CAR.tyre*2*Math.PI)*60*CAR.fd;if(p.gear==='D'){const up=lerp(1750,5200,Math.pow(p.th,1.3)),dn=lerp(1050,2600,p.th);p.shiftT-=dt;const r=wheel*CAR.gear[p.vg-1];if(p.shiftT<-0.5){if(p.vg<6&&r>up){p.vg++;p.shiftT=0.22;}else if(p.vg>1&&r<dn&&wheel*CAR.gear[p.vg-2]<up*0.95){p.vg--;p.shiftT=0.18;}}}else{p.vg=1;p.shiftT=-1;}
-  const on=p.gear==='D'||p.gear==='R';const conv=on?Math.max(CAR.idle+p.th*1500,wheel*(p.gear==='R'?3.4:CAR.gear[p.vg-1])+p.th*220):CAR.idle+INPUT.acc*2600;p.rpm+=(Math.min(6500,p.engineFault?0:conv)-p.rpm)*Math.min(1,dt*(p.shiftT>0?14:7));}
+  const on=p.gear==='D'||p.gear==='R';const conv=on?Math.max(CAR.idle+p.th*1500,wheel*(p.gear==='R'?3.4:CAR.gear[p.vg-1])+p.th*220):CAR.idle+INPUT.acc*2600;p.rpm+=(Math.min(6500,p.engineFault?0:conv)-p.rpm)*Math.min(1,dt*(p.shiftT>0?14:7));
+  carState(dt);REC.tick(dt);}// 描画用の写し（93d）と運転の記録（93e）。車の動きは変えない
 // ---- 当たり判定：車幅と全長の長方形。角だけでなく側面も調べる（左折で、前と後ろの角の間に縁石の角が入る場合） ----
 const BODYPTS=[[1,1],[1,-1],[-1,1],[-1,-1],[0.62,1],[0.62,-1],[0.2,1],[0.2,-1],[-0.2,1],[-0.2,-1],[-0.62,1],[-0.62,-1],[1,0],[-1,0]];
 function bodyHit(x,z,h){const p=PLAYER,f=fwd(h),r=rightV(h),l=p.L/2-0.05,w=p.W/2-0.05;for(const[a,b]of BODYPTS){const cx=x+f.x*l*a+r.x*w*b,cz=z+f.z*l*a+r.z*w*b;if(!isDrivable(cx,cz,p.y))return{x:cx,z:cz};}

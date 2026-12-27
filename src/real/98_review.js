@@ -12,7 +12,7 @@ const REV={buf:[],clips:[],path:[],m:null,t:0,pt:0,on:false,
     const calm=J.t-J.dangerT>3.5;if(p.a<-3.4&&v>1&&calm){m.brkHard+=dt;}if(p.braking&&v>1)m.brkN+=dt;if(p.abs&&calm)m.abs+=dt;
     if(m.v0>0.35&&v<=0.02){m.stopN++;const j=Math.max(...(m.last||[0]));if(j>1.9&&calm)m.stopJerk++;}m.last=(m.last||[]).concat(v>0.05&&v<1.2?-p.a:[]).slice(-8);if(v>3)m.last=[];m.v0=v;
     if(v>4){const w=Math.abs(p.steerRate||0)*v;m.stR+=Math.min(w,8)*dt;m.stN+=dt;if(Math.abs(p.aLat)>3)m.lat+=dt;if(p.slip>0.05)m.slip+=dt;const l=J.lane;if(l&&!p.blink&&J.road&&J.road.type!=='RES'&&J.t-J.lastLaneChange.t>4&&!obstacleAheadLeft(p,20)){m.dev+=Math.abs(J.t2-l.tAt(J.s))*dt;m.devN+=dt;}}}};
-simStep=((f)=>function(dt){if(AUTO.on&&STAGE.running&&PLAYER.blink&&J.started){const d=J.t-J.lastBlink.t;if(d>1.1&&d<1.9)INPUT['lookUntil'+PLAYER.blink]=PLAYER.t+0.35;}/* お手本：合図のあと、移る側を目で見る */f(dt);if(STAGE.running){realJudge(dt);REV.tick(dt);}})(simStep);
+simStep=((f)=>function(dt){if(CLK.busy)return;/* fixed：frame の中からの2回目の計算を止める（93c） */if(AUTO.on&&STAGE.running&&PLAYER.blink&&J.started){const d=J.t-J.lastBlink.t;if(d>1.1&&d<1.9)INPUT['lookUntil'+PLAYER.blink]=PLAYER.t+0.35;}/* お手本：合図のあと、移る側を目で見る */f(dt);if(STAGE.running){realJudge(dt);REV.tick(dt);REC.judge();}})(simStep);
 // ---- 評価：7項目（どれも100点満点・ゲーム独自）と総合 ----
 const CATS=[['rule','交通ルール遵守'],['look','安全確認'],['risk','危険予測'],['gap','車間距離'],['brake','ブレーキ操作'],['steer','ハンドル操作'],['ped','歩行者への配慮']];
 const CATOF={look:['startLook','rrLook','backLook','startBlink'],gap:['tail','tailExp'],brake:['hardBrake','wetBrake','aoriBrake','quakeBrake'],steer:['curb','datsurin','touch','kiri','keepLeft'],ped:['ped','pedSide','slowPed','pedRoad','walkStop','xwPass']};
