@@ -2,7 +2,7 @@
 //   SUITES=boot,storage のように一部だけ実行できる。結果は results/latest.json にも保存
 import { startServer, launch, Report } from './lib.mjs';
 
-const ALL = ['boot', 'storage', 'input', 'timing', 'scoring', 'lessons', 'special', 'assets', 'shinjuku', 'real', 'real-drive', 'real-hazard', 'real-rules', 'real-world', 'real-perf', 'real-near', 'real-look', 'real-clock', 'real-four'];
+const ALL = ['boot', 'storage', 'input', 'timing', 'scoring', 'lessons', 'special', 'assets', 'shinjuku', 'real', 'real-drive', 'real-hazard', 'real-rules', 'real-world', 'real-perf', 'real-near', 'real-look', 'real-clock', 'real-four', 'real-cabin'];
 const suites = (process.env.SUITES || ALL.join(',')).split(',').filter(Boolean);
 const srv = await startServer();
 const browser = await launch();
@@ -11,7 +11,7 @@ const t0 = Date.now();
 for (const s of suites) {
   console.log(`\n=== ${s} ===`);
   try { const mod = await import(`./suite-${s}.mjs`); await mod.default({ browser, url: srv.url, rep }); }
-  catch (e) { rep.ok(s, 'テストの実行が途中で止まった', false, e.message.split('\n')[0]); }
+  catch (e) { rep.ok(s, 'テストの実行が途中で止まった', false, (process.env.STACK ? e.stack : e.message.split("\n")[0])); }
 }
 await browser.close(); await srv.close();
 const failed = rep.failed;

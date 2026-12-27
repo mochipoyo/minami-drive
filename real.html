@@ -407,7 +407,7 @@ body.cabReal:not(.touch) #mirR{top:34%}
 body.cabNoSpd #speedWrap,body.cabNoSpd #gearBox{display:none}
 body.photo #hud,body.photo .mirror,body.photo #realStats{visibility:hidden}
 </style>
-<script type="importmap">{"imports":{"three":"./assets/lib/three-r187/three.min.js","ktx2":"./assets/lib/three-r187/ktx2.min.js","#actors":"./real/actors.js?v=97366a01","#bikes":"./real/bikes.js?v=c515239a","#cabin":"./real/cabin.js?v=1458972e","#city":"./real/city.js?v=7725b52d","#cockpit_live":"./real/cockpit_live.js?v=9a33272b","#details":"./real/details.js?v=fe7fc7df","#facade":"./real/facade.js?v=2a7f1233","#fleet":"./real/fleet.js?v=835112d8","#lod":"./real/lod.js?v=fc887ea4","#main":"./real/main.js?v=cae45141","#night":"./real/night.js?v=3d8b0a8d","#people":"./real/people.js?v=2ef13026","#perfstats":"./real/perfstats.js?v=87156617","#plateau":"./real/plateau.js?v=6317c832","#shared":"./real/shared.js?v=bb0fd857","#sky":"./real/sky.js?v=bac900e6","#stream":"./real/stream.js?v=4a89e871","#textures":"./real/textures.js?v=92ee0810","#weather":"./real/weather.js?v=cfc4fa4f"}}</script>
+<script type="importmap">{"imports":{"three":"./assets/lib/three-r187/three.min.js","ktx2":"./assets/lib/three-r187/ktx2.min.js","#actors":"./real/actors.js?v=97366a01","#bikes":"./real/bikes.js?v=c515239a","#cabin":"./real/cabin.js?v=1dae5830","#city":"./real/city.js?v=7725b52d","#cockpit_live":"./real/cockpit_live.js?v=9a33272b","#details":"./real/details.js?v=fe7fc7df","#facade":"./real/facade.js?v=2a7f1233","#fleet":"./real/fleet.js?v=835112d8","#lod":"./real/lod.js?v=fc887ea4","#main":"./real/main.js?v=cae45141","#night":"./real/night.js?v=3d8b0a8d","#people":"./real/people.js?v=2ef13026","#perfstats":"./real/perfstats.js?v=87156617","#plateau":"./real/plateau.js?v=6317c832","#shared":"./real/shared.js?v=bb0fd857","#sky":"./real/sky.js?v=bac900e6","#stream":"./real/stream.js?v=4a89e871","#textures":"./real/textures.js?v=92ee0810","#weather":"./real/weather.js?v=cfc4fa4f"}}</script>
 </head>
 <body class="real">
 <canvas id="gl" aria-label="運転画面"></canvas>
@@ -468,7 +468,7 @@ body.photo #hud,body.photo .mirror,body.photo #realStats{visibility:hidden}
 <script>window.THREE||document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>')</script>
 <script type="module">delete window.__THREE__;/* 古い three.js と並べて使うので、二重読み込みの警告を消す */import("#main").then(m=>{window.REALGFX=m;window.dispatchEvent(new Event("realgfx"));}).catch(e=>{window.REALGFX={error:String(e&&e.message||e)};window.dispatchEvent(new Event("realgfx"));});</script>
 <script>window.REAL_PLATEAU=true;/* 変換した PLATEAU の建物があるときだけ読む */</script>
-<script>window.REAL_REGIONS=[{"id":"yokohama_mm","name":"横浜みなとみらい","lead":"横浜市の、みなとみらい中央地区と周辺。広い道路が格子状に並ぶ、約1km四方の地域です。","courses":2}];/* tools/region/ で作った地域 */window.REAL_FLEETVER="661e1da1";window.REAL_CARVER="02cfc598";window.REAL_BUILD="56227c5bfb";</script>
+<script>window.REAL_REGIONS=[{"id":"yokohama_mm","name":"横浜みなとみらい","lead":"横浜市の、みなとみらい中央地区と周辺。広い道路が格子状に並ぶ、約1km四方の地域です。","courses":2}];/* tools/region/ で作った地域 */window.REAL_FLEETVER="661e1da1";window.REAL_CARVER="02cfc598";window.REAL_BUILD="25b82385c1";</script>
 <script>
 (function(){
 // ===== 00_boot.js : 起動の確認と、起動・実行中の問題の表示 =====
@@ -6314,7 +6314,7 @@ function renderAll(showMirrors){if(!REAL.gfx)return;const list=[];const camOn=MI
   if(REAL.compare){realPlaceCompare();REAL.gfx.render({mirrors:[],update:['rear','L','R'],cockpit:true});return;}
   if(REAL.rp){replayFrame();const ck=RP.view==='cockpit';mirPhase++;REAL.gfx.render({mirrors:[],update:ck?[['rear','L','R'][mirPhase%3]]:[],cockpit:ck,player:!ck});return;}// 違反の直前の再生
   // ミラーの場所（REAL.mir）：both 両方・cabin 車内だけ・frame 画面の枠だけ。車内だけのときも、左のドアミラーは前を向くと視界に入らないので枠を残す
-  const live=[];mirPhase++;if(showMirrors){for(const k of['rear','L','R']){const el=MIR[k].el&&!MIR[k].el.hidden,cab=REAL.mir==='cabin'&&k!=='L';if(el&&!cab)list.push(k);if(el||cab)live.push(k);}}if(camOn){list.push('cam');live.push('cam');}
+  const live=[];mirPhase++;if(showMirrors){for(const k of['rear','L','R']){const el=MIR[k].el&&!MIR[k].el.hidden,cab=REAL.mir==='cabin'&&k!=='L';if(el&&!cab)list.push(k);if(el||cab||cabSees(k))live.push(k);}}if(camOn){list.push('cam');live.push('cam');}
   const upd=live.filter(k=>k==='cam'||(k==='rear')===(mirPhase%2===0)&&(k==='rear'||(k==='L')===(mirPhase%4===1)));
   if(REAL.free){const c=REAL.free;camera.position.set(c.x,c.y,c.z);camera.lookAt(c.tx,c.ty,c.tz);const f0=camera.fov;camera.fov=c.fov||50;camera.updateProjectionMatrix();REAL.gfx.render({mirrors:[],update:[],cockpit:false,player:!!c.player});camera.fov=f0;camera.updateProjectionMatrix();return;}// 確認用の自由な視点
   if(!STAGE.running&&!STAGE.over)realMenuCam();
@@ -7138,16 +7138,18 @@ function cabState(){const p=PLAYER,c=CARS.view,fresh=!REAL.rp&&!REAL.compare&&c.
   return Object.assign(CABS,{x:p.x,y:p.y||0,z:p.z,h:p.h,grade:p.grade||0,pitch:p.pitch||0,roll:p.roll||0,swA:p.swA!==undefined?p.swA:p.steerIn*CAR.steerMax*CAR.ratio,v:fresh?c.v:p.v||0,rpm:(fresh?c.rpm:p.rpm)||0,
     gear:p.gear,blink:p.blink,hazard:!!p.hazard,blinkT:p.blinkT||0,belt:!!p.belt,lights:!!p.lights,pbrake:!!p.pbrake,abs:!!p.abs,wiper:p.wiper||0,src:REAL.rp?'replay':fresh?'live':'player'});}
 // ---- 視点：座席の調整と、頭の動き（初めは切ってある）。placeCams（93_vehicle.js）の最後に呼ぶ。今までの運転席・ほかの視点では何もしない ----
-function cabCam(dt){const p=PLAYER,on=CABIN.on&&viewMode==='cockpit',f0=REAL.fov0;if(f0){const f=on?f0+CABIN.seat.fov:f0;if(camera.fov!==f){camera.fov=f;camera.updateProjectionMatrix();}}if(!on){CABIN.live=false;return;}
+function cabCam(dt){if(CABIN.note&&STAGE.running){CABIN.note=false;toast('info','新しい運転席を読み込めませんでした',0,'今までの運転席で続けます。運転と採点には影響しません。');}/* メニューでは見えないので、走り始めに出す */const p=PLAYER,on=CABIN.on&&viewMode==='cockpit',f0=REAL.fov0;if(f0){const f=on?f0+CABIN.seat.fov:f0;if(camera.fov!==f){camera.fov=f;camera.updateProjectionMatrix();}}if(!on){CABIN.live=false;return;}
   if(CABIN.photo&&Math.abs(p.v)>0.3)cabPhoto(false);
   // 頭の動き：加速度と反対向きに、なめらかに数cmずれるだけ。回転・周期的な揺れ・速さで変わる画角は使わない。車体の傾き（pitch・roll）は別に既にあるので足さない
   const k=HEAD_K[CABIN.head]*(REAL.rp||REAL.compare?0:1);let tx=0,tz=0;if(k){const c=CARS.now;tx=clamp(-c.aLat*0.0042,-0.024,0.024)*k;tz=clamp(c.a*0.0042,-0.024,0.024)*k;}
   const L=CABIN.last,jump=!CABIN.live||!L||STAGE.paused||dt>0.25||Math.hypot(p.x-L[0],p.z-L[1])>3||STAGE.idx!==L[2];/* 一時停止・再開・やり直し・再生の移動では、前の動きを引きつがない */
   if(!k){CABIN.hx=CABIN.hz=0;}else if(jump){CABIN.hx=tx;CABIN.hz=tz;}else{const e=1-Math.exp(-dt/0.18);CABIN.hx+=(tx-CABIN.hx)*e;CABIN.hz+=(tz-CABIN.hz)*e;}CABIN.live=!STAGE.paused;CABIN.last=[p.x,p.z,STAGE.idx];
   const f=CABIN.seat.f-CABIN.hz,h=CABIN.seat.h,x=CABIN.hx;if(f||h||x){const a=fwd(p.h),r=rightV(p.h),c=camera.position;c.x+=a.x*f+r.x*x;c.z+=a.z*f+r.z*x;c.y+=h+Math.tan(Math.atan(p.grade||0))*f;}}
+// 狭い画面などで枠のミラーを出していなくても、車内の鏡が見えているあいだは映像を更新する（止まった映像を残さない）
+function cabSees(k){const y=PLAYER.lookYaw;return CABIN.on&&REAL.mir!=='frame'&&(k==='rear'||(k==='R'?y>-0.7:y<-0.25));}
 // ---- 切り替え ----
 function cabClass(){const b=document.body.classList;b.toggle('cabReal',CABIN.on);const weak=b.contains('touch')&&REAL.gfx&&REAL.gfx.stats().quality==='low';/* 小さい画面の低画質では文字盤が読みにくいので、画面の速度を必ず残す */b.toggle('cabNoSpd',CABIN.on&&!CABIN.spd&&!weak&&viewMode==='cockpit');}
-function realCabin(m){CABIN.want=m==='real'?'real':'classic';REAL.cabin=CABIN.want;REAL.gfx.cabinReflect(CABIN.refl);return REAL.gfx.setCabin(CABIN.want==='real').then(r=>{if(CABIN.want==='real'&&r!=='real')toast('info','新しい運転席を読み込めませんでした',0,'今までの運転席で続けます。運転と採点には影響しません。');if(r!=='real')cabPhoto(false);cabClass();return r;});}
+function realCabin(m){CABIN.want=m==='real'?'real':'classic';REAL.cabin=CABIN.want;REAL.gfx.cabinReflect(CABIN.refl);return REAL.gfx.setCabin(CABIN.want==='real').then(r=>{if(CABIN.want==='real'&&r!=='real')CABIN.note=true;if(r!=='real')cabPhoto(false);cabClass();return r;});}
 // 撮影用：停車中だけ、画面の表示と枠のミラーを隠す（O キー）。走り出すと自動でもどる
 function cabPhoto(on){CABIN.photo=!!on&&CABIN.on&&STAGE.running&&!STAGE.over&&Math.abs(PLAYER.v)<=0.3;document.body.classList.toggle('photo',CABIN.photo);}
 window.addEventListener('keydown',(e)=>{if(e.code==='KeyO'&&!e.repeat&&!(e.target&&e.target.tagName==='INPUT')&&STAGE.running&&viewMode==='cockpit')cabPhoto(!CABIN.photo);});
@@ -7636,7 +7638,7 @@ function replayClear(){for(const o of RP.shown||[])scene.remove(o.m.grp);if(RP.s
 function replayFrame(){const now=performance.now(),dt=Math.min(0.1,(now-RP.last)/1000);RP.last=now;if(RP.play){RP.t+=dt*RP.rate;if(RP.t>=RP.t1){RP.t=RP.t1;RP.play=false;RP.lb();}}replayPose(RP.t,dt);const s=$('rpS'),r=$('rpR');if(s){const d=RP.t-RP.tv,q=RP.cur;s.textContent=`${d<0?'違反の '+(-d).toFixed(1)+'秒前':d<0.15?'この瞬間':'違反の '+d.toFixed(1)+'秒後'}　${Math.round(Math.abs(q.v)*KMH)}km/h　アクセル${Math.round(q.acc*100)}％　ブレーキ${Math.round(q.brk*100)}％　合図${q.hz?'ハザード':q.blink==='L'?'左':q.blink==='R'?'右':'なし'}`;if(RP.play||document.activeElement!==r)r.value=Math.round((RP.t-RP.t0)/((RP.t1-RP.t0)||1)*1000);}}
 function replayPose(t,dt){const F=RP.F;let i=0;while(i<F.length-2&&F[i+1].t<=t)i++;const A=F[i],B=F[Math.min(i+1,F.length-1)],k=clamp((t-A.t)/((B.t-A.t)||1),0,1),L=(a,b)=>a+(b-a)*k,LH=(a,b)=>a+wrapA(b-a)*k;const a=A.p,b=B.p,p=PLAYER;for(const n of['x','y','z','v','a','steer','steerIn','swA','rpm','pitch','roll','grade','look'])p[n==='look'?'lookYaw':n]=L(a[n]||0,b[n]||0);p.h=LH(a.h,b.h);Object.assign(p,{blink:a.blink,hazard:a.hz,lights:a.lights,gear:a.gear,vg:a.vg,blinkT:L(a.bt,b.bt<a.bt?a.bt:b.bt),wiper:a.wiper,belt:a.belt,pbrake:a.pb,abs:a.abs});RP.cur={v:p.v,acc:L(a.acc,b.acc),brk:L(a.brk,b.brk),blink:a.blink,hz:a.hz};
   const bl=(p.blinkT%0.8)<0.4;setCarLights(p.model,{brake:RP.cur.brk>0.05||Math.abs(p.v)<0.02,turnL:p.blink==='L'||p.hazard,turnR:p.blink==='R'||p.hazard,head:p.lights,blink:bl,rev:p.gear==='R'});p.model.grp.position.set(p.x,p.y,p.z);p.model.grp.rotation.set(Math.atan(p.grade||0)+p.pitch,-p.h,p.roll,'YXZ');
-  const nx=new Map(B.v.map(q=>[q[0],q])),now=new Set();for(const q of A.v){const o=q[0],r=nx.get(o)||q;const far=Math.hypot(r[1]-q[1],r[3]-q[3])>15?q:r;now.add(o);if(!RP.shown.has(o)){RP.shown.add(o);scene.add(o.m.grp);}o.m.grp.visible=true;o.m.grp.position.set(L(q[1],far[1]),L(q[2],far[2]),L(q[3],far[3]));o.m.grp.rotation.y=-LH(q[4],far[4]);if(o.m.st!==q[6]){const s=q[6];setCarLights(o.m,{head:!!(s&1),brake:!!(s&2),turnL:!!(s&4),turnR:!!(s&8),beacon:!!(s&48),blink:!(s&32),rev:!!(s&128)});}}
+  const nx=new Map(B.v.map(q=>[q[0],q])),now=new Set();for(const q of A.v){const o=q[0],r=nx.get(o)||q;const far=Math.hypot(r[1]-q[1],r[3]-q[3])>15?q:r;now.add(o);if(!RP.shown.has(o)){RP.shown.add(o);scene.add(o.m.grp);}o.m.grp.visible=true;o.m.grp.position.set(L(q[1],far[1]),L(q[2],far[2]),L(q[3],far[3]));o.m.grp.rotation.y=-LH(q[4],far[4]);if(o.m.lights&&o.m.st!==q[6]){/* 自転車には灯火の部品がない */const s=q[6];setCarLights(o.m,{head:!!(s&1),brake:!!(s&2),turnL:!!(s&4),turnR:!!(s&8),beacon:!!(s&48),blink:!(s&32),rev:!!(s&128)});}}
   for(const o of[...RP.shown])if(!now.has(o)){scene.remove(o.m.grp);RP.shown.delete(o);}
   PEDS.length=0;for(const q of A.q){const r=B.q.find(w=>w[0]===q[0]&&Math.hypot(w[2]-q[2],w[4]-q[4])<1.2)||q;PEDS.push({vis:true,mode:'replay',var:q[0],kind:q[1],x:L(q[2],r[2]),y:L(q[3],r[3]),z:L(q[4],r[4]),h:q[5],v:RP.play?q[6]*RP.rate:0,ph:q[7]+(t-A.t)*q[6]*5.2,src:q[8],rate:RP.rate,hold:!RP.play});}
   [...SIGS.values()].forEach((s,j)=>{if(A.s[j]){s.i=A.s[j][0];s.t=A.s[j][1];s.paint();}});
@@ -7652,7 +7654,7 @@ RULES.bike.x='自転車の右側を通るとき、十分な間隔がなければ
 RULES.blinkLate.x='右左折の合図は、交差点の手前の側端から30mの地点に達したときに出します（施行令第21条）。このゲームでは24mより手前なら減点しません。';
 REAL.env=envParts(store('env')||'day').join(':');REAL.sway=store('sway')!==false;
 REAL.phys=FOUR.on?'four':'classic';
-Object.assign(REAL,{CABIN,cabState,cabPhoto,realCabin,FOUR,VP,VG,CAMSW,fourLoad,fourStep,tyreF,CLK,IPL,REC,CARS,car:CARS.view,carNow:CARS.now,carView,realClock,WHEEL,PERF,realLook,realMir,Ped,Veh,PEDS,makeBike,makeMoto,pedGeo,legGeo,PEDKIND,makeCar,CARASSET,CARCOL,CAR,HZ,HAZ,RX,REV,RP,DRV,RULEDB,RDB,CATS,turnRadii,stopDist,steerCap,roadMu,hzNeed,stopSpotOK,realScore,replayOpen,replayPose,issues,bodyHit,updatePlayer,startStage:(i)=>startStage(i),violate:(...a)=>violate(...a),setEnv:(m)=>setEnv(m),PR,rearAxle,stopLineU,busPax:()=>busPax});
+Object.assign(REAL,{placeCams:(dt)=>placeCams(dt),CABIN,cabState,cabPhoto,realCabin,FOUR,VP,VG,CAMSW,fourLoad,fourStep,tyreF,CLK,IPL,REC,CARS,car:CARS.view,carNow:CARS.now,carView,realClock,WHEEL,PERF,realLook,realMir,Ped,Veh,PEDS,makeBike,makeMoto,pedGeo,legGeo,PEDKIND,makeCar,CARASSET,CARCOL,CAR,HZ,HAZ,RX,REV,RP,DRV,RULEDB,RDB,CATS,turnRadii,stopDist,steerCap,roadMu,hzNeed,stopSpotOK,realScore,replayOpen,replayPose,issues,bodyHit,updatePlayer,startStage:(i)=>startStage(i),violate:(...a)=>violate(...a),setEnv:(m)=>setEnv(m),PR,rearAxle,stopLineU,busPax:()=>busPax});
 
 })();
 </script>

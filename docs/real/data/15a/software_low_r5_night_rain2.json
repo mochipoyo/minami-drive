@@ -1,0 +1,200 @@
+[
+ {
+  "schema": "minami-real-perf/1",
+  "build": "25b82385c1",
+  "at": "2026-12-27T12:29:58.277Z",
+  "status": "complete",
+  "reason": null,
+  "prepSec": 10,
+  "targetSec": 60,
+  "recordedSec": 60.9,
+  "conditions": {
+   "region": "西新宿",
+   "stage": "r5",
+   "stageName": "危険予測コース",
+   "timeOfDay": "night",
+   "weather": "rain2",
+   "envName": "夜・大雨",
+   "traffic": "mid",
+   "trafficName": "ふつう",
+   "seed": 11,
+   "view": "cockpit",
+   "quality": "low",
+   "auto": true,
+   "look": "new",
+   "near": "11a",
+   "clock": "fixed",
+   "phys": "classic",
+   "mirrors": true,
+   "mirrorPlace": "both",
+   "cockpit": "classic",
+   "cockpitWanted": "classic",
+   "cockpitError": null,
+   "cockpitDrawnFrames": 46,
+   "headMotion": "off"
+  },
+  "display": {
+   "window": "844x390",
+   "screen": "844x390",
+   "dpr": 1,
+   "renderMin": "743x343",
+   "renderMax": "844x390",
+   "dynamicResolution": true,
+   "resolutionChanges": 1
+  },
+  "device": {
+   "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.112 Safari/537.36",
+   "cores": 2,
+   "memoryGB": 8,
+   "gpu": "ANGLE (Mesa, Vulkan 1.4.354 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvmpipe)",
+   "softwareRenderer": true
+  },
+  "frames": {
+   "count": 46,
+   "totalMs": 60947.600000000006,
+   "avgFps": 0.754746700444316,
+   "low1Fps": 0.5000500050004993,
+   "low1Count": 1,
+   "avgMs": 1324.9478260869566,
+   "p95Ms": 1816.5999999999913,
+   "p99Ms": 1999.800000000003,
+   "maxMs": 1999.800000000003,
+   "minMs": 1133.300000000003,
+   "maxFps": 0.8823788934968653,
+   "over50": 46
+  },
+  "partialFrames": null,
+  "draw": {
+   "passes": "all",
+   "calls": {
+    "avg": 495,
+    "min": 439,
+    "max": 1042
+   },
+   "triangles": {
+    "avg": 951253,
+    "min": 839604,
+    "max": 1910806
+   }
+  },
+  "memory": {
+   "jsHeap": {
+    "startMB": 239,
+    "endMB": 239
+   },
+   "estimate": {
+    "textureMB": 154.8,
+    "geometryMB": 115.9,
+    "targetMB": 49.4,
+    "textures": 93,
+    "geometries": 736
+   }
+  },
+  "clock": {
+   "hz": 60,
+   "ticks": 276,
+   "droppedSec": 56.348,
+   "maxPerFrame": 6
+  },
+  "tiles": null
+ },
+ {
+  "schema": "minami-real-perf/1",
+  "build": "25b82385c1",
+  "at": "2026-12-27T12:31:42.849Z",
+  "status": "complete",
+  "reason": null,
+  "prepSec": 10,
+  "targetSec": 60,
+  "recordedSec": 60.2,
+  "conditions": {
+   "region": "西新宿",
+   "stage": "r5",
+   "stageName": "危険予測コース",
+   "timeOfDay": "night",
+   "weather": "rain2",
+   "envName": "夜・大雨",
+   "traffic": "mid",
+   "trafficName": "ふつう",
+   "seed": 11,
+   "view": "cockpit",
+   "quality": "low",
+   "auto": true,
+   "look": "new",
+   "near": "11a",
+   "clock": "fixed",
+   "phys": "classic",
+   "mirrors": true,
+   "mirrorPlace": "both",
+   "cockpit": "real",
+   "cockpitWanted": "real",
+   "cockpitError": null,
+   "cockpitDrawnFrames": 44,
+   "headMotion": "off"
+  },
+  "display": {
+   "window": "844x390",
+   "screen": "844x390",
+   "dpr": 1,
+   "renderMin": "743x343",
+   "renderMax": "844x390",
+   "dynamicResolution": true,
+   "resolutionChanges": 1
+  },
+  "device": {
+   "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.112 Safari/537.36",
+   "cores": 2,
+   "memoryGB": 8,
+   "gpu": "ANGLE (Mesa, Vulkan 1.4.354 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvmpipe)",
+   "softwareRenderer": true
+  },
+  "frames": {
+   "count": 44,
+   "totalMs": 60180.899999999994,
+   "avgFps": 0.7311289794602607,
+   "low1Fps": 0.6060973392326803,
+   "low1Count": 1,
+   "avgMs": 1367.7477272727272,
+   "p95Ms": 1549.9000000000015,
+   "p99Ms": 1649.9000000000015,
+   "maxMs": 1649.9000000000015,
+   "minMs": 1250,
+   "maxFps": 0.8,
+   "over50": 44
+  },
+  "partialFrames": null,
+  "draw": {
+   "passes": "all",
+   "calls": {
+    "avg": 479,
+    "min": 416,
+    "max": 1034
+   },
+   "triangles": {
+    "avg": 1019099,
+    "min": 902514,
+    "max": 2035982
+   }
+  },
+  "memory": {
+   "jsHeap": {
+    "startMB": 322,
+    "endMB": 322
+   },
+   "estimate": {
+    "textureMB": 157.8,
+    "geometryMB": 128.8,
+    "targetMB": 49.4,
+    "textures": 96,
+    "geometries": 769
+   }
+  },
+  "clock": {
+   "hz": 60,
+   "ticks": 264,
+   "droppedSec": 55.781,
+   "maxPerFrame": 6
+  },
+  "tiles": null
+ }
+]

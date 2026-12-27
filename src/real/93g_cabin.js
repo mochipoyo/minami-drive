@@ -14,16 +14,18 @@ function cabState(){const p=PLAYER,c=CARS.view,fresh=!REAL.rp&&!REAL.compare&&c.
   return Object.assign(CABS,{x:p.x,y:p.y||0,z:p.z,h:p.h,grade:p.grade||0,pitch:p.pitch||0,roll:p.roll||0,swA:p.swA!==undefined?p.swA:p.steerIn*CAR.steerMax*CAR.ratio,v:fresh?c.v:p.v||0,rpm:(fresh?c.rpm:p.rpm)||0,
     gear:p.gear,blink:p.blink,hazard:!!p.hazard,blinkT:p.blinkT||0,belt:!!p.belt,lights:!!p.lights,pbrake:!!p.pbrake,abs:!!p.abs,wiper:p.wiper||0,src:REAL.rp?'replay':fresh?'live':'player'});}
 // ---- 視点：座席の調整と、頭の動き（初めは切ってある）。placeCams（93_vehicle.js）の最後に呼ぶ。今までの運転席・ほかの視点では何もしない ----
-function cabCam(dt){const p=PLAYER,on=CABIN.on&&viewMode==='cockpit',f0=REAL.fov0;if(f0){const f=on?f0+CABIN.seat.fov:f0;if(camera.fov!==f){camera.fov=f;camera.updateProjectionMatrix();}}if(!on){CABIN.live=false;return;}
+function cabCam(dt){if(CABIN.note&&STAGE.running){CABIN.note=false;toast('info','新しい運転席を読み込めませんでした',0,'今までの運転席で続けます。運転と採点には影響しません。');}/* メニューでは見えないので、走り始めに出す */const p=PLAYER,on=CABIN.on&&viewMode==='cockpit',f0=REAL.fov0;if(f0){const f=on?f0+CABIN.seat.fov:f0;if(camera.fov!==f){camera.fov=f;camera.updateProjectionMatrix();}}if(!on){CABIN.live=false;return;}
   if(CABIN.photo&&Math.abs(p.v)>0.3)cabPhoto(false);
   // 頭の動き：加速度と反対向きに、なめらかに数cmずれるだけ。回転・周期的な揺れ・速さで変わる画角は使わない。車体の傾き（pitch・roll）は別に既にあるので足さない
   const k=HEAD_K[CABIN.head]*(REAL.rp||REAL.compare?0:1);let tx=0,tz=0;if(k){const c=CARS.now;tx=clamp(-c.aLat*0.0042,-0.024,0.024)*k;tz=clamp(c.a*0.0042,-0.024,0.024)*k;}
   const L=CABIN.last,jump=!CABIN.live||!L||STAGE.paused||dt>0.25||Math.hypot(p.x-L[0],p.z-L[1])>3||STAGE.idx!==L[2];/* 一時停止・再開・やり直し・再生の移動では、前の動きを引きつがない */
   if(!k){CABIN.hx=CABIN.hz=0;}else if(jump){CABIN.hx=tx;CABIN.hz=tz;}else{const e=1-Math.exp(-dt/0.18);CABIN.hx+=(tx-CABIN.hx)*e;CABIN.hz+=(tz-CABIN.hz)*e;}CABIN.live=!STAGE.paused;CABIN.last=[p.x,p.z,STAGE.idx];
   const f=CABIN.seat.f-CABIN.hz,h=CABIN.seat.h,x=CABIN.hx;if(f||h||x){const a=fwd(p.h),r=rightV(p.h),c=camera.position;c.x+=a.x*f+r.x*x;c.z+=a.z*f+r.z*x;c.y+=h+Math.tan(Math.atan(p.grade||0))*f;}}
+// 狭い画面などで枠のミラーを出していなくても、車内の鏡が見えているあいだは映像を更新する（止まった映像を残さない）
+function cabSees(k){const y=PLAYER.lookYaw;return CABIN.on&&REAL.mir!=='frame'&&(k==='rear'||(k==='R'?y>-0.7:y<-0.25));}
 // ---- 切り替え ----
 function cabClass(){const b=document.body.classList;b.toggle('cabReal',CABIN.on);const weak=b.contains('touch')&&REAL.gfx&&REAL.gfx.stats().quality==='low';/* 小さい画面の低画質では文字盤が読みにくいので、画面の速度を必ず残す */b.toggle('cabNoSpd',CABIN.on&&!CABIN.spd&&!weak&&viewMode==='cockpit');}
-function realCabin(m){CABIN.want=m==='real'?'real':'classic';REAL.cabin=CABIN.want;REAL.gfx.cabinReflect(CABIN.refl);return REAL.gfx.setCabin(CABIN.want==='real').then(r=>{if(CABIN.want==='real'&&r!=='real')toast('info','新しい運転席を読み込めませんでした',0,'今までの運転席で続けます。運転と採点には影響しません。');if(r!=='real')cabPhoto(false);cabClass();return r;});}
+function realCabin(m){CABIN.want=m==='real'?'real':'classic';REAL.cabin=CABIN.want;REAL.gfx.cabinReflect(CABIN.refl);return REAL.gfx.setCabin(CABIN.want==='real').then(r=>{if(CABIN.want==='real'&&r!=='real')CABIN.note=true;if(r!=='real')cabPhoto(false);cabClass();return r;});}
 // 撮影用：停車中だけ、画面の表示と枠のミラーを隠す（O キー）。走り出すと自動でもどる
 function cabPhoto(on){CABIN.photo=!!on&&CABIN.on&&STAGE.running&&!STAGE.over&&Math.abs(PLAYER.v)<=0.3;document.body.classList.toggle('photo',CABIN.photo);}
 window.addEventListener('keydown',(e)=>{if(e.code==='KeyO'&&!e.repeat&&!(e.target&&e.target.tagName==='INPUT')&&STAGE.running&&viewMode==='cockpit')cabPhoto(!CABIN.photo);});
