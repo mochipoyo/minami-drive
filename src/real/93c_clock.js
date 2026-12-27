@@ -58,8 +58,8 @@ const IPL={P:['x','y','z','pitch','roll','steer','steerIn','swA','grade'],A:['h'
     for(const q of PEDS){if(!q.vis)continue;const w=this.ok(q,q);if(!w)continue;w.b.x=q.x;w.b.y=q.y;w.b.z=q.z;w.b.h=q.h;q.x=L(w.a.x,q.x);q.y=L(w.a.y,q.y);q.z=L(w.a.z,q.z);q.h=H(w.a.h,q.h);this.un.push(q);}},
   back(){for(const o of this.un){if(typeof o==='function'){o();continue;}const b=o._ip.b;if(o.position){o.position.set(b.x,b.y,b.z);o.rotation.y=b.h;if(o._ip.g){o.rotation.x=b.rx;o.rotation.z=b.rz;}}else{o.x=b.x;o.y=b.y;o.z=b.z;o.h=b.h;}}this.un.length=0;}};
 // ---- メインループ：classic は既存の frame をそのまま呼ぶ。fixed は先に計算を進め、既存の frame の中の simStep は止める（98_review.js の simStep の入口で CLK.busy を見る） ----
-frame=((f)=>function(now){if(CLK.mode!=='fixed'||window.__hold){f(now);carView(1);return;}
+frame=((f)=>function(now){const j0=performance.now();if(CLK.mode!=='fixed'||window.__hold){f(now);carView(1);REAL.js=[REAL.js?REAL.js[1]:0,performance.now()-j0];return;}
   const raw=last?(now-last)/1000:0;if(!STAGE.paused)CLK.advance(raw,now);else if(CLK.q.length)CLK.flush();
   const a=clamp(CLK.acc/CLK.h,0,1),mid=!REAL.rp&&!REAL.compare&&!REAL.free;carView(a);CLK.busy=true;try{if(mid)IPL.lerp(a);f(now);}finally{CLK.busy=false;IPL.back();}
-  if(STAGE.running){if(!WHEEL.drag())WHEEL.a=CLK.wa;INPUT.touchSteer=document.body.classList.contains('touch')?CLK.wa/(Math.PI*0.95):null;}CLK.badge(now);})(frame);
+  if(STAGE.running){if(!WHEEL.drag())WHEEL.a=CLK.wa;INPUT.touchSteer=document.body.classList.contains('touch')?CLK.wa/(Math.PI*0.95):null;}CLK.badge(now);REAL.js=[REAL.js?REAL.js[1]:0,performance.now()-j0];/* 1コマの処理の時間（計測用。直前と今のコマ） */})(frame);
 function realClock(m){CLK.set(m==='fixed'?'fixed':'classic');}

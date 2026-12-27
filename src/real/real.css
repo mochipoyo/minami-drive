@@ -49,3 +49,6 @@ body.mirCabin #mirRear,body.mirCabin #mirR{visibility:hidden}
 body.cabReal:not(.touch) #mirR{top:34%}
 body.cabNoSpd #speedWrap,body.cabNoSpd #gearBox{display:none}
 body.photo #hud,body.photo .mirror,body.photo #realStats{visibility:hidden}
+/* 案内や速度の枠の後ろをぼかす処理は、画質に関係なく毎コマかかるので REAL では使わない。読みやすさのため、地の色を少し濃くする（?blur=1 で比べられる） */
+body.real:not(.hudBlur){--hud-bg:rgba(13,17,21,.82)}
+body.real:not(.hudBlur) .panel{backdrop-filter:none;-webkit-backdrop-filter:none}
