@@ -18,7 +18,7 @@ const VP={mass:1035,// ［参］車両重量 980kg ＋ 運転者 55kg
   roll:CAR.roll,aero:CAR.aero,gear:CAR.gear,fd:CAR.fd,drive:'front',// ［寸］既存の抵抗・ギア比・最終減速比、［参］前輪駆動
   escK:6000,escMax:1500,// ［仮］横滑り防止（ESC）：向きの変わり方が大きすぎるとき、外側の前輪だけにかけるブレーキ N·m/(rad/s) と上限 N·m
   absS:2.3,// ［仮］ABS・TRC がねらう縦のすべり（3で摩擦がいっぱい。横のすべりは数えないので、曲がりながらでも縦の力が残る）
-  sub:4,v0:1.0,vk:[1.0,3.5]};// 1/60秒を4つに分けて計算・低速ですべりを割る速さの下限 m/s・この範囲で運動学モデルから切り替わる
+  sub:4,v0:1.0,vk:[2.0,4.5]};// 1/60秒を4つに分けて計算・低速ですべりを割る速さの下限 m/s・この範囲で運動学モデルから切り替わる
 // ---- 重心・後軸・車体中央の変換は、ここだけに書く ----
 const VG=(()=>{const b=VP.frontShare*VP.wb,a=VP.wb-b;return{a,b,cg(L){return b-(L/2-(L-VP.wb-VP.frontOH));}};})();// a 重心→前軸、b 重心→後軸、cg 車体中央から見た重心の前後位置
 VP.rot=1+4*VP.Iw/(VP.mass*VP.tyre*VP.tyre);// 車輪を回す分の割り増し：加速と減速の強さを既存モデルとそろえる
@@ -55,8 +55,8 @@ function fourStep(p,dt,steer,grade){const s=FOUR.sync(p),g=9.8,m=VP.mass,R=VP.ty
       const k0=(w.om*R-vx)/V,sy=cap>1?-vy/V*ca/cap:0,sx0=cap>1?k0*ck/cap:0,S0=Math.hypot(sx0,sy),K=cap>1?(S0>1e-6?cap*tyreF(S0)/S0:cap)*ck/cap:0;
       let om=(w.om+h/VP.Iw*(T+R*K*vx/V))/(1+h*R*R*K/(VP.Iw*V));const db=h*bt/(VP.Iw*(1+h*R*R*K/(VP.Iw*V)));om=Math.abs(om)<=db?0:om-Math.sign(om)*db;
       const k=(om*R-vx)/V,sx=cap>1?k*ck/cap:0,S=Math.hypot(sx,sy),f=S>1e-9?cap*tyreF(S)/S:0,fx=f*sx,fy=f*sy;w.om=om;w.k=k;w.al=Math.atan2(-vy,Math.max(Math.abs(vx),VP.v0));w.fx=fx;w.fy=fy;w.sat=S;w.sx=Math.abs(sx);satM=Math.max(satM,S);
-      const bx=fx*cd-fy*sd*w0,by=fx*sd+fy*cd;Fx+=bx;/* 運動学で動く低速では、横の力は速さを変えない */Fy+=by;Mz+=xi[i]*by-yi[i]*bx;}
-    const res=VP.roll*m*clamp(u/0.05,-1,1)+VP.aero*m*u*av,gx=m*g*sg;let ax=(Fx-res-gx)/m;
+      const bx=fx*(w0*cd+(1-w0)/cd)-fy*sd*w0,by=fx*sd+fy*cd;Fx+=bx;/* 運動学で動く低速では、横の力は拘束の力なので仕事をしない。前輪の力は、向いた方向へ転がる分だけ伝わる */Fy+=by;Mz+=xi[i]*by-yi[i]*(fx*cd-fy*sd);}
+    const res=VP.roll*m*clamp(u/0.05,-1,1)+VP.aero*m*u*av,gx=m*g*sg;let ax=(Fx-res-gx)/(m*(1+(1-w0)*(b*b+VP.Izz/m)*kt*kt));// 曲がりながらでは、向きを変える分だけ重く感じる
     // 停止の保持：止まる寸前で、残る力がブレーキ・転がり抵抗・摩擦の範囲なら、完全に止める
     const ext=push-gx;let u1=u+(ax+w0*s.r*s.v)*h;if((av<0.01||u1*u<0)&&Math.abs(s.v)<0.1&&Math.abs(ext)<=hold){u1=0;s.v=0;s.r=0;const sh=gx/m;for(const w of s.w){w.om=0;w.k=0;w.al=0;w.sat=0;w.sx=0;w.fy=0;w.fx=sh*w.fz/g;}ax=0;}
     else{const v1=s.v+(Fy/m-s.r*u)*h,r1=s.r+Mz/VP.Izz*h;// ごく低い速さでは、後輪が横にすべらない運動学の動きへ寄せる
