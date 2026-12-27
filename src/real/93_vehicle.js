@@ -25,13 +25,15 @@ function updatePlayer(dt){const p=PLAYER;p.t+=dt;const fine=STAGE.fine;
   const I=DRV.read(dt,p);INPUT.acc=I.acc;INPUT.brk=I.brk;let steer;
   if(INPUT.auto){INPUT.acc=INPUT.auto.acc;INPUT.brk=INPUT.auto.brk;p.steerIn=INPUT.auto.steer;steer=Math.atan(Math.tan(INPUT.auto.steer*legacyCap(p.v))*(1+CAR.under*p.v*p.v));}
   else{p.steerIn=I.steer;steer=I.direct?I.steer*CAR.steerMax:I.steer*steerCap(p.v);}
-  steer=clamp(steer,-CAR.steerMax,CAR.steerMax);p.steerRate=(steer-(p.steer||0))/Math.max(dt,1e-3);p.steer=steer;p.swA=steer*CAR.ratio;
+  steer=clamp(steer,-CAR.steerMax,CAR.steerMax);if(FOUR.on)steer=fourSteer(p,steer,dt,I.direct);p.steerRate=(steer-(p.steer||0))/Math.max(dt,1e-3);p.steer=steer;p.swA=steer*CAR.ratio;
   // ウインカーの自動キャンセル（既存と同じ条件）
   if(p.blink){const sd=p.blink==='L'?-1:1;const turned=wrapA(p.h-(p.blinkH0!==undefined?p.blinkH0:p.h))*sd;const w=steer/steerCap(p.v);if(w*sd>0.3&&turned>0.9)p.blinkSteerPeak=1;if(p.blinkSteerPeak&&w*sd<0.12){p.blink=null;onPlayerAction('blinkAuto');}}
   // ---- 前後の動き ----
   let grade=0;const q0=p.loc;if(q0&&q0.kind==='road'){const al=Math.cos(wrapA(p.h-q0.road.at(q0.s).h));grade=q0.road.gradeAt(q0.s)*Math.sign(al||1);}p.grade=grade;
   const mu=p.muNow=roadMu(),v0=p.v,av=Math.abs(p.v),g=9.8;
   p.th+=(INPUT.acc-p.th)*Math.min(1,dt/0.12);p.bp+=(INPUT.brk-p.bp)*Math.min(1,dt/(INPUT.brk>p.bp?0.07:0.05));// アクセル・ブレーキの効き始めの遅れ
+  let nx,nz,nh;if(FOUR.on){const q=fourStep(p,dt,steer,grade);nx=q.x;nz=q.z;nh=q.h;}// 四輪モデル（93f）。下は今までのモデル（classic）
+  else{
   if(p.frozen||p.gear==='P'){p.v=0;p.abs=false;}
   else{const dir=p.gear==='R'?-1:1;const fwdV=p.v*dir;let F=0;
     if(p.engine&&!p.engineFault){const lim=Math.min(CAR.acc,CAR.pw/Math.max(av,1)),k=INPUT.auto?p.th*lerp(2.8,0.75,clamp(av/33,0,1)):Math.pow(p.th,0.95)*lim;
@@ -48,11 +50,13 @@ function updatePlayer(dt){const p=PLAYER;p.t+=dt;const fine=STAGE.fine;
   // ---- 曲がる動き：後輪の車軸を基準にした自転車モデル。前輪より後輪が内側を通る（内輪差）・後ろの角が外へ振れる ----
   let yr=p.v/(CAR.wb*(1+CAR.under*p.v*p.v))*Math.tan(steer);const grip=Math.sqrt(Math.max(0.1,Math.pow(mu*g*0.95,2)-Math.pow(Math.min(Math.abs(p.a),mu*g*0.9),2)));
   p.slip=0;if(Math.abs(p.v*yr)>grip){const k=grip/Math.abs(p.v*yr);p.slip=1-k;yr*=k;}// 曲がりきれず外へふくらむ
-  p.yaw=yr;p.aLat=p.v*yr;const nh=p.h+yr*dt;const b=rearAxle(p),f0=fwd(p.h),fm=fwd((p.h+nh)/2),f1=fwd(nh);
-  const nx=p.x-f0.x*b+fm.x*p.v*dt+f1.x*b,nz=p.z-f0.z*b+fm.z*p.v*dt+f1.z*b;const hit=bodyHit(nx,nz,nh);
+  p.yaw=yr;p.aLat=p.v*yr;nh=p.h+yr*dt;const b=rearAxle(p),f0=fwd(p.h),fm=fwd((p.h+nh)/2),f1=fwd(nh);
+  nx=p.x-f0.x*b+fm.x*p.v*dt+f1.x*b;nz=p.z-f0.z*b+fm.z*p.v*dt+f1.z*b;}
+  const hit=bodyHit(nx,nz,nh);
   if(!hit){p.x=nx;p.z=nz;p.h=wrapA(nh);}
   else{onCurb(hit,nx,nz);if(hit.solid){p.v=0;}
     else if(!bodyHit(nx,p.z,p.h)){p.x=nx;p.v*=0.6;}else if(!bodyHit(p.x,nz,p.h)){p.z=nz;p.v*=0.6;}else if(!bodyHit(p.x,p.z,nh)){p.h=wrapA(nh);p.v*=0.3;}else p.v*=-0.15;}
+  if(FOUR.on)fourAfter(p,hit);
   p.odo+=Math.abs(p.v*dt);if(p.v<0)p.revDist=(p.revDist||0)-p.v*dt;
   const q=locate(p.x,p.z,p.y);p.loc=q;if(q)p.y+=((q.kind==='road'?q.road.yAt(q.s):q.y||0)-p.y)*Math.min(1,dt*12);
   // ---- 見る方向（既存と同じ） ----
@@ -60,7 +64,8 @@ function updatePlayer(dt){const p=PLAYER;p.t+=dt;const fine=STAGE.fine;
   const lk=rev&&lL?-2.6:rev&&lR?2.45:(lL?-1.25:0)+(lR?1.35:0)+INPUT.dragLook+(DRV.look||0);p.lookYaw+=(lk-p.lookYaw)*Math.min(1,dt*7);
   if(p.lookYaw<-0.9)p.lastLook.L=p.t;if(p.lookYaw>0.9)p.lastLook.R=p.t;if(Math.abs(p.lookYaw)>2.0)p.lastLook.B=p.t;
   // ---- 車体の傾き：ばねとダンパー（ブレーキで前が沈み、曲がると外へ傾く） ----
-  if(REAL.sway!==false){const n=Math.max(1,Math.ceil(dt/0.017)),h=dt/n;for(let i=0;i<n;i++){p.pv+=(115*(clamp(p.a,-8,4)*0.0052-p.pitch)-8.5*p.pv)*h;p.pitch+=p.pv*h;p.rv+=(130*(clamp(p.aLat,-8,8)*0.0075-p.roll)-9.5*p.rv)*h;p.roll+=p.rv*h;}}else p.pitch=p.roll=p.pv=p.rv=0;
+  if(FOUR.on){const on=REAL.sway!==false,s=FOUR.s;p.pitch=on&&s?s.th:0;p.roll=on&&s?s.ph:0;p.pv=p.rv=0;}/* 四輪モデル：ばねの計算の結果を見せるだけ。力には足さない */
+  else if(REAL.sway!==false){const n=Math.max(1,Math.ceil(dt/0.017)),h=dt/n;for(let i=0;i<n;i++){p.pv+=(115*(clamp(p.a,-8,4)*0.0052-p.pitch)-8.5*p.pv)*h;p.pitch+=p.pv*h;p.rv+=(130*(clamp(p.aLat,-8,8)*0.0075-p.roll)-9.5*p.rv)*h;p.roll+=p.rv*h;}}else p.pitch=p.roll=p.pv=p.rv=0;
   // ---- 灯火 ----
   p.blinkT+=dt;const blink=(p.blinkT%0.8)<0.4;p.braking=INPUT.brk>0.05||(p.v===0&&p.gear!=='P'&&!p.pbrake&&INPUT.acc<0.02);
   setCarLights(p.model,{brake:p.braking,turnL:p.blink==='L'||p.hazard,turnR:p.blink==='R'||p.hazard,head:p.lights,blink,rev:p.gear==='R'});
@@ -73,8 +78,10 @@ function updatePlayer(dt){const p=PLAYER;p.t+=dt;const fine=STAGE.fine;
 const BODYPTS=[[1,1],[1,-1],[-1,1],[-1,-1],[0.62,1],[0.62,-1],[0.2,1],[0.2,-1],[-0.2,1],[-0.2,-1],[-0.62,1],[-0.62,-1],[1,0],[-1,0]];
 function bodyHit(x,z,h){const p=PLAYER,f=fwd(h),r=rightV(h),l=p.L/2-0.05,w=p.W/2-0.05;for(const[a,b]of BODYPTS){const cx=x+f.x*l*a+r.x*w*b,cz=z+f.z*l*a+r.z*w*b;if(!isDrivable(cx,cz,p.y))return{x:cx,z:cz};}
   for(const o of NET.obst){if(!o.solid)continue;if(Math.abs(o.x-x)>8||Math.abs(o.z-z)>8)continue;if(obbOverlap({x,z,h,L:p.L,W:p.W},o))return{x:o.x,z:o.z,solid:true,obj:o};}return null;}
+// 視点の揺れの強さ（0〜1）。車体の傾きの計算とは別に、項目ごとに弱めたり切ったりできる。いまは今まで通り 1（画面での調整は Phase 15A）
+const CAMSW=Object.assign({pitch:1,roll:1},(()=>{const s=store('camsway'),o={};for(const k of['pitch','roll'])if(s&&typeof s[k]==='number')o[k]=clamp(s[k],0,1);return o;})());
 // ---- 視点：車体と一緒に傾く。坂では車の向きに合わせる ----
-placeCams=((f)=>function(dt){f(dt);const p=PLAYER,gr=Math.atan(p.grade||0);if(viewMode==='cockpit'){const t=gr+(p.pitch||0),ro=p.roll||0,fw=fwd(p.h),rt=rightV(p.h),c=camera.position,ly=c.y-(p.y||0),dx=c.x-p.x,dz=c.z-p.z,lx=dx*rt.x+dz*rt.z,lz=-(dx*fw.x+dz*fw.z);
+placeCams=((f)=>function(dt){f(dt);const p=PLAYER,gr=Math.atan(p.grade||0);if(viewMode==='cockpit'){const t=gr+(p.pitch||0)*CAMSW.pitch,ro=(p.roll||0)*CAMSW.roll,fw=fwd(p.h),rt=rightV(p.h),c=camera.position,ly=c.y-(p.y||0),dx=c.x-p.x,dz=c.z-p.z,lx=dx*rt.x+dz*rt.z,lz=-(dx*fw.x+dz*fw.z);
       const y1=ly*Math.cos(t)-lz*Math.sin(t),z1=ly*Math.sin(t)+lz*Math.cos(t),x1=lx*Math.cos(ro)-ly*Math.sin(ro),y2=y1+lx*Math.sin(ro);c.set(p.x+rt.x*x1-fw.x*z1,(p.y||0)+y2,p.z+rt.z*x1-fw.z*z1);
       camera.rotation.x+=gr+t;camera.rotation.z+=ro;}
   MIR.rear.cam.rotation.x-=gr;MIR.L.cam.rotation.x-=gr;MIR.R.cam.rotation.x-=gr;})(placeCams);

@@ -47,6 +47,7 @@ export async function openPage(browser, url, o = {}) {
   page.on('pageerror', e => errors.push('pageerror: ' + e.message.split('\n')[0]));
   page.on('console', m => { if (m.type() !== 'error') return; const t = m.text(); if (/Failed to load resource/.test(t) && !o.strictResources) return; if (o.ignore && o.ignore.test(t)) return; errors.push('console: ' + t.split('\n')[0].slice(0, 200)); });
   if (o.seedRandom !== false) await page.addInitScript(seedRandom, o.randomSeed || 12345);
+  if (process.env.PHYS === 'four') await page.addInitScript(() => { if (/real\.html/.test(location.pathname) && localStorage.getItem('mdkreal_phys') === null) localStorage.setItem('mdkreal_phys', '"four"'); });// PHYS=four：REAL の試験を四輪モデル（試験設定）で実行する
   for (const s of o.initScripts || []) await page.addInitScript(s.fn, s.arg);
   const block = o.block || [];
   await page.route('https://cdnjs.cloudflare.com/**', r => block.includes('cdnjs') ? r.abort() : r.fulfill({ path: THREE_FILE, contentType: 'text/javascript' }));

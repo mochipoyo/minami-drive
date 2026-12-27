@@ -19,9 +19,9 @@ function install() {
     // 既存の動き：お手本は、始めの1回だけ前の教習の車の並びを見る。1回だけ進めてから始め直し、いつも同じ並びから始める
     S.startStage(i); S.step(1, 1 / 60); S.startStage(i); C.stT = 0; };
   window.TRK = { drive,
-    run(sc, o) { setup(o); for (const e of S.EVS) e.cleanup && e.cleanup(); S.EVS.length = 0; R.HZ.cur.length = 0; const P = S.P, st = sc.start; let q; if (st.road !== undefined) { const l = S.NET.byId.pr1.lanes(1)[0]; q = l.pos(l.uOf(st.road), 0); } else q = { x: st.lot[0], z: st.lot[1], y: 0, h: st.h };
+    run(sc, o) { setup(o); for (const e of S.EVS) e.cleanup && e.cleanup(); S.EVS.length = 0; R.HZ.cur.length = 0; const P = S.P, st = sc.start; let q; if (st.road !== undefined) { const L = S.NET.byId[st.rid || 'pr1'].lanes(1), l = L[Math.min(st.lane || 0, L.length - 1)]; q = l.pos(l.uOf(st.road), 0); } else q = { x: st.lot[0], z: st.lot[1], y: 0, h: st.h };
       Object.assign(P, { x: q.x, z: q.z, y: q.y || 0, h: q.h, v: st.v, a: 0, steer: 0, steerIn: 0, th: 0, bp: 0, aLat: 0, yaw: 0, frozen: false, belt: true, gear: 'D', pbrake: false, vg: st.v > 9 ? 3 : 1 }); P.loc = S.locate(P.x, P.z, P.y); S.J.started = true;
-      REC.begin({ scenario: sc.id }); REC.play(sc.inputs); const d = drive(sc.dur, o.rate, { ticks: true }), L = JSON.parse(JSON.stringify(REC.end())); L.inputs = undefined; return { log: L, T: d.T, frames: d.frames, clk: C.info() }; },
+      if (st.gear) P.gear = st.gear; if (st.pbrake) P.pbrake = true; REC.every = sc.every || 0.1; REC.begin({ scenario: sc.id }); REC.play(sc.inputs); const d = drive(sc.dur, o.rate, { ticks: true }), L = JSON.parse(JSON.stringify(REC.end())); L.inputs = undefined; return { log: L, T: d.T, frames: d.frames, clk: C.info() }; },
     auto(o) { setup(o); REC.begin({ scenario: 'auto' }); S.auto(true, {}); const d = drive(o.dur, o.rate, { draw: o.draw || 0, ticks: true, toEnd: true }), L = JSON.parse(JSON.stringify(REC.end())); S.auto(false); return { log: L, T: d.T, frames: d.frames, clk: C.info() }; } };
 }
 export const runTrack = (page, sc, o) => page.evaluate(([sc, o]) => window.TRK.run(sc, o), [sc, { stage: TRACK.stage, seed: TRACK.seed, ...o }]);

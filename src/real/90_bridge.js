@@ -3,7 +3,7 @@
 // （同じ関数の中では、あとに書いた function が有効になる）。道路網・交通・信号・採点・操作・HUD は既存のものがそのまま動く。
 //
 // ---- 保存：既存のゲームの記録（mdk_…）には書き込まない ----
-function store(k,v){const K='mdkreal_'+k;try{if(v===undefined){if(k==='mdk_guide_seen'&&REAL.bench)return 1;/* 自動計測では操作の説明を出さない */let s=localStorage.getItem(K);if(s===null&&(k==='mdk_settings'||k==='mdk_guide_seen'))s=localStorage.getItem(k);/* 初めてのときだけ既存の設定を読む（読むだけ） */return s?JSON.parse(s):null;}
+function store(k,v){const K='mdkreal_'+(k==='mdk_best'&&physMode()==='four'?'four_':'')+k;/* 四輪モデル（試験）の最高記録は分ける */try{if(v===undefined){if(k==='mdk_guide_seen'&&REAL.bench)return 1;/* 自動計測では操作の説明を出さない */let s=localStorage.getItem(K);if(s===null&&(k==='mdk_settings'||k==='mdk_guide_seen'))s=localStorage.getItem(k);/* 初めてのときだけ既存の設定を読む（読むだけ） */return s?JSON.parse(s):null;}
     localStorage.setItem(K,JSON.stringify(v));}catch(e){return null;}}
 // ---- 既存の描画（three.js r128 の WebGLRenderer）は作らない：形と位置のデータだけを使う ----
 if(typeof THREE!=='undefined'){

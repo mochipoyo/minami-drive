@@ -2,11 +2,11 @@
 // classic：今まで通り。描画1コマにつき1回、コマの長さ（最大0.05秒）だけ simStep を進める
 // fixed  ：1/60秒ずつ simStep を進める。描画は前後2つの状態の間を補う。車・信号・交通・採点・できごと・直前10秒の記録は、すべて同じ simStep の中で進む
 // 切り替え：?clock=fixed／?clock=classic、または設定の画面（保存先は mdkreal_clock）。初めは classic
-const CLK={mode:(()=>{const u=new URLSearchParams(location.search).get('clock');if(u==='fixed'||u==='classic')return u;return store('clock')==='fixed'?'fixed':'classic';})(),
+const CLK={mode:(()=>{if(physMode()==='four')return'fixed';/* 四輪モデルは固定刻みだけ */const u=new URLSearchParams(location.search).get('clock');if(u==='fixed'||u==='classic')return u;return store('clock')==='fixed'?'fixed':'classic';})(),
   h:1/60,max:6,gap:0.5,// 1回の計算の長さ（秒）・描画1コマで追いつく上限の回数（0.1秒ぶん）・これより長いコマ（秒）は中断とみなし、追いつかずに捨てる
   acc:0,tick:0,done:0,frames:0,drop:0,gaps:0,most:0,dropAt:-9e9,dropRun:0,in:false,busy:false,slow:false,q:[],wa:0,hw:null,stT:0,on:false,
   live(){return this.mode==='fixed'&&STAGE.running&&!STAGE.over&&!STAGE.paused&&!window.__hold&&!this.in;},
-  set(m){if(m===this.mode)return;this.flush();this.mode=m;this.reset();},
+  set(m){if(FOUR.on)m='fixed';if(m===this.mode)return;this.flush();this.mode=m;this.reset();},
   // 蓄積時間と、前の状態を捨てる（やり直し・中断・切り替え）
   reset(){this.acc=0;this.tick+=2;this.hw=null;this.wa=WHEEL.a;},
   // ---- 入力：起きた時刻をつけて並べ、その時刻をふくむ計算の直前に1回だけ使う ----

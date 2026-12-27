@@ -10,6 +10,8 @@ MAPS.real.def=((f)=>function(){const D=f.call(this);const pt=(id,x,z)=>D.nodes.p
     feats:[{type:'xwalk',s:372,w:4}],prof:[[150,0],[210,4.8],[238,4.8],[298,0]],ySmooth:8});
   D.nodes.push({id:'px',x:PR.cx,z:PR.cz,kind:'x',filR:3});const leg={N:[0,-62],S:[0,62],E:[62,0],W:[-62,0]};
   for(const[a,b]of[['S','N'],['W','E']]){for(const[L,rev]of[[a,0],[b,1]]){const q=leg[L];pt('p'+L,PR.cx+q[0],PR.cz+q[1]);const P=[[PR.cx+q[0],PR.cz+q[1]],[PR.cx,PR.cz]];const d={id:'prx'+L,name:'練習路・裏通り（架空）',group:'prx',type:'RES',nF:1,nB:1,w:2.2,sh:[0.5,0],center:'none',walk:[0,0],limit:0,practice:1,feats:[]};if(rev)Object.assign(d,{from:'px',to:'p'+L,path:P.reverse()});else Object.assign(d,{from:'p'+L,to:'px',path:P});D.roads.push(d);}}
+  // 高速の試験路（架空、直線1.6km）。四輪モデル（試験設定）のときと ?track=1 のときだけ作る。ふだんの地図は変えない
+  if(TESTROAD){pt('ta',-1300,1620);pt('tb',300,1620);D.roads.push({id:'pt1',name:'高速の試験路（架空）',group:'pt',type:'ART',from:'ta',to:'tb',path:[[-1300,1620],[300,1620]],nF:3,nB:0,w:3.5,sh:[1.5,1.0],center:'none',walk:[0,0],limit:100,practice:1,feats:[]});}
   D.lots=(D.lots||[]).concat([{id:'PRL',poly:[[PR.x0+18,PR.z-68],[PR.x0+88,PR.z-68],[PR.x0+88,PR.z-3.5],[PR.x0+18,PR.z-3.5]]}]);// 広場（内輪差・最小回転半径を試す）
   return D;})(MAPS.real.def);
 MAPS.real.after=((f)=>function(){f.call(this);const q=sjPose('東通り',-522,-120,'N');this.busStops=q?[{name:'東通り',road:q.road,dir:q.dir,s:q.s}]:[];})(MAPS.real.after);
