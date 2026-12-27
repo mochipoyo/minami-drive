@@ -84,4 +84,5 @@ const CAMSW=Object.assign({pitch:1,roll:1},(()=>{const s=store('camsway'),o={};f
 placeCams=((f)=>function(dt){f(dt);const p=PLAYER,gr=Math.atan(p.grade||0);if(viewMode==='cockpit'){const t=gr+(p.pitch||0)*CAMSW.pitch,ro=(p.roll||0)*CAMSW.roll,fw=fwd(p.h),rt=rightV(p.h),c=camera.position,ly=c.y-(p.y||0),dx=c.x-p.x,dz=c.z-p.z,lx=dx*rt.x+dz*rt.z,lz=-(dx*fw.x+dz*fw.z);
       const y1=ly*Math.cos(t)-lz*Math.sin(t),z1=ly*Math.sin(t)+lz*Math.cos(t),x1=lx*Math.cos(ro)-ly*Math.sin(ro),y2=y1+lx*Math.sin(ro);c.set(p.x+rt.x*x1-fw.x*z1,(p.y||0)+y2,p.z+rt.z*x1-fw.z*z1);
       camera.rotation.x+=gr+t;camera.rotation.z+=ro;}
+  cabCam(dt);/* 新しい運転席の座席の調整（93g。今までの運転席では何もしない） */
   MIR.rear.cam.rotation.x-=gr;MIR.L.cam.rotation.x-=gr;MIR.R.cam.rotation.x-=gr;})(placeCams);

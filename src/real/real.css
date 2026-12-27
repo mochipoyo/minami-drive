@@ -44,3 +44,8 @@ body.mirCabin #mirRear,body.mirCabin #mirR{visibility:hidden}
 #clkLag{position:fixed;left:50%;top:calc(96px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:12;background:rgba(120,60,0,.9);color:#fff;font:700 12.5px/1.5 var(--f-ui);padding:6px 12px;border-radius:8px;pointer-events:none;max-width:calc(100vw - 40px)}
 #recPanel{position:fixed;left:50%;top:calc(6px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:20;background:rgba(10,13,16,.88);color:#eef2f0;font:12px/1.5 var(--f-ui);padding:6px 10px;border-radius:8px;max-width:calc(100vw - 20px)}
 #recPanel button{font:700 12px var(--f-ui);background:#2c363d;color:#fff;border:0;border-radius:6px;min-height:32px;padding:0 10px;margin-top:4px}
+/* 新しい運転席（試験）：左上の案内を細くして、ルームミラーに重ねない。画面の速度は設定で隠せる。撮影中は表示をすべて隠す */
+@media (min-width:900px) and (min-height:560px){body.cabReal:not(.touch) #hudTL{width:min(11.2vw,200px)}body.cabReal:not(.touch) #hudTL #nav{gap:6px;padding:6px 8px}body.cabReal:not(.touch) #navArrow{width:34px;height:34px}body.cabReal:not(.touch) #navDist{font-size:24px}body.cabReal:not(.touch) #stageChip b{font-size:12.5px}}
+body.cabReal:not(.touch) #mirR{top:34%}
+body.cabNoSpd #speedWrap,body.cabNoSpd #gearBox{display:none}
+body.photo #hud,body.photo .mirror,body.photo #realStats{visibility:hidden}

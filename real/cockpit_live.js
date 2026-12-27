@@ -22,11 +22,12 @@ export function createLive() {
   // ガラスの面の座標：原点はガラスの下端の中央、X は右、Y はガラスに沿って上、Z は車内側
   const T0 = new THREE.Vector3(0, 0.95, -1.075), TL = Math.atan2(0.52, 0.745); const W = new THREE.Group(); W.position.copy(T0); W.rotation.x = Math.PI / 2 - TL;
   const ARMS = [[0.40, 0.62, -1], [-0.24, 0.50, -1]]; // 運転席側（右）・助手席側：軸の位置と長さ。止まっているときは左へ寝る
-  const REST = 0.09, SWEEP = 1.72; const arms = []; const U = { t: { value: 0 }, sn: { value: 0 }, lum: { value: 1 }, amt: { value: 0 }, wet: { value: 0 }, ph: { value: 9 }, per: { value: 1.3 }, asp: { value: 1 } };
+  const REST = 0.09, SWEEP = 1.72; const arms = [], caps = []; const U = { t: { value: 0 }, sn: { value: 0 }, lum: { value: 1 }, amt: { value: 0 }, wet: { value: 0 }, ph: { value: 9 }, per: { value: 1.3 }, asp: { value: 1 } };
+  let rub, capM, narrow, wide; /* 新しい運転席のガラスの形（下が広い台形）。貼る座標は同じ */ const widePlane = () => { const g = new THREE.PlaneGeometry(1.5, 0.92, 8, 8); g.translate(0, 0.45, -0.02); const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const t = (p.getY(i) + 0.01) / 0.92; p.setX(i, p.getX(i) / 0.75 * (0.93 - 0.21 * t)); } return g; };
   let lvl = 0, ph = 9, on = 0, amt = 0, last = 0, drop, belt1, belt2;
-  function build(G, m) { G.add(W); const rub = fx(new THREE.MeshStandardMaterial({ color: 0x0c0d0e, roughness: 0.7 }), null, 'rub');
-    for (const [ax, len] of ARMS) { const a = new THREE.Group(); a.position.set(ax, -0.035, -0.012); W.add(a); const arm = new THREE.Mesh(new THREE.BoxGeometry(len * 0.62, 0.014, 0.008), rub); arm.position.set(-len * 0.31, 0, 0); a.add(arm); const bl = new THREE.Mesh(new THREE.BoxGeometry(len * 0.86, 0.016, 0.014), rub); bl.position.set(-len * 0.57, -0.006, -0.004); a.add(bl); const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.02, 12), m.low); cap.rotation.x = Math.PI / 2; a.add(cap); arms.push(a); }
-    const g = new THREE.PlaneGeometry(1.5, 0.92); g.translate(0, 0.45, -0.02);
+  function build(G, m) { G.add(W); capM = m.low; rub = fx(new THREE.MeshStandardMaterial({ color: 0x0c0d0e, roughness: 0.7 }), null, 'rub');
+    for (const [ax, len] of ARMS) { const a = new THREE.Group(); a.position.set(ax, -0.035, -0.012); W.add(a); const arm = new THREE.Mesh(new THREE.BoxGeometry(len * 0.62, 0.014, 0.008), rub); arm.position.set(-len * 0.31, 0, 0); a.add(arm); const bl = new THREE.Mesh(new THREE.BoxGeometry(len * 0.86, 0.016, 0.014), rub); bl.position.set(-len * 0.57, -0.006, -0.004); a.add(bl); const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.02, 12), m.low); caps.push(cap); cap.rotation.x = Math.PI / 2; a.add(cap); arms.push(a); }
+    const g = new THREE.PlaneGeometry(1.5, 0.92); g.translate(0, 0.45, -0.02); narrow = g;
     drop = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: U, vertexShader: 'varying vec2 q;void main(){q=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
       fragmentShader: `varying vec2 q;uniform float t,amt,ph,per,sn,lum;float h(vec2 p){vec3 a=fract(vec3(p.xyx)*.1031);a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
       // ブレードが最後に通ってからの時間（秒）。通っていない所は大きな値
@@ -36,10 +37,10 @@ export function createLive() {
     // シートベルト：締めているときは右肩から左腰へ、外しているときは柱に沿って下がる
     const strap = (pts) => { const c = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p))); const s = new THREE.Shape(); s.moveTo(-0.003, -0.024); s.lineTo(0.003, -0.024); s.lineTo(0.003, 0.024); s.lineTo(-0.003, 0.024); const o = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { steps: 16, extrudePath: c, bevelEnabled: false }), fx(new THREE.MeshStandardMaterial({ color: 0x3b3d40, roughness: 0.85, side: THREE.DoubleSide }), null, 'strap')); G.add(o); return o; };
     belt1 = strap([[0.74, 1.16, 0.44], [0.58, 1.08, 0.24], [0.40, 0.88, 0.05], [0.24, 0.66, 0.04], [0.14, 0.54, 0.22]]); belt2 = strap([[0.735, 1.16, 0.46], [0.738, 0.95, 0.455], [0.74, 0.7, 0.45], [0.742, 0.5, 0.44]]); }
-  function update(p, now) { const dt = Math.min(0.1, Math.max(0, (now - last) / 1000)); last = now; draw(p, now); belt1.visible = !!p.belt; belt2.visible = !p.belt;
+  function update(p, now, noFace) { const dt = Math.min(0.1, Math.max(0, (now - last) / 1000)); last = now; if (!noFace) draw(p, now);/* 新しい運転席は自分の文字盤を持つ */ belt1.visible = !!p.belt; belt2.visible = !p.belt;
     // ワイパーの動き：1往復の途中で切っても、元の位置まで戻ってから止まる
     const sp = p.wiper === 2 ? 0.95 : 1.5, per = p.wiper === 2 ? 1 : 1.12; if (p.wiper > 0 && !on) { on = 1; ph = 0; } if (on) { ph += dt / sp; if (ph >= per) { if (p.wiper > 0) ph -= per; else { on = 0; ph = 1; } } } else ph += dt / sp;
     const k = on ? 0.5 - 0.5 * Math.cos(2 * Math.PI * Math.min(1, ph)) : 0; for (const a of arms) a.rotation.z = -(REST + k * SWEEP); p.wipePh = on ? ph : null;
     amt += (lvl - amt) * Math.min(1, dt * (lvl > amt ? 0.5 : 0.25)); U.lum.value = api.lum; U.amt.value = amt; U.t.value = (now / 1000) % 1000; U.ph.value = on ? ph : 90; U.per.value = per; drop.visible = amt > 0.01; }
-  const api = { face: tex, canvas: face, build, update, get rain() { return lvl > 0.02; }, lum: 1, level(v, s) { lvl = v; U.sn.value = s ? 1 : 0; if (v < 0.02) amt = 0; }, setAmt(v) { amt = v; }, wiperOn: () => on, phase: () => ph }; return api;
+  const api = { mount(G, geo) { for (const o of [W, belt1, belt2]) G.add(o); drop.geometry = geo ? (wide = wide || widePlane()) : narrow; rub.roughness = geo ? 1 : 0.7; rub.metalness = geo ? 1 : 0; /* 反射をほぼなくして黒く見せる */ for (const b of [belt1, belt2]) { b.material.color.setHex(geo ? 0x1a1b1d : 0x3b3d40); b.material.metalness = geo ? 0.6 : 0; } for (const c of caps) c.material = geo ? rub : capM; }, face: tex, canvas: face, build, update, get rain() { return lvl > 0.02; }, lum: 1, level(v, s) { lvl = v; U.sn.value = s ? 1 : 0; if (v < 0.02) amt = 0; }, setAmt(v) { amt = v; }, wiperOn: () => on, phase: () => ph }; return api;
 }
