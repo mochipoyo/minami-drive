@@ -52,8 +52,9 @@ function renderAll(showMirrors){if(!REAL.gfx)return;const list=[];const camOn=MI
   if(REAL.compare){realPlaceCompare();REAL.gfx.render({mirrors:[],update:['rear','L','R'],cockpit:true});return;}
   if(REAL.rp){replayFrame();const ck=RP.view==='cockpit';mirPhase++;REAL.gfx.render({mirrors:[],update:ck?[['rear','L','R'][mirPhase%3]]:[],cockpit:ck,player:!ck});return;}// 違反の直前の再生
   // ミラーの場所（REAL.mir）：both 両方・cabin 車内だけ・frame 画面の枠だけ。車内だけのときも、左のドアミラーは前を向くと視界に入らないので枠を残す
-  const live=[];mirPhase++;if(showMirrors){for(const k of['rear','L','R']){const el=MIR[k].el&&!MIR[k].el.hidden,cab=REAL.mir==='cabin'&&k!=='L';if(el&&!cab)list.push(k);if(el||cab||cabSees(k))live.push(k);}}if(camOn){list.push('cam');live.push('cam');}
+  seatTick();const live=[];mirPhase++;if(showMirrors){for(const k of['rear','L','R']){const el=MIR[k].el&&!MIR[k].el.hidden,cab=(MIR_URL||REAL.mir)==='cabin'&&k!=='L'||seatHides(k);if(el&&!cab)list.push(k);if(el||cab||cabSees(k))live.push(k);}}if(camOn){list.push('cam');live.push('cam');}
   const upd=live.filter(k=>k==='cam'||(k==='rear')===(mirPhase%2===0)&&(k==='rear'||(k==='L')===(mirPhase%4===1)));
+  if(CABIN.on&&SEAT.prime>0&&showMirrors){SEAT.prime--;for(const k of['rear','L','R'])if(!upd.includes(k)&&REAL.mir!=='frame')upd.push(k);}/* 始めの2コマは3枚とも描き、黒い鏡を見せない */
   if(REAL.free){const c=REAL.free;camera.position.set(c.x,c.y,c.z);camera.lookAt(c.tx,c.ty,c.tz);const f0=camera.fov;camera.fov=c.fov||50;camera.updateProjectionMatrix();REAL.gfx.render({mirrors:[],update:[],cockpit:false,player:!!c.player});camera.fov=f0;camera.updateProjectionMatrix();return;}// 確認用の自由な視点
   if(!STAGE.running&&!STAGE.over)realMenuCam();
   else if(viewMode==='cockpit'&&Math.abs(PLAYER.lookYaw)<1.2)camera.rotation.x+=0.045;// 前方の見える範囲を少し広げる（見た目だけ）
