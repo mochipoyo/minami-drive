@@ -103,6 +103,12 @@ const PHF = `
 const PH = `uniform sampler2D tP; varying vec2 vUP; float gGl=0.;
 vec3 phCol(vec3 c){float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,.74)*vec3(1.09,1.0,.915);return pow(max(c,0.),vec3(.84))*1.20+.006;}
 `;
+// 向かいの建物・並木の映り込みの近似（real/street.js でも使う）
+export const REFL = `#include <lights_fragment_maps>
+        if(gSky>.01){vec3 rw=transpose(mat3(viewMatrix))*reflect(-geometryViewDir,normal);vec2 hd=normalize(rw.xz+1e-5);float el=rw.y/max(length(rw.xz),.05);
+          vec3 q=vWP+rw*70./max(length(rw.xz),.35);vec2 c=floor(q.xz/34.);float hb=h21(c+3.)*h21(c+11.)*150.+18.;float ed=fwidth(q.y)+.5;float oc=smoothstep(hb+ed,hb-ed,q.y);
+          float al=dot(q.xz,vec2(hd.y,-hd.x));float w=band(al,.6,2.6,3.2,fwidth(al)+.1)*band(q.y,1.,3.,3.9,fwidth(q.y)+.1);float li=.055+.36*max(0.,dot(hd,-normalize(uSunW.xz)))*max(uSunW.y,0.)*step(.35,h21(c+21.));li*=1.-.93*uNight;vec3 bc=mix(vec3(.9,.88,.84),vec3(.62,.66,.70),h21(c+5.))*li;bc=mix(bc,vec3(.045,.06,.075),w*.88);{float tr=vn(vec2(al*.35,q.y*.4))*9.+2.;bc=mix(vec3(.022,.032,.014)*(1.+vn(vec2(al,q.y)*2.)*1.5),bc,smoothstep(tr-1.2,tr+1.2,q.y));bc=mix(vec3(.10,.10,.098),bc,smoothstep(.0,.6,q.y));}
+          radiance=mix(radiance,bc,oc*gSky*.92);}`;
 export function facadeMaterial(detail = 1, photo = null) {
   const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, metalness: 0, envMapIntensity: 1 });
   if (photo) m.side = THREE.DoubleSide;
@@ -118,11 +124,7 @@ export function facadeMaterial(detail = 1, photo = null) {
       .replace('#include <normal_fragment_maps>', 'normal = normalize(mat3(viewMatrix)*gN);')
       .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n material.specularColor=mix(material.specularColor,gF0,gWin); material.specularColorBlended=mix(material.specularColorBlended,gF0,gWin); material.roughness=mix(material.roughness,.045,gWin);')
       // 向かいのビルの映り込み（近似）：反射の向きが低いときは、空ではなく街並みの影絵を映す
-      .replace('#include <lights_fragment_maps>', `#include <lights_fragment_maps>
-        if(gSky>.01){vec3 rw=transpose(mat3(viewMatrix))*reflect(-geometryViewDir,normal);vec2 hd=normalize(rw.xz+1e-5);float el=rw.y/max(length(rw.xz),.05);
-          vec3 q=vWP+rw*70./max(length(rw.xz),.35);vec2 c=floor(q.xz/34.);float hb=h21(c+3.)*h21(c+11.)*150.+18.;float ed=fwidth(q.y)+.5;float oc=smoothstep(hb+ed,hb-ed,q.y);
-          float al=dot(q.xz,vec2(hd.y,-hd.x));float w=band(al,.6,2.6,3.2,fwidth(al)+.1)*band(q.y,1.,3.,3.9,fwidth(q.y)+.1);float li=.055+.36*max(0.,dot(hd,-normalize(uSunW.xz)))*max(uSunW.y,0.)*step(.35,h21(c+21.));li*=1.-.93*uNight;vec3 bc=mix(vec3(.9,.88,.84),vec3(.62,.66,.70),h21(c+5.))*li;bc=mix(bc,vec3(.045,.06,.075),w*.88);{float tr=vn(vec2(al*.35,q.y*.4))*9.+2.;bc=mix(vec3(.022,.032,.014)*(1.+vn(vec2(al,q.y)*2.)*1.5),bc,smoothstep(tr-1.2,tr+1.2,q.y));bc=mix(vec3(.10,.10,.098),bc,smoothstep(.0,.6,q.y));}
-          radiance=mix(radiance,bc,oc*gSky*.92);}`);
+      .replace('#include <lights_fragment_maps>', REFL);
   }, 'facade' + detail + (photo ? 'p' : ''));
 }
 // 形式と色の割り当て。用途（PLATEAU のコード）・高さ・階数から建物の種類を決め、色は乱数（推定）
