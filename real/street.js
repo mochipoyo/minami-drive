@@ -146,10 +146,10 @@ const GH = 'uniform sampler2D tS; uniform vec4 uSR; uniform vec4 uSA; uniform fl
 const LT = '#include <aomap_fragment>\n reflectedLight.indirectDiffuse*=mix(vec3(1.),vec3(1.09,1.04,.95),gPz*uLt*(1.-uNight)*(1.-uWet*.6));';
 const ROAD = `if(gPz>0.&&uRd>.5){float al0=al,g0=gR;vec2 qa=mat2(.94,-.33,.33,.94)*w; // 道路の向きにそろえた座標
       float mid=vn(w*3.1)*.5+vn(w*8.7+3.)*.32+vn(w*21.)*.18*exp(-fd*.05);float big=texture2D(tM,w/83.+.17).r;
-      al=(al*.92+.036)*(.80+.40*mid)*(.88+.24*big);vec2 pc=vec2(floor(qa.x/11.),floor(qa.y/3.3));al*=.955+.09*h21(pc+3.); // 舗装の区画ごとのわずかな差
-      al*=1.-.17*gS.g*(.7+.6*m2.r);gR=mix(gR,.80,gS.g*.5);al=mix(al,al*1.08+.007,gS.b*.8);gR=mix(gR,.96,gS.b);al*=1.-.30*gS.a*step(.42,vn(w*vec2(.23,.19)+4.));al*=1.-.45*gS.r;gR=max(gR,.70);al=mix(al0,al,gPz);gR=mix(g0,gR,gPz);}
+      al=(al*.96+.012)*(.80+.40*mid)*(.88+.24*big);vec2 pc=vec2(floor(qa.x/11.),floor(qa.y/3.3));al*=.955+.09*h21(pc+3.); // 舗装の区画ごとのわずかな差
+      al*=1.-.17*gS.g*(.7+.6*m2.r);gR=mix(gR,.80,gS.g*.5);al=mix(al,al*1.06+.004,gS.b*.8);gR=mix(gR,.96,gS.b);al*=1.-.30*gS.a*step(.42,vn(w*vec2(.23,.19)+4.));al*=1.-.45*gS.r;gR=max(gR,.70);al=mix(al0,al,gPz);gR=mix(g0,gR,gPz);}
     `;
-const MARK = `if(gPz>0.&&uRd>.5){vec4 b0=diffuseColor;float n2=vn(w*9.)*.6+vn(w*26.)*.4,k=smoothstep(.10,.42,n2+.34-.24*gS.g);vec3 c=diffuseColor.rgb/(.60+.16*m.g)*(.66+.12*m.g)*(.93+.10*n2)*(1.-.10*gS.g);diffuseColor=mix(b0,vec4(c,max(b0.a*.96,mix(.62,.98,k))),gPz);gR=mix(gR,.68,gPz);}}`;
+const MARK = `if(gPz>0.&&uRd>.5){vec4 b0=diffuseColor;float n2=vn(w*9.)*.6+vn(w*26.)*.4,k=smoothstep(.10,.42,n2+.34-.24*gS.g);vec3 c=diffuseColor.rgb/(.60+.16*m.g)*(.76+.12*m.g)*(.94+.08*n2)*(1.-.08*gS.g);diffuseColor=mix(b0,vec4(c,max(b0.a,mix(.70,.98,k))),gPz);gR=mix(gR,.68,gPz);}}`;
 const PAVEX = `if(gPz>0.&&uRd>.5){vec3 b0=diffuseColor.rgb;float n1=vn(vWP.xz*.55),n2=vn(vWP.xz*2.7+5.);diffuseColor.rgb*=(.86+.20*n1+.10*n2)*(1.-.55*gS.r)*(1.-.10*gS.b);diffuseColor.rgb=mix(b0,diffuseColor.rgb,gPz);}`;
 export function createStreet({ scene, city, q, map, info }) { const uLt = { value: 0 }, uRd = { value: 0 }, M = city.M, A = info.at; let cur = null;
   const made = {}, stat = { at: A, sites: [], trees: 0 };
