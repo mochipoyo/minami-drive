@@ -492,7 +492,7 @@ body.seatLR #mirL{left:calc(24px + 15vw)}/* 右を見ている間は、車内の
 <script>window.THREE||document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>')</script>
 <script type="module">delete window.__THREE__;/* 古い three.js と並べて使うので、二重読み込みの警告を消す */import("#main").then(m=>{window.REALGFX=m;window.dispatchEvent(new Event("realgfx"));}).catch(e=>{window.REALGFX={error:String(e&&e.message||e)};window.dispatchEvent(new Event("realgfx"));});</script>
 <script>window.REAL_PLATEAU=true;/* 変換した PLATEAU の建物があるときだけ読む */</script>
-<script>window.REAL_REGIONS=[{"id":"yokohama_mm","name":"横浜みなとみらい","lead":"横浜市の、みなとみらい中央地区と周辺。広い道路が格子状に並ぶ、約1km四方の地域です。","courses":2}];/* tools/region/ で作った地域 */window.REAL_FLEETVER="661e1da1";window.REAL_CARVER="02cfc598";window.REAL_BUILD="2e2c1d11c0";</script>
+<script>window.REAL_REGIONS=[{"id":"yokohama_mm","name":"横浜みなとみらい","lead":"横浜市の、みなとみらい中央地区と周辺。広い道路が格子状に並ぶ、約1km四方の地域です。","courses":2}];/* tools/region/ で作った地域 */window.REAL_FLEETVER="661e1da1";window.REAL_CARVER="02cfc598";window.REAL_BUILD="e6094defcf";</script>
 <script>
 (function(){
 // ===== 00_boot.js : 起動の確認と、起動・実行中の問題の表示 =====
@@ -6325,7 +6325,7 @@ function realReady(){
     REAL.gfx=window.REALGFX.create({canvas:$('gl'),quality:q,legacy:{THREE,scene:()=>scene,camera:()=>camera,MAT,skip:()=>[skyMesh,rainMesh,cockpit],player:()=>PLAYER,VEH,SIGLAMP,view:()=>viewMode,mirrors:MIR,attrToFloat,lightMats:LIGHTMATS,PEDS,vehicle:()=>CARS.view,cabin:cabState,pedVar:()=>PEDVAR,level:realLevel},
       map:{data:Object.assign({},SHINJUKU.data,{buildings:SHINJUKU.data.buildings.concat(PR.houses)}),trees:REAL.trees,shrubs:REAL.shrubs,lamps:REAL.lamps,deck:REAL.deck,zone:REAL_ZONE,road:realRoadDist,plain:REAL.mart?[REAL.mart]:[],boards:{canvas:boardCanvas(),uv:BOARD.uv},plateau:REAL.plateau,region:RG.id?{base:RG.base,data:RG.data}:null},mirrorEls:{rear:$('mirRear'),L:$('mirL'),R:$('mirR'),cam:$('rearCam')},mini:$('mini')});
     REAL.loadMs=performance.now()-t0;REAL.lookReady=REAL.gfx.setLook(REAL.look==='new');realMir(REAL.mir);REAL.cabinReady=realCabin(CABIN.want);REAL.streetReady=realStreetMode(STREET.want);realFps(REAL.fps60);if(REAL.plateau){const m=$('loadMsg'),end=()=>{m.hidden=true;};m.hidden=false;m.textContent='実在の建物を読み込んでいます…（約40MB）';REAL.gfx.city.ready.then(end,end);setTimeout(end,30000);}ENV.q=q==='ultra'?'high':q;resizeView();realParams();
-    window.__real={REAL,STREET,PERF,streetMode:realStreetMode,streetInfo,gfx:REAL.gfx,cams:REAL_CAMS,fixedCam:realFixedCam,compare:realCompare,stats:()=>REAL.gfx.stats()};}
+    window.__real={REAL,STREET,PERF,streetMode:realStreetMode,POLES,PG,polesAudit,streetInfo,gfx:REAL.gfx,cams:REAL_CAMS,fixedCam:realFixedCam,compare:realCompare,stats:()=>REAL.gfx.stats()};}
   catch(e){console.error(e);$('ov').hidden=true;const m=$('loadMsg');m.hidden=false;m.className='bootErr';m.innerHTML='<b>描画の準備に失敗しました</b><p></p><p><a href="index.html">もとのゲームへもどる</a></p>';m.querySelector('p').textContent=String(e&&e.message||e);}}
 function resizeView(){let w=window.innerWidth,h=window.innerHeight;const cv=$('gl');
   if(REAL.compare){const a=16/9;if(w/h>a)w=Math.round(h*a);else h=Math.round(w/a);cv.style.width=w+'px';cv.style.height=h+'px';cv.style.left=(window.innerWidth-w)/2+'px';cv.style.top=(window.innerHeight-h)/2+'px';cv.style.inset='auto';cv.style.left=Math.round((window.innerWidth-w)/2)+'px';cv.style.top=Math.round((window.innerHeight-h)/2)+'px';}
@@ -6589,13 +6589,13 @@ const inBld=(x,z)=>SHINJUKU.data.buildings.some(b=>Math.abs(b.p[0][0]-x)<130&&Ma
 // ---- 信号機：LED の薄い灯器・庇・テーパー柱。灯火の位置と制御は既存のまま（Signal の heads / headPos / peds） ----
 const SGL=0xb9bcb8,SGD=0x25282a;
 const _sbox=(B,x,y,z,w,h,d,c,ry)=>B.box('metal',x,y,z,w,h,d,c,ry);
-Signal.prototype.build=function(){const n=this.n,y=n.y||0,SB=this.SB;this.headPos=[];const taper=GEO.taper||(GEO.taper=new THREE.CylinderGeometry(0.62,1,1,12)),visor=GEO.visor||(GEO.visor=new THREE.CylinderGeometry(0.168,0.168,0.24,14,1,true,Math.PI*0.5,Math.PI));
+Signal.prototype.build=function(){const n=this.n,y=n.y||0,SB=this.SB;this.headPos=[];this.pedPos=[];const taper=GEO.taper||(GEO.taper=new THREE.CylinderGeometry(0.62,1,1,12)),visor=GEO.visor||(GEO.visor=new THREE.CylinderGeometry(0.168,0.168,0.24,14,1,true,Math.PI*0.5,Math.PI));
   for(const L in n.legs){const e=n.legs[L];const r=e.road;const dirIn=e.end==='end'?1:-1;if(dirIn>0?!r.nF:!r.nB)continue;if(r.def.pedOnly)continue;
     let h=legHeading[L];let along=(L==='N'||L==='S')?n.hz:n.hx;let cross=(L==='N'||L==='S')?n.hx:n.hz;
     if(n.poly){const P=r.at(e.end==='end'?r.len:0);h=e.end==='end'?P.h:wrapA(P.h+Math.PI);const[lo,hi]=r.tRange(e.end==='end'?r.len:0);cross=Math.max(Math.abs(lo),Math.abs(hi));along=polyRayDist(n.poly,n.x,n.z,h);}
     const f=fwd(h),rt=rightV(h);const far=along+(n.xwalk[OPP[L]]?n.xwW+1.6:1.6);const nL=r.lanes(dirIn).length+(r.patches.some(p=>p.kind==='turnR'&&p.dir===dirIn)?1:0);
-    const mk=(sideSign,lat)=>{const px=n.x+f.x*far+rt.x*sideSign*(cross+1.1),pz=n.z+f.z*far+rt.z*sideSign*(cross+1.1);const hx=n.x+f.x*far+rt.x*lat,hz=n.z+f.z*far+rt.z*lat;
-      SB.addGeo('metal',taper,new THREE.Matrix4().compose(new V3(px,y+3.3,pz),new THREE.Quaternion(),new V3(0.15,6.6,0.15)),SGL);SB.cyl('metal',px,y+0.33,pz,0.2,0.36,SGL);_sbox(SB,px-f.x*0.2,y+1.6,pz-f.z*0.2,0.34,0.62,0.22,SGL,-h);
+    const mk=(sideSign,lat)=>{const hx=n.x+f.x*far+rt.x*lat,hz=n.z+f.z*far+rt.z*lat;const[px,pz,share]=poleCar(this,L,sideSign,n.x+f.x*far+rt.x*sideSign*(cross+1.1),n.z+f.z*far+rt.z*sideSign*(cross+1.1),hx,hz,h);
+      if(!share){SB.addGeo('metal',taper,new THREE.Matrix4().compose(new V3(px,y+3.3,pz),new THREE.Quaternion(),new V3(0.15,6.6,0.15)),SGL);SB.cyl('metal',px,y+0.33,pz,0.2,0.36,SGL);_sbox(SB,px-f.x*0.2,y+1.6,pz-f.z*0.2,0.34,0.62,0.22,SGL,-h);}
       pipeBar(SB,'metal',{x:px,y,z:pz},{x:hx,y,z:hz},5.95,0.05,SGL);pipeBar(SB,'metal',{x:px,y:y+5.0,z:pz},{x:px+(hx-px)*0.35,y:y+5.93,z:pz+(hz-pz)*0.35},0,0.032,SGL);for(const q of[-0.4,0.4])pipeBar(SB,'metal',{x:hx+rt.x*q,y:y+5.95,z:hz+rt.z*q},{x:hx+rt.x*q,y:y+5.5,z:hz+rt.z*q},0,0.022,SGL);
       // 灯器の箱：横長・両端が丸い。lz は灯火の面（既存の位置）に合わせる
       const bx=(lx,ly,w,hh,d,c)=>SB.box('metal',hx+rt.x*lx,y+5.3+ly,hz+rt.z*lx,w,hh,d,c,-h);bx(0,0,0.92,0.42,0.2,SGL);for(const q of[-1,1]){const m=new THREE.Matrix4().makeRotationY(-h).setPosition(hx+rt.x*q*0.46,y+5.3,hz+rt.z*q*0.46).multiply(new THREE.Matrix4().compose(new V3(),new THREE.Quaternion().setFromAxisAngle(new V3(1,0,0),Math.PI/2),new V3(0.21,0.2,0.21)));SB.addGeo('metal',GEO.cyl,m,SGL,hx,hz);}
@@ -6605,7 +6605,7 @@ Signal.prototype.build=function(){const n=this.n,y=n.y||0,SB=this.SB;this.headPo
       if(this.arrow){bx(0.42,-0.44,0.4,0.4,0.18,SGL);lamps.A=sigLampAdd('arrow',at(0.42,-0.44,0.14));hood(0.42,-0.44);}
       this.heads.push({L,lamps,st:null});this.headPos.push({L,px,pz,hx,hz,h,side:sideSign});};
     const m=r.nB&&r.nF?r.med.w/2:0;mk(-1,-(m+Math.max(1,nL)*r.w*0.5));if(nL>=3||r.type==='ART')mk(1,Math.min(cross-0.5,m+1.5));
-    if(n.xwalk[L]){const mid=along+0.8+n.xwW/2;for(const s of[-1,1]){const cx=n.x-f.x*mid+rt.x*s*(cross+1.2),cz=n.z-f.z*mid+rt.z*s*(cross+1.2);const gh=h+(s>0?-Math.PI/2:Math.PI/2),gf=fwd(gh);
+    if(n.xwalk[L]){const mid=along+0.8+n.xwW/2;for(const s of[-1,1]){const gh=h+(s>0?-Math.PI/2:Math.PI/2),gf=fwd(gh);const[cx,cz]=polePed(this,L,s,n.x-f.x*mid+rt.x*s*(cross+1.2),n.z-f.z*mid+rt.z*s*(cross+1.2),h,gh);this.pedPos.push({L,side:s,x:cx-gf.x*0.2,z:cz-gf.z*0.2,h:gh});
         SB.box('metal',cx,y+2.72,cz,0.4,0.86,0.2,SGL,-gh);for(const q of[0.4,0.02])SB.box('metal',cx+gf.x*0.17,y+2.72+q,cz+gf.z*0.17,0.4,0.02,0.16,0x8e918e,-gh);SB.cyl('metal',cx-gf.x*0.2,y+1.65,cz-gf.z*0.2,0.057,3.3,SGL);
         SB.box('metal',cx-gf.x*0.13,y+1.05,cz-gf.z*0.13,0.17,0.26,0.1,0xe2b21c,-gh);// 押ボタン箱（黄）
         const pm=(ly)=>new THREE.Matrix4().makeRotationY(-gh).setPosition(cx,y+2.72,cz).multiply(new THREE.Matrix4().compose(new V3(0,ly,-0.105),new THREE.Quaternion().setFromAxisAngle(new V3(0,1,0),Math.PI),new V3(0.3,0.32,1)));
@@ -6715,6 +6715,62 @@ function realLook(on){REAL.look=on?'new':'old';if(REAL.gfx)REAL.lookReady=REAL.g
 makeCar=((f)=>function(type,color){const m=f(type,color);m.grp.userData.car=m;return m;})(makeCar);
 REAL.nearOld=new URLSearchParams(location.search).get('near')==='old';
 if(!REAL.nearOld)CARASSET.urls=Object.fromEntries(CARASSET.kinds.map(k=>[k,CARASSET.base+'real/cars/'+k+'.glb?v='+(window.REAL_CARVER||'')]));
+
+// ===== src/real/91g_poles.js : 信号の柱の置き直し（Phase 13A-1）。?poles=fit のときだけ。指定なし・base は今までの位置 =====
+// 今までの配置は「入ってくる道路の幅」を交差点の向こう側にもそのまま使うので、幅や向きの違う道路がつながる所では、柱が車道・横断歩道に入る（docs/real/20）。
+// ここでは、実際の縁石の線（交差点の角と道路の端）に沿った歩道の上だけから、位置を選び直す。車両用の灯器の位置・向き・点灯の対応は変えない。
+// 歩行者用は、灯器が柱に付いているので柱と一緒に動かす。西新宿だけ。URL だけの設定で保存しない。乱数・交通・採点には触らない。地図の読み込みのときに1回だけ計算する
+const POLES=(()=>{const v=new URLSearchParams(location.search).get('poles');return{want:v==='fit'?'fit':'base',list:[],ms:0,get on(){return this.want==='fit'&&!RG.id;}};})();
+const PG=(()=>{let S=null;const segD=(g,x,z)=>{const dx=g[2]-g[0],dz=g[3]-g[1],t=clamp(((x-g[0])*dx+(z-g[1])*dz)/(dx*dx+dz*dz||1),0,1);return Math.hypot(x-g[0]-dx*t,z-g[1]-dz*t);};
+  const line=(L,out)=>{for(let i=1;i<L.length;i++)out.push([L[i-1].x,L[i-1].z,L[i].x,L[i].z]);};
+  // 縁石の線・歩く線・横断の帯・設備（どれも道路網の写し）
+  function make(){S={curb:[],walk:[],xw:[],things:[]};for(const r of NET.roads){const A=[[],[]],W=[[],[]];const n=Math.max(2,Math.ceil(r.len/1.5));for(let i=0;i<=n;i++){const s=r.len*i/n;const[lo,hi]=r.tRange(s);A[0].push(r.pt(s,lo));A[1].push(r.pt(s,hi));for(const k of[0,1]){const w=r.walk[k];if(w)W[k].push(r.pt(s,k?hi+w*0.55:lo-w*0.55));}}for(const L of A)line(L,S.curb);for(const L of W)line(L,S.walk);
+      for(const side of[-1,1])if(r.type!=='RES'&&r.type!=='LOT')for(let s=12+(side>0?16:0);s<r.len-8;s+=32){const[lo,hi]=r.tRange(s);const w=r.walk[side>0?1:0];const P=r.pt(s,side>0?hi+(w?0.62:0.4):lo-(w?0.62:0.4));S.things.push({name:'街路灯',x:P.x,z:P.z,r:0.13});}}
+    for(const n of NET.nodes){if(n.kind!=='x'||!n.poly)continue;for(let i=0;i<n.poly.length;i++){const a=n.poly[i],b=n.poly[(i+1)%n.poly.length],mx=(a[0]+b[0])/2,mz=(a[1]+b[1])/2,l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<0.01)continue;const nx=-(b[1]-a[1])/l*0.4,nz=(b[0]-a[0])/l*0.4;if(isDrivable(mx+nx,mz+nz)&&isDrivable(mx-nx,mz-nz)&&l>2.5)continue;S.curb.push([a[0],a[1],b[0],b[1]]);}
+      for(const L in n.xwalk){const e=n.legs[L];if(!n.xwalk[L]||!e)continue;const r=e.road,s=e.end==='start'?0.8+n.xwW/2:r.len-0.8-n.xwW/2;const[lo,hi]=xwalkSpan(n,r,s);S.xw.push({node:n,L,r,s,hw:n.xwW/2,a:r.pt(s,lo),b:r.pt(s,hi),a1:r.pt(s,lo-0.8),b1:r.pt(s,hi+0.8)});}}
+    for(const t of REAL.trees)S.things.push({name:'街路樹',x:t[0],z:t[2],r:t[4]?0.5:0.35});for(const q of _solid)S.things.push({name:q.name,x:q.x,z:q.z,r:q.r});for(const e of NET.signs)S.things.push({name:'標識',x:e.x,z:e.z,r:0.06});return S;}
+  const get=()=>S||make();
+  const near=(L,x,z)=>{let d=1e9;for(const g of L)if(Math.abs(g[0]-x)<40&&Math.abs(g[1]-z)<40)d=Math.min(d,segD(g,x,z));return d;};
+  const car=(x,z)=>{const d=near(get().curb,x,z);return isDrivable(x,z)?-d:d;};// 車道の縁まで（中なら負）
+  const xwB=(X,x,z)=>{const dx=X.b.x-X.a.x,dz=X.b.z-X.a.z,L=Math.hypot(dx,dz)||1,u=((x-X.a.x)*dx+(z-X.a.z)*dz)/L,w=Math.abs((x-X.a.x)*-dz+(z-X.a.z)*dx)/L,du=Math.max(-u,u-L),dw=w-X.hw;return du>0&&dw>0?Math.hypot(du,dw):Math.max(du,dw);};// 横断歩道の帯まで
+  const xw=(x,z)=>{let d=1e9;for(const X of get().xw)if(Math.abs(X.a.x-x)<60&&Math.abs(X.a.z-z)<60)d=Math.min(d,xwB(X,x,z));return d;};
+  const walk=(x,z)=>{let d=near(get().walk,x,z);for(const X of get().xw)if(Math.abs(X.a.x-x)<60&&Math.abs(X.a.z-z)<60)d=Math.min(d,segD([X.a1.x,X.a1.z,X.b1.x,X.b1.z],x,z));return d;};// 歩行者が歩く線まで
+  // 足元の外周：車両用は基部（半径0.2m）と制御箱（幅0.34×奥行0.22m）、歩行者用は柱（半径0.057m）と押ボタン箱
+  const foot=(kind,x,z,h)=>{const f=fwd(h),r=rightV(h),P=[],R=kind==='car'?0.2:0.057,n=kind==='car'?16:8;for(let i=0;i<n;i++)P.push([x+Math.cos(i/n*6.2832)*R,z+Math.sin(i/n*6.2832)*R]);const q=kind==='car'?[-0.2,0.17,0.11]:[0.07,0.085,0.05];for(const a of[-1,0,1])for(const b of[-1,1])P.push([x+f.x*(q[0]+b*q[2])+r.x*a*q[1],z+f.z*(q[0]+b*q[2])+r.z*a*q[1]]);return P;};
+  // 右左折の車（長さ4.7m・幅1.8m）が通る範囲まで
+  const sweep=(n,x,z)=>{let d=1e9;for(const c of NET.conns){if(c.node!==n||c.turn==='U'||!c.pts)continue;const P=c.pts;for(let i=1;i<P.length;i++){const h=headingOf(P[i].x-P[i-1].x,P[i].z-P[i-1].z),f=fwd(h),r=rightV(h),dx=x-P[i].x,dz=z-P[i].z,a=Math.max(0,Math.abs(dx*f.x+dz*f.z)-2.35),b=Math.max(0,Math.abs(dx*r.x+dz*r.z)-0.9);d=Math.min(d,Math.hypot(a,b));}}return d;};
+  function check(kind,x,z,h){const P=foot(kind,x,z,h);let c=1e9,w=1e9,p=1e9,over=0;for(const[a,b]of P){const q=car(a,b);if(q<0)over++;c=Math.min(c,q);w=Math.min(w,xw(a,b));p=Math.min(p,walk(a,b));}return{car:c,xw:w,walk:p,over:over/P.length};}
+  function thing(x,z,R){let best={d:1e9,name:''};for(const t of get().things){const d=Math.hypot(t.x-x,t.z-z)-t.r-R;if(d<best.d)best={d,name:t.name};}return best;}
+  return{make:()=>{S=null;return make();},get,car,xw,walk,sweep,check,thing,foot,segD};})();
+const PM={car:0.3,xw:0.3,walk:0.3,thing:0.35,post:1.2,sweep:0.3};// 候補に求める余裕（m。ゲームの中の基準で、実際の設置基準ではない）
+const ARMMAX=12.5;// 腕の長さの上限（m。ゲームの中の基準）
+// 交差点だけの補正：東通りと中央通りの交差点（n217）の、南へ向かう信号。中央寄りの灯器は、右の歩道からも左の柱からも14.3m離れていて、腕が長すぎる。
+// 左の柱を、広場の中（縁石から5.5m）から縁石ぎわへ寄せ、2つの灯器を1本の柱に付ける。位置は PG.check の余裕を満たす点から選んだ（推定。実際の位置は未確認）
+const POLE_FIX={'n217/N/車/左':[-497.7,-21.1]};
+const poleBad=(c)=>c.car<0||c.xw<0||c.walk<0;
+// 1本ずつ：重なりがなければ動かさない。重なっていれば、近くの縁石に沿った歩道の点から選ぶ。なければ動かさず「未解決」と記録する
+// p={kind:'car'|'ped',L,side,x,z,h,hx,hz（車両用の灯器）,X・end（歩行者用の横断歩道と端）}
+function poleFit(sig,p){const id=[sig.n.id,p.L,p.kind==='car'?'車':'歩',p.side<0?'左':'右'].join('/'),b=PG.check(p.kind,p.x,p.z,p.h),e={id,node:sig.n.id,L:p.L,kind:p.kind,side:p.side,h:p.h,hx:p.hx,hz:p.hz,base:[p.x,p.z],pos:[p.x,p.z],before:b,after:b,state:'ok',n:0};POLES.list.push(e);if(!POLES.on)return e;
+  const fx=POLE_FIX[id];if(fx&&p.kind==='car'){const c=PG.check(p.kind,fx[0],fx[1],p.h);if(!poleBad(c)&&c.car>=PM.car){e.pos=fx.slice();e.after=c;e.state='manual';return e;}}
+  if(!poleBad(b)){return e;}const R=p.kind==='car'?0.2:0.06,rt=rightV(p.h),f=fwd(p.h),arm0=p.kind==='car'?Math.hypot(p.x-p.hx,p.z-p.hz):0;const cx=p.kind==='car'?p.x:p.end.x,cz=p.kind==='car'?p.z:p.end.z,far=p.kind==='car'?16:7;let best=null,lim=Math.max(arm0+4,9);const why={};const no=(k)=>{why[k]=(why[k]||0)+1;};
+  const scan=()=>{for(const g of PG.get().curb){if(Math.min(Math.hypot(g[0]-cx,g[1]-cz),Math.hypot(g[2]-cx,g[3]-cz))>far+2)continue;const l=Math.hypot(g[2]-g[0],g[3]-g[1]);if(l<0.05)continue;const nx=-(g[3]-g[1])/l,nz=(g[2]-g[0])/l,k=Math.max(1,Math.ceil(l/0.4));
+    for(let i=0;i<=k;i++)for(const s of[-1,1])for(const d of p.kind==='car'?[0.65,0.75,0.9,1.1,1.4,1.8]:[0.5,0.65,0.8,1.0,1.3]){const x=Math.round((g[0]+(g[2]-g[0])*i/k+nx*s*d)*100)/100,z=Math.round((g[1]+(g[3]-g[1])*i/k+nz*s*d)*100)/100;if(isDrivable(x,z))continue;let cost;e.n++;
+        if(p.kind==='car'){const dx=x-p.hx,dz=z-p.hz,q=(dx*rt.x+dz*rt.z)*p.side,al=Math.abs(dx*f.x+dz*f.z),arm=Math.hypot(dx,dz);if(q<0.3||arm<0.9){no('反対側');continue;}if(arm>Math.min(lim,ARMMAX)){no('腕が長い');continue;}cost=Math.hypot(x-p.x,z-p.z)+1.0*Math.max(0,arm-arm0)+1.0*al;}
+        else{const X=p.X,dx=X.b.x-X.a.x,dz=X.b.z-X.a.z,L=Math.hypot(dx,dz)||1,w=Math.abs((x-X.a.x)*-dz+(z-X.a.z)*dx)/L,u=((x-p.end.x)*dx+(z-p.end.z)*dz)/L*(p.end===X.b?1:-1);if(w>X.hw+1.8||u<-0.6||u>2.6){no('横断歩道から遠い');continue;}cost=Math.hypot(x-p.x,z-p.z)+0.4*Math.max(0,w-X.hw)+(w<X.hw+0.25?1.5:0);}
+        if(best&&cost>best.cost-1e-6)continue;const c=PG.check(p.kind,x,z,p.h);if(c.car<PM.car){no('車道');continue;}if(c.xw<PM.xw){no('横断歩道');continue;}if(c.walk<PM.walk){no('歩く線');continue;}const t=PG.thing(x,z,R);if(t.d<PM.thing){no(t.name);continue;}if(inBld(x,z)){no('建物');continue;}
+        if(POLES.list.some(o=>o!==e&&Math.hypot(o.pos[0]-x,o.pos[1]-z)<(o.kind===p.kind?PM.post:0.6))){no('ほかの柱');continue;}if(PG.sweep(sig.n,x,z)-R<PM.sweep){no('右左折の車');continue;}best={cost,x,z,c};}}};
+  scan();if(!best&&p.kind==='car'&&lim<ARMMAX){lim=ARMMAX;scan();}// 同じ側で見つからなければ、腕の長さの上限まで広げる
+  // それでもなければ、同じ向きの信号の、反対側の柱に一緒に付ける（柱は増やさない）
+  if(!best&&p.kind==='car'){const o=POLES.list.find(o=>o!==e&&o.node===e.node&&o.L===e.L&&o.kind==='car'&&o.state!=='open'&&!poleBad(o.after));if(o&&Math.hypot(o.pos[0]-p.hx,o.pos[1]-p.hz)<=ARMMAX){e.pos=o.pos.slice();e.after=o.after;e.state='shared';e.with=o.id;e.why=why;return e;}}
+  if(best){e.pos=[best.x,best.z];e.after=best.c;e.state='moved';}else e.state='open';e.why=why;return e;}
+// 91d の Signal.prototype.build から：柱の位置を決める。base では計算しない（元の値をそのまま返す）
+function poleCar(sig,L,side,px,pz,hx,hz,h){if(!POLES.on)return[px,pz];const e=poleFit(sig,{kind:'car',L,side,x:px,z:pz,h,hx,hz});return[e.pos[0],e.pos[1],e.state==='shared'];}
+// 歩行者用：渡される座標は灯器の中心。柱はその0.2m後ろ
+function polePed(sig,L,side,cx,cz,h,gh){if(!POLES.on)return[cx,cz];const g=fwd(gh),X=PG.get().xw.find(q=>q.node===sig.n&&q.L===L);if(!X)return[cx,cz];const rt=rightV(h),end=((X.b.x-X.a.x)*rt.x+(X.b.z-X.a.z)*rt.z)*side>0?X.b:X.a;const e=poleFit(sig,{kind:'ped',L,side,x:cx-g.x*0.2,z:cz-g.z*0.2,h:gh,X,end});return[e.pos[0]+g.x*0.2,e.pos[1]+g.z*0.2];}
+buildSignals=((f)=>function(){POLES.list=[];const t=performance.now();if(POLES.on)PG.make();f();POLES.ms=performance.now()-t;})(buildSignals);
+// 確認用：今の全部の柱を測る（試験・俯瞰図・報告の表。遊んでいる間は呼ばない）
+function polesAudit(){PG.make();const out=[];for(const S of SIGS.values()){const row=(kind,L,side,x,z,h,hx,hz)=>{const c=PG.check(kind,x,z,h),t=PG.thing(x,z,kind==='car'?0.2:0.06),q=locate(x,z);out.push({id:[S.n.id,L,kind==='car'?'車':'歩',side<0?'左':'右'].join('/'),node:S.n.id,L,kind,side,x,z,h,hx,hz,arm:hx===undefined?null:Math.hypot(x-hx,z-hz),car:c.car,xw:c.xw,walk:c.walk,over:c.over,thing:t.d,thingName:t.name,sweep:PG.sweep(S.n,x,z),bld:inBld(x,z),where:q?(q.kind==='node'?'交差点の中':q.band):'外',bad:poleBad(c)});};
+    for(const p of S.headPos)row('car',p.L,p.side,p.px,p.pz,p.h,p.hx,p.hz);for(const p of S.pedPos||[])row('ped',p.L,p.side,p.x,p.z,p.h);}return out;}
 
 // ===== src/real/92_ui.js : 西新宿 REAL の画面（入口・設定・比較・計測） =====
 MENU_CATS.length=0;MENU_CATS.push({k:'real',t:'リアル日本ドライブ',sub:'西新宿'});

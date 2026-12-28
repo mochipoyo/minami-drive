@@ -16,13 +16,13 @@ const inBld=(x,z)=>SHINJUKU.data.buildings.some(b=>Math.abs(b.p[0][0]-x)<130&&Ma
 // ---- 信号機：LED の薄い灯器・庇・テーパー柱。灯火の位置と制御は既存のまま（Signal の heads / headPos / peds） ----
 const SGL=0xb9bcb8,SGD=0x25282a;
 const _sbox=(B,x,y,z,w,h,d,c,ry)=>B.box('metal',x,y,z,w,h,d,c,ry);
-Signal.prototype.build=function(){const n=this.n,y=n.y||0,SB=this.SB;this.headPos=[];const taper=GEO.taper||(GEO.taper=new THREE.CylinderGeometry(0.62,1,1,12)),visor=GEO.visor||(GEO.visor=new THREE.CylinderGeometry(0.168,0.168,0.24,14,1,true,Math.PI*0.5,Math.PI));
+Signal.prototype.build=function(){const n=this.n,y=n.y||0,SB=this.SB;this.headPos=[];this.pedPos=[];const taper=GEO.taper||(GEO.taper=new THREE.CylinderGeometry(0.62,1,1,12)),visor=GEO.visor||(GEO.visor=new THREE.CylinderGeometry(0.168,0.168,0.24,14,1,true,Math.PI*0.5,Math.PI));
   for(const L in n.legs){const e=n.legs[L];const r=e.road;const dirIn=e.end==='end'?1:-1;if(dirIn>0?!r.nF:!r.nB)continue;if(r.def.pedOnly)continue;
     let h=legHeading[L];let along=(L==='N'||L==='S')?n.hz:n.hx;let cross=(L==='N'||L==='S')?n.hx:n.hz;
     if(n.poly){const P=r.at(e.end==='end'?r.len:0);h=e.end==='end'?P.h:wrapA(P.h+Math.PI);const[lo,hi]=r.tRange(e.end==='end'?r.len:0);cross=Math.max(Math.abs(lo),Math.abs(hi));along=polyRayDist(n.poly,n.x,n.z,h);}
     const f=fwd(h),rt=rightV(h);const far=along+(n.xwalk[OPP[L]]?n.xwW+1.6:1.6);const nL=r.lanes(dirIn).length+(r.patches.some(p=>p.kind==='turnR'&&p.dir===dirIn)?1:0);
-    const mk=(sideSign,lat)=>{const px=n.x+f.x*far+rt.x*sideSign*(cross+1.1),pz=n.z+f.z*far+rt.z*sideSign*(cross+1.1);const hx=n.x+f.x*far+rt.x*lat,hz=n.z+f.z*far+rt.z*lat;
-      SB.addGeo('metal',taper,new THREE.Matrix4().compose(new V3(px,y+3.3,pz),new THREE.Quaternion(),new V3(0.15,6.6,0.15)),SGL);SB.cyl('metal',px,y+0.33,pz,0.2,0.36,SGL);_sbox(SB,px-f.x*0.2,y+1.6,pz-f.z*0.2,0.34,0.62,0.22,SGL,-h);
+    const mk=(sideSign,lat)=>{const hx=n.x+f.x*far+rt.x*lat,hz=n.z+f.z*far+rt.z*lat;const[px,pz,share]=poleCar(this,L,sideSign,n.x+f.x*far+rt.x*sideSign*(cross+1.1),n.z+f.z*far+rt.z*sideSign*(cross+1.1),hx,hz,h);
+      if(!share){SB.addGeo('metal',taper,new THREE.Matrix4().compose(new V3(px,y+3.3,pz),new THREE.Quaternion(),new V3(0.15,6.6,0.15)),SGL);SB.cyl('metal',px,y+0.33,pz,0.2,0.36,SGL);_sbox(SB,px-f.x*0.2,y+1.6,pz-f.z*0.2,0.34,0.62,0.22,SGL,-h);}
       pipeBar(SB,'metal',{x:px,y,z:pz},{x:hx,y,z:hz},5.95,0.05,SGL);pipeBar(SB,'metal',{x:px,y:y+5.0,z:pz},{x:px+(hx-px)*0.35,y:y+5.93,z:pz+(hz-pz)*0.35},0,0.032,SGL);for(const q of[-0.4,0.4])pipeBar(SB,'metal',{x:hx+rt.x*q,y:y+5.95,z:hz+rt.z*q},{x:hx+rt.x*q,y:y+5.5,z:hz+rt.z*q},0,0.022,SGL);
       // 灯器の箱：横長・両端が丸い。lz は灯火の面（既存の位置）に合わせる
       const bx=(lx,ly,w,hh,d,c)=>SB.box('metal',hx+rt.x*lx,y+5.3+ly,hz+rt.z*lx,w,hh,d,c,-h);bx(0,0,0.92,0.42,0.2,SGL);for(const q of[-1,1]){const m=new THREE.Matrix4().makeRotationY(-h).setPosition(hx+rt.x*q*0.46,y+5.3,hz+rt.z*q*0.46).multiply(new THREE.Matrix4().compose(new V3(),new THREE.Quaternion().setFromAxisAngle(new V3(1,0,0),Math.PI/2),new V3(0.21,0.2,0.21)));SB.addGeo('metal',GEO.cyl,m,SGL,hx,hz);}
@@ -32,7 +32,7 @@ Signal.prototype.build=function(){const n=this.n,y=n.y||0,SB=this.SB;this.headPo
       if(this.arrow){bx(0.42,-0.44,0.4,0.4,0.18,SGL);lamps.A=sigLampAdd('arrow',at(0.42,-0.44,0.14));hood(0.42,-0.44);}
       this.heads.push({L,lamps,st:null});this.headPos.push({L,px,pz,hx,hz,h,side:sideSign});};
     const m=r.nB&&r.nF?r.med.w/2:0;mk(-1,-(m+Math.max(1,nL)*r.w*0.5));if(nL>=3||r.type==='ART')mk(1,Math.min(cross-0.5,m+1.5));
-    if(n.xwalk[L]){const mid=along+0.8+n.xwW/2;for(const s of[-1,1]){const cx=n.x-f.x*mid+rt.x*s*(cross+1.2),cz=n.z-f.z*mid+rt.z*s*(cross+1.2);const gh=h+(s>0?-Math.PI/2:Math.PI/2),gf=fwd(gh);
+    if(n.xwalk[L]){const mid=along+0.8+n.xwW/2;for(const s of[-1,1]){const gh=h+(s>0?-Math.PI/2:Math.PI/2),gf=fwd(gh);const[cx,cz]=polePed(this,L,s,n.x-f.x*mid+rt.x*s*(cross+1.2),n.z-f.z*mid+rt.z*s*(cross+1.2),h,gh);this.pedPos.push({L,side:s,x:cx-gf.x*0.2,z:cz-gf.z*0.2,h:gh});
         SB.box('metal',cx,y+2.72,cz,0.4,0.86,0.2,SGL,-gh);for(const q of[0.4,0.02])SB.box('metal',cx+gf.x*0.17,y+2.72+q,cz+gf.z*0.17,0.4,0.02,0.16,0x8e918e,-gh);SB.cyl('metal',cx-gf.x*0.2,y+1.65,cz-gf.z*0.2,0.057,3.3,SGL);
         SB.box('metal',cx-gf.x*0.13,y+1.05,cz-gf.z*0.13,0.17,0.26,0.1,0xe2b21c,-gh);// 押ボタン箱（黄）
         const pm=(ly)=>new THREE.Matrix4().makeRotationY(-gh).setPosition(cx,y+2.72,cz).multiply(new THREE.Matrix4().compose(new V3(0,ly,-0.105),new THREE.Quaternion().setFromAxisAngle(new V3(0,1,0),Math.PI),new V3(0.3,0.32,1)));
