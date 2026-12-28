@@ -1,0 +1,2099 @@
+[
+ {
+  "image": "r1_clean",
+  "q": "high",
+  "region": "nishi_shinjuku",
+  "stage": "r1",
+  "seed": 7,
+  "env": "day:clear",
+  "when": "stop",
+  "extra": {
+   "clean": 1
+  },
+  "look": "new",
+  "phys": "classic",
+  "clock": "fixed",
+  "tick": 0,
+  "steps": 647,
+  "time": 23.600000000000332,
+  "hour": 13.6,
+  "sun": [
+   -0.5287843785798672,
+   0.5786245911858937,
+   0.6209514179425482
+  ],
+  "player": {
+   "x": -577.644827224278,
+   "z": -228.50472574478025,
+   "h": 1.3799334488184112,
+   "v": 0.03295078178206515,
+   "swA": 0.009980562689317829
+  },
+  "seat": {
+   "f": 0,
+   "h": 0,
+   "fov": 0
+  },
+  "cam": [
+   -577.7220790450838,
+   1.2199790795631515,
+   -228.11295642284392
+  ],
+  "quat": [
+   -0.011514825992769689,
+   -0.6364405758608499,
+   -0.009502957034571933,
+   0.7711812342036501
+  ],
+  "fov": 58,
+  "size": [
+   1600,
+   900
+  ],
+  "pixelRatio": 1,
+  "base": {
+   "street": "base",
+   "parts": null,
+   "skipped": null,
+   "err": null,
+   "calls": 644,
+   "tris": 1375518,
+   "geometries": 502,
+   "textures": 77,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  },
+  "pilot": {
+   "street": "pilot",
+   "parts": [
+    "facade",
+    "trees",
+    "road",
+    "light"
+   ],
+   "skipped": null,
+   "err": null,
+   "calls": 625,
+   "tris": 1392371,
+   "geometries": 553,
+   "textures": 79,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  }
+ },
+ {
+  "image": "r1_day",
+  "q": "high",
+  "region": "nishi_shinjuku",
+  "stage": "r1",
+  "seed": 7,
+  "env": "day:clear",
+  "when": "stop",
+  "extra": {},
+  "look": "new",
+  "phys": "classic",
+  "clock": "fixed",
+  "tick": 0,
+  "steps": 647,
+  "time": 23.600000000000332,
+  "hour": 13.6,
+  "sun": [
+   -0.5287843785798672,
+   0.5786245911858937,
+   0.6209514179425482
+  ],
+  "player": {
+   "x": -577.644827224278,
+   "z": -228.50472574478025,
+   "h": 1.3799334488184112,
+   "v": 0.03295078178206515,
+   "swA": 0.009980562689317829
+  },
+  "seat": {
+   "f": 0,
+   "h": 0,
+   "fov": 0
+  },
+  "cam": [
+   -577.7220790450838,
+   1.2199790795631515,
+   -228.11295642284392
+  ],
+  "quat": [
+   -0.011514825992769689,
+   -0.6364405758608499,
+   -0.009502957034571933,
+   0.7711812342036501
+  ],
+  "fov": 58,
+  "size": [
+   1600,
+   900
+  ],
+  "pixelRatio": 1,
+  "base": {
+   "street": "base",
+   "parts": null,
+   "skipped": null,
+   "err": null,
+   "calls": 637,
+   "tris": 1368968,
+   "geometries": 557,
+   "textures": 79,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  },
+  "pilot": {
+   "street": "pilot",
+   "parts": [
+    "facade",
+    "trees",
+    "road",
+    "light"
+   ],
+   "skipped": null,
+   "err": null,
+   "calls": 634,
+   "tris": 1398925,
+   "geometries": 557,
+   "textures": 79,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  }
+ },
+ {
+  "image": "r1_before",
+  "q": "high",
+  "region": "nishi_shinjuku",
+  "stage": "r1",
+  "seed": 7,
+  "env": "day:clear",
+  "when": 11,
+  "extra": {},
+  "look": "new",
+  "phys": "classic",
+  "clock": "fixed",
+  "tick": 0,
+  "steps": 330,
+  "time": 11.033333333333305,
+  "hour": 13.6,
+  "sun": [
+   -0.5287843785798672,
+   0.5786245911858937,
+   0.6209514179425482
+  ],
+  "player": {
+   "x": -594.8312940723007,
+   "z": -225.46737490829383,
+   "h": 1.4844399529668229,
+   "v": 5.837857630567647,
+   "swA": -0.7904535121153293
+  },
+  "seat": {
+   "f": 0,
+   "h": 0,
+   "fov": 0
+  },
+  "cam": [
+   -594.9412723132547,
+   1.2190313248558218,
+   -225.08046388171502
+  ],
+  "quat": [
+   -0.011527121078367859,
+   -0.6758477600286348,
+   -0.013901874889838987,
+   0.736819970290212
+  ],
+  "fov": 58,
+  "size": [
+   1600,
+   900
+  ],
+  "pixelRatio": 1,
+  "base": {
+   "street": "base",
+   "parts": null,
+   "skipped": null,
+   "err": null,
+   "calls": 644,
+   "tris": 1348738,
+   "geometries": 571,
+   "textures": 82,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  },
+  "pilot": {
+   "street": "pilot",
+   "parts": [
+    "facade",
+    "trees",
+    "road",
+    "light"
+   ],
+   "skipped": null,
+   "err": null,
+   "calls": 629,
+   "tris": 1379026,
+   "geometries": 571,
+   "textures": 82,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  }
+ },
+ {
+  "image": "r1_turn1",
+  "q": "high",
+  "region": "nishi_shinjuku",
+  "stage": "r1",
+  "seed": 7,
+  "env": "day:clear",
+  "when": "turn0.25",
+  "extra": {},
+  "look": "new",
+  "phys": "classic",
+  "clock": "fixed",
+  "tick": 0,
+  "steps": 1296,
+  "time": 43.23333333333344,
+  "hour": 13.6,
+  "sun": [
+   -0.5287843785798672,
+   0.5786245911858937,
+   0.6209514179425482
+  ],
+  "player": {
+   "x": -556.990378696161,
+   "z": -231.28010206140684,
+   "h": 1.631325812136178,
+   "v": 1.3091121336241942,
+   "swA": 1.7678982473176288
+  },
+  "seat": {
+   "f": 0,
+   "h": 0,
+   "fov": 0
+  },
+  "cam": [
+   -557.1524867755912,
+   1.22142088549759,
+   -230.92002823817685
+  ],
+  "quat": [
+   -0.013311807063636789,
+   -0.7280432897599268,
+   -0.01367712720180232,
+   0.6852654231899851
+  ],
+  "fov": 58,
+  "size": [
+   1600,
+   900
+  ],
+  "pixelRatio": 1,
+  "base": {
+   "street": "base",
+   "parts": null,
+   "skipped": null,
+   "err": null,
+   "calls": 656,
+   "tris": 1544563,
+   "geometries": 599,
+   "textures": 86,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  },
+  "pilot": {
+   "street": "pilot",
+   "parts": [
+    "facade",
+    "trees",
+    "road",
+    "light"
+   ],
+   "skipped": null,
+   "err": null,
+   "calls": 672,
+   "tris": 1577713,
+   "geometries": 599,
+   "textures": 86,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  }
+ },
+ {
+  "image": "r1_turn2",
+  "q": "high",
+  "region": "nishi_shinjuku",
+  "stage": "r1",
+  "seed": 7,
+  "env": "day:clear",
+  "when": "turn0.7",
+  "extra": {},
+  "look": "new",
+  "phys": "classic",
+  "clock": "fixed",
+  "tick": 0,
+  "steps": 2018,
+  "time": 67.29999999999875,
+  "hour": 13.6,
+  "sun": [
+   -0.5287843785798672,
+   0.5786245911858937,
+   0.6209514179425482
+  ],
+  "player": {
+   "x": -550.981872190395,
+   "z": -229.07062176276548,
+   "h": 2.0813376906236885,
+   "v": 0.6487674861312147,
+   "swA": 2.3302588816176004
+  },
+  "seat": {
+   "f": 0,
+   "h": 0,
+   "fov": 0
+  },
+  "cam": [
+   -551.3007765557793,
+   1.2189873751636269,
+   -228.82532661341557
+  ],
+  "quat": [
+   -0.0059022211772795,
+   -0.8626845413669073,
+   -0.00994705343569212,
+   0.505610128458371
+  ],
+  "fov": 58,
+  "size": [
+   1600,
+   900
+  ],
+  "pixelRatio": 1,
+  "base": {
+   "street": "base",
+   "parts": null,
+   "skipped": null,
+   "err": null,
+   "calls": 841,
+   "tris": 1896410,
+   "geometries": 698,
+   "textures": 99,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  },
+  "pilot": {
+   "street": "pilot",
+   "parts": [
+    "facade",
+    "trees",
+    "road",
+    "light"
+   ],
+   "skipped": null,
+   "err": null,
+   "calls": 829,
+   "tris": 1908060,
+   "geometries": 698,
+   "textures": 99,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  }
+ },
+ {
+  "image": "r1_turn3",
+  "q": "high",
+  "region": "nishi_shinjuku",
+  "stage": "r1",
+  "seed": 7,
+  "env": "day:clear",
+  "when": "turn1.2",
+  "extra": {},
+  "look": "new",
+  "phys": "classic",
+  "clock": "fixed",
+  "tick": 0,
+  "steps": 2105,
+  "time": 70.19999999999858,
+  "hour": 13.6,
+  "sun": [
+   -0.5287843785798672,
+   0.5786245911858937,
+   0.6209514179425482
+  ],
+  "player": {
+   "x": -546.723678444283,
+   "z": -224.04560425182217,
+   "h": 2.5818184134007014,
+   "v": 3.1243574731981165,
+   "swA": 2.8424755627302085
+  },
+  "seat": {
+   "f": 0,
+   "h": 0,
+   "fov": 0
+  },
+  "cam": [
+   -547.1122394553083,
+   1.221731110506976,
+   -223.98055544529942
+  ],
+  "quat": [
+   -0.006448295877750308,
+   -0.9609722200480166,
+   -0.013240203185397528,
+   0.27625261771767695
+  ],
+  "fov": 58,
+  "size": [
+   1600,
+   900
+  ],
+  "pixelRatio": 1,
+  "base": {
+   "street": "base",
+   "parts": null,
+   "skipped": null,
+   "err": null,
+   "calls": 901,
+   "tris": 2016349,
+   "geometries": 807,
+   "textures": 107,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  },
+  "pilot": {
+   "street": "pilot",
+   "parts": [
+    "facade",
+    "trees",
+    "road",
+    "light"
+   ],
+   "skipped": null,
+   "err": null,
+   "calls": 925,
+   "tris": 2073025,
+   "geometries": 807,
+   "textures": 107,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  }
+ },
+ {
+  "image": "r1_after",
+  "q": "high",
+  "region": "nishi_shinjuku",
+  "stage": "r1",
+  "seed": 7,
+  "env": "day:clear",
+  "when": "after",
+  "extra": {},
+  "look": "new",
+  "phys": "classic",
+  "clock": "fixed",
+  "tick": 0,
+  "steps": 2360,
+  "time": 78.6999999999981,
+  "hour": 13.6,
+  "sun": [
+   -0.5287843785798672,
+   0.5786245911858937,
+   0.6209514179425482
+  ],
+  "player": {
+   "x": -538.7691447885676,
+   "z": -190.88893992114052,
+   "h": 2.930892512083023,
+   "v": 7.705593261897684,
+   "swA": 0.00022070351173078128
+  },
+  "seat": {
+   "f": 0,
+   "h": 0,
+   "fov": 0
+  },
+  "cam": [
+   -539.1079704881543,
+   1.2188749661479332,
+   -190.97895549021644
+  ],
+  "quat": [
+   -0.006266043060594094,
+   -0.8339662060504642,
+   -0.009469923931995888,
+   0.5516986717501497
+  ],
+  "fov": 58,
+  "size": [
+   1600,
+   900
+  ],
+  "pixelRatio": 1,
+  "base": {
+   "street": "base",
+   "parts": null,
+   "skipped": null,
+   "err": null,
+   "calls": 749,
+   "tris": 1778945,
+   "geometries": 813,
+   "textures": 107,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  },
+  "pilot": {
+   "street": "pilot",
+   "parts": [
+    "facade",
+    "trees",
+    "road",
+    "light"
+   ],
+   "skipped": null,
+   "err": null,
+   "calls": 748,
+   "tris": 1803797,
+   "geometries": 813,
+   "textures": 107,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  }
+ },
+ {
+  "image": "r1_sun",
+  "q": "high",
+  "region": "nishi_shinjuku",
+  "stage": "r1",
+  "seed": 7,
+  "env": "day:clear",
+  "when": "sun",
+  "extra": {},
+  "look": "new",
+  "phys": "classic",
+  "clock": "fixed",
+  "tick": 0,
+  "steps": 2400,
+  "time": 80.03333333333136,
+  "hour": 13.6,
+  "sun": [
+   -0.5287843785798672,
+   0.5786245911858937,
+   0.6209514179425482
+  ],
+  "player": {
+   "x": -536.3835384238168,
+   "z": -179.8691312768736,
+   "h": 2.9203248028995814,
+   "v": 9.182186549721536,
+   "swA": -0.23589973631406722
+  },
+  "seat": {
+   "f": 0,
+   "h": 0,
+   "fov": 0
+  },
+  "cam": [
+   -536.7823154834864,
+   1.2180931528401486,
+   -179.9401156957229
+  ],
+  "quat": [
+   6.732364966652435e-05,
+   -0.9938116895728801,
+   -0.012305947129557189,
+   0.11039422449144917
+  ],
+  "fov": 58,
+  "size": [
+   1600,
+   900
+  ],
+  "pixelRatio": 1,
+  "base": {
+   "street": "base",
+   "parts": null,
+   "skipped": null,
+   "err": null,
+   "calls": 821,
+   "tris": 1786749,
+   "geometries": 821,
+   "textures": 112,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  },
+  "pilot": {
+   "street": "pilot",
+   "parts": [
+    "facade",
+    "trees",
+    "road",
+    "light"
+   ],
+   "skipped": null,
+   "err": null,
+   "calls": 836,
+   "tris": 1872111,
+   "geometries": 821,
+   "textures": 112,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  }
+ },
+ {
+  "image": "r1_left",
+  "q": "high",
+  "region": "nishi_shinjuku",
+  "stage": "r1",
+  "seed": 7,
+  "env": "day:clear",
+  "when": "stop",
+  "extra": {
+   "look": -0.9
+  },
+  "look": "new",
+  "phys": "classic",
+  "clock": "fixed",
+  "tick": 0,
+  "steps": 647,
+  "time": 23.600000000000332,
+  "hour": 13.6,
+  "sun": [
+   -0.5287843785798672,
+   0.5786245911858937,
+   0.6209514179425482
+  ],
+  "player": {
+   "x": -577.644827224278,
+   "z": -228.50472574478025,
+   "h": 1.3799334488184112,
+   "v": 0.03295078178206515,
+   "swA": 0.009980562689317829
+  },
+  "seat": {
+   "f": 0,
+   "h": 0,
+   "fov": 0
+  },
+  "cam": [
+   -577.7323231785007,
+   1.2199790795251977,
+   -228.1659758318423
+  ],
+  "quat": [
+   -0.014501950481463407,
+   -0.2376438149216229,
+   -0.0035483576874193396,
+   0.9712376227368114
+  ],
+  "fov": 58,
+  "size": [
+   1600,
+   900
+  ],
+  "pixelRatio": 1,
+  "base": {
+   "street": "base",
+   "parts": null,
+   "skipped": null,
+   "err": null,
+   "calls": 474,
+   "tris": 922057,
+   "geometries": 823,
+   "textures": 112,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  },
+  "pilot": {
+   "street": "pilot",
+   "parts": [
+    "facade",
+    "trees",
+    "road",
+    "light"
+   ],
+   "skipped": null,
+   "err": null,
+   "calls": 447,
+   "tris": 953050,
+   "geometries": 823,
+   "textures": 112,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  }
+ },
+ {
+  "image": "r1_right",
+  "q": "high",
+  "region": "nishi_shinjuku",
+  "stage": "r1",
+  "seed": 7,
+  "env": "day:clear",
+  "when": "stop",
+  "extra": {
+   "look": 1
+  },
+  "look": "new",
+  "phys": "classic",
+  "clock": "fixed",
+  "tick": 0,
+  "steps": 647,
+  "time": 23.600000000000332,
+  "hour": 13.6,
+  "sun": [
+   -0.5287843785798672,
+   0.5786245911858937,
+   0.6209514179425482
+  ],
+  "player": {
+   "x": -577.644827224278,
+   "z": -228.50472574478025,
+   "h": 1.3799334488184112,
+   "v": 0.03295078178206515,
+   "swA": 0.009980562689317829
+  },
+  "seat": {
+   "f": 0,
+   "h": 0,
+   "fov": 0
+  },
+  "cam": [
+   -577.7106966746203,
+   1.2199790796053231,
+   -228.05404596840134
+  ],
+  "quat": [
+   -0.005549250199824429,
+   -0.9282531296244877,
+   -0.013860131033451059,
+   0.3716493373225618
+  ],
+  "fov": 58,
+  "size": [
+   1600,
+   900
+  ],
+  "pixelRatio": 1,
+  "base": {
+   "street": "base",
+   "parts": null,
+   "skipped": null,
+   "err": null,
+   "calls": 920,
+   "tris": 1958975,
+   "geometries": 831,
+   "textures": 113,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  },
+  "pilot": {
+   "street": "pilot",
+   "parts": [
+    "facade",
+    "trees",
+    "road",
+    "light"
+   ],
+   "skipped": null,
+   "err": null,
+   "calls": 925,
+   "tris": 1993271,
+   "geometries": 831,
+   "textures": 113,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  }
+ },
+ {
+  "image": "r1_chase",
+  "q": "high",
+  "region": "nishi_shinjuku",
+  "stage": "r1",
+  "seed": 7,
+  "env": "day:clear",
+  "when": "stop",
+  "extra": {
+   "view": "chase"
+  },
+  "look": "new",
+  "phys": "classic",
+  "clock": "fixed",
+  "tick": 0,
+  "steps": 647,
+  "time": 23.600000000000332,
+  "hour": 13.6,
+  "sun": [
+   -0.5287843785798672,
+   0.5786245911858937,
+   0.6209514179425482
+  ],
+  "player": {
+   "x": -577.644827224278,
+   "z": -228.50472574478025,
+   "h": 1.3799334488184112,
+   "v": 0.03295078178206515,
+   "swA": 0.009980562689317829
+  },
+  "seat": {
+   "f": 0,
+   "h": 0,
+   "fov": 0
+  },
+  "cam": [
+   -584.5246488704494,
+   2.975125868627609,
+   -227.1504119722844
+  ],
+  "quat": [
+   -0.05044660316986386,
+   -0.6345201720733968,
+   -0.04156321011115497,
+   0.7701375143607958
+  ],
+  "fov": 58,
+  "size": [
+   1600,
+   900
+  ],
+  "pixelRatio": 1,
+  "base": {
+   "street": "base",
+   "parts": null,
+   "skipped": null,
+   "err": null,
+   "calls": 443,
+   "tris": 977083,
+   "geometries": 414,
+   "textures": 52,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  },
+  "pilot": {
+   "street": "pilot",
+   "parts": [
+    "facade",
+    "trees",
+    "road",
+    "light"
+   ],
+   "skipped": null,
+   "err": null,
+   "calls": 435,
+   "tris": 981170,
+   "geometries": 465,
+   "textures": 54,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  }
+ },
+ {
+  "image": "r1_dusk",
+  "q": "high",
+  "region": "nishi_shinjuku",
+  "stage": "r1",
+  "seed": 7,
+  "env": "dusk:clear",
+  "when": "stop",
+  "extra": {},
+  "look": "new",
+  "phys": "classic",
+  "clock": "fixed",
+  "tick": 0,
+  "steps": 663,
+  "time": 24.13333333333369,
+  "hour": 17.2,
+  "sun": [
+   -0.9840862400370142,
+   -0.04744531270255712,
+   0.1712402244578321
+  ],
+  "player": {
+   "x": -577.644827224278,
+   "z": -228.50472574478025,
+   "h": 1.3799334488184112,
+   "v": 0.03295078178206515,
+   "swA": 0.009980562689317829
+  },
+  "seat": {
+   "f": 0,
+   "h": 0,
+   "fov": 0
+  },
+  "cam": [
+   -577.7220790450838,
+   1.2199790795631515,
+   -228.11295642284392
+  ],
+  "quat": [
+   -0.011514825992769689,
+   -0.6364405758608499,
+   -0.009502957034571933,
+   0.7711812342036501
+  ],
+  "fov": 58,
+  "size": [
+   1600,
+   900
+  ],
+  "pixelRatio": 1,
+  "base": {
+   "street": "base",
+   "parts": null,
+   "skipped": null,
+   "err": null,
+   "calls": 527,
+   "tris": 1120355,
+   "geometries": 837,
+   "textures": 114,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 1.7227628248372961
+  },
+  "pilot": {
+   "street": "pilot",
+   "parts": [
+    "facade",
+    "trees",
+    "road",
+    "light"
+   ],
+   "skipped": null,
+   "err": null,
+   "calls": 536,
+   "tris": 1148061,
+   "geometries": 837,
+   "textures": 114,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 1.7227628248372961
+  }
+ },
+ {
+  "image": "r1_night",
+  "q": "high",
+  "region": "nishi_shinjuku",
+  "stage": "r1",
+  "seed": 7,
+  "env": "night:clear",
+  "when": "stop",
+  "extra": {},
+  "look": "new",
+  "phys": "classic",
+  "clock": "fixed",
+  "tick": 0,
+  "steps": 663,
+  "time": 24.13333333333369,
+  "hour": 19.5,
+  "sun": [
+   -0.8457699319076077,
+   -0.508917213068822,
+   -0.1602388608398843
+  ],
+  "player": {
+   "x": -577.644827224278,
+   "z": -228.50472574478025,
+   "h": 1.3799334488184112,
+   "v": 0.03295078178206515,
+   "swA": 0.009980562689317829
+  },
+  "seat": {
+   "f": 0,
+   "h": 0,
+   "fov": 0
+  },
+  "cam": [
+   -577.7220790450838,
+   1.2199790795631515,
+   -228.11295642284392
+  ],
+  "quat": [
+   -0.011514825992769689,
+   -0.6364405758608499,
+   -0.009502957034571933,
+   0.7711812342036501
+  ],
+  "fov": 58,
+  "size": [
+   1600,
+   900
+  ],
+  "pixelRatio": 1,
+  "base": {
+   "street": "base",
+   "parts": null,
+   "skipped": null,
+   "err": null,
+   "calls": 537,
+   "tris": 1124481,
+   "geometries": 839,
+   "textures": 114,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 1.917
+  },
+  "pilot": {
+   "street": "pilot",
+   "parts": [
+    "facade",
+    "trees",
+    "road",
+    "light"
+   ],
+   "skipped": null,
+   "err": null,
+   "calls": 528,
+   "tris": 1140909,
+   "geometries": 839,
+   "textures": 114,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 1.917
+  }
+ },
+ {
+  "image": "r1_rain",
+  "q": "high",
+  "region": "nishi_shinjuku",
+  "stage": "r1",
+  "seed": 7,
+  "env": "night:rain2",
+  "when": "stop",
+  "extra": {},
+  "look": "new",
+  "phys": "classic",
+  "clock": "fixed",
+  "tick": 0,
+  "steps": 663,
+  "time": 24.13333333333369,
+  "hour": 19.5,
+  "sun": [
+   -0.8457699319076077,
+   -0.508917213068822,
+   -0.1602388608398843
+  ],
+  "player": {
+   "x": -577.644827224278,
+   "z": -228.50472574478025,
+   "h": 1.3799334488184112,
+   "v": 0.03295078178206515,
+   "swA": 0.009980562689317829
+  },
+  "seat": {
+   "f": 0,
+   "h": 0,
+   "fov": 0
+  },
+  "cam": [
+   -577.7220790450838,
+   1.2199790795631515,
+   -228.11295642284392
+  ],
+  "quat": [
+   -0.011514825992769689,
+   -0.6364405758608499,
+   -0.009502957034571933,
+   0.7711812342036501
+  ],
+  "fov": 58,
+  "size": [
+   1600,
+   900
+  ],
+  "pixelRatio": 1,
+  "base": {
+   "street": "base",
+   "parts": null,
+   "skipped": null,
+   "err": null,
+   "calls": 536,
+   "tris": 1119081,
+   "geometries": 844,
+   "textures": 114,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 1.917
+  },
+  "pilot": {
+   "street": "pilot",
+   "parts": [
+    "facade",
+    "trees",
+    "road",
+    "light"
+   ],
+   "skipped": null,
+   "err": null,
+   "calls": 543,
+   "tris": 1148613,
+   "geometries": 844,
+   "textures": 114,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 1.917
+  }
+ },
+ {
+  "image": "r1_fog",
+  "q": "high",
+  "region": "nishi_shinjuku",
+  "stage": "r1",
+  "seed": 7,
+  "env": "day:fog",
+  "when": "stop",
+  "extra": {},
+  "look": "new",
+  "phys": "classic",
+  "clock": "fixed",
+  "tick": 0,
+  "steps": 663,
+  "time": 24.13333333333369,
+  "hour": 13.6,
+  "sun": [
+   -0.5287843785798672,
+   0.5786245911858937,
+   0.6209514179425482
+  ],
+  "player": {
+   "x": -577.644827224278,
+   "z": -228.50472574478025,
+   "h": 1.3799334488184112,
+   "v": 0.03295078178206515,
+   "swA": 0.009980562689317829
+  },
+  "seat": {
+   "f": 0,
+   "h": 0,
+   "fov": 0
+  },
+  "cam": [
+   -577.7220790450838,
+   1.2199790795631515,
+   -228.11295642284392
+  ],
+  "quat": [
+   -0.011514825992769689,
+   -0.6364405758608499,
+   -0.009502957034571933,
+   0.7711812342036501
+  ],
+  "fov": 58,
+  "size": [
+   1600,
+   900
+  ],
+  "pixelRatio": 1,
+  "base": {
+   "street": "base",
+   "parts": null,
+   "skipped": null,
+   "err": null,
+   "calls": 650,
+   "tris": 1402977,
+   "geometries": 846,
+   "textures": 114,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  },
+  "pilot": {
+   "street": "pilot",
+   "parts": [
+    "facade",
+    "trees",
+    "road",
+    "light"
+   ],
+   "skipped": null,
+   "err": null,
+   "calls": 631,
+   "tris": 1424406,
+   "geometries": 846,
+   "textures": 114,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  }
+ },
+ {
+  "image": "r1_snow",
+  "q": "high",
+  "region": "nishi_shinjuku",
+  "stage": "r1",
+  "seed": 7,
+  "env": "day:snow",
+  "when": "stop",
+  "extra": {},
+  "look": "new",
+  "phys": "classic",
+  "clock": "fixed",
+  "tick": 0,
+  "steps": 642,
+  "time": 23.433333333333657,
+  "hour": 13.6,
+  "sun": [
+   -0.5287843785798672,
+   0.5786245911858937,
+   0.6209514179425482
+  ],
+  "player": {
+   "x": -577.6458315348076,
+   "z": -228.50457837527853,
+   "h": 1.380026850961182,
+   "v": 0.032061949276687436,
+   "swA": 0.009311696502160684
+  },
+  "seat": {
+   "f": 0,
+   "h": 0,
+   "fov": 0
+  },
+  "cam": [
+   -577.7230895919677,
+   1.2199828846903098,
+   -228.1128221326141
+  ],
+  "quat": [
+   -0.011524153256743108,
+   -0.636476469689209,
+   -0.009511559469338265,
+   0.7711513649473349
+  ],
+  "fov": 58,
+  "size": [
+   1600,
+   900
+  ],
+  "pixelRatio": 1,
+  "base": {
+   "street": "base",
+   "parts": null,
+   "skipped": null,
+   "err": null,
+   "calls": 642,
+   "tris": 1371190,
+   "geometries": 848,
+   "textures": 114,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  },
+  "pilot": {
+   "street": "pilot",
+   "parts": [
+    "facade",
+    "trees",
+    "road",
+    "light"
+   ],
+   "skipped": null,
+   "err": null,
+   "calls": 641,
+   "tris": 1398001,
+   "geometries": 848,
+   "textures": 114,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  }
+ },
+ {
+  "image": "dark_day",
+  "q": "high",
+  "region": "nishi_shinjuku",
+  "stage": "r1",
+  "seed": 7,
+  "env": "day:clear",
+  "when": "stop",
+  "extra": {
+   "ped": 6.5
+  },
+  "testOnly": {
+   "ped": [
+    "suit",
+    6.5
+   ]
+  },
+  "look": "new",
+  "phys": "classic",
+  "clock": "fixed",
+  "tick": 0,
+  "steps": 647,
+  "time": 23.600000000000332,
+  "hour": 13.6,
+  "sun": [
+   -0.5287843785798672,
+   0.5786245911858937,
+   0.6209514179425482
+  ],
+  "player": {
+   "x": -577.644827224278,
+   "z": -228.50472574478025,
+   "h": 1.3799334488184112,
+   "v": 0.03295078178206515,
+   "swA": 0.009980562689317829
+  },
+  "seat": {
+   "f": 0,
+   "h": 0,
+   "fov": 0
+  },
+  "cam": [
+   -577.7220790450838,
+   1.2199790795631515,
+   -228.11295642284392
+  ],
+  "quat": [
+   -0.011514825992769689,
+   -0.6364405758608499,
+   -0.009502957034571933,
+   0.7711812342036501
+  ],
+  "fov": 58,
+  "size": [
+   1600,
+   900
+  ],
+  "pixelRatio": 1,
+  "base": {
+   "street": "base",
+   "parts": null,
+   "skipped": null,
+   "err": null,
+   "calls": 644,
+   "tris": 1382493,
+   "geometries": 850,
+   "textures": 114,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  },
+  "pilot": {
+   "street": "pilot",
+   "parts": [
+    "facade",
+    "trees",
+    "road",
+    "light"
+   ],
+   "skipped": null,
+   "err": null,
+   "calls": 625,
+   "tris": 1398026,
+   "geometries": 850,
+   "textures": 114,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  }
+ },
+ {
+  "image": "dark_rain",
+  "q": "high",
+  "region": "nishi_shinjuku",
+  "stage": "r1",
+  "seed": 7,
+  "env": "night:rain2",
+  "when": "stop",
+  "extra": {
+   "ped": 6.5
+  },
+  "testOnly": {
+   "ped": [
+    "suit",
+    6.5
+   ]
+  },
+  "look": "new",
+  "phys": "classic",
+  "clock": "fixed",
+  "tick": 0,
+  "steps": 663,
+  "time": 24.13333333333369,
+  "hour": 19.5,
+  "sun": [
+   -0.8457699319076077,
+   -0.508917213068822,
+   -0.1602388608398843
+  ],
+  "player": {
+   "x": -577.644827224278,
+   "z": -228.50472574478025,
+   "h": 1.3799334488184112,
+   "v": 0.03295078178206515,
+   "swA": 0.009980562689317829
+  },
+  "seat": {
+   "f": 0,
+   "h": 0,
+   "fov": 0
+  },
+  "cam": [
+   -577.7220790450838,
+   1.2199790795631515,
+   -228.11295642284392
+  ],
+  "quat": [
+   -0.011514825992769689,
+   -0.6364405758608499,
+   -0.009502957034571933,
+   0.7711812342036501
+  ],
+  "fov": 58,
+  "size": [
+   1600,
+   900
+  ],
+  "pixelRatio": 1,
+  "base": {
+   "street": "base",
+   "parts": null,
+   "skipped": null,
+   "err": null,
+   "calls": 538,
+   "tris": 1122991,
+   "geometries": 852,
+   "textures": 114,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 1.917
+  },
+  "pilot": {
+   "street": "pilot",
+   "parts": [
+    "facade",
+    "trees",
+    "road",
+    "light"
+   ],
+   "skipped": null,
+   "err": null,
+   "calls": 545,
+   "tris": 1152523,
+   "geometries": 852,
+   "textures": 114,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 1.917
+  }
+ },
+ {
+  "image": "leftturn_1",
+  "q": "high",
+  "region": "nishi_shinjuku",
+  "stage": "r1",
+  "seed": 7,
+  "env": "day:clear",
+  "when": "pose",
+  "extra": {
+   "conn": 0.15,
+   "moto": 1
+  },
+  "testOnly": {
+   "pose": {
+    "x": -566.419510153354,
+    "z": -237.35617276867347,
+    "h": 1.2972500051983276
+   },
+   "moto": "left 1.9m, behind 5m"
+  },
+  "look": "new",
+  "phys": "classic",
+  "clock": "fixed",
+  "tick": 0,
+  "steps": 647,
+  "time": 23.600000000000332,
+  "hour": 13.6,
+  "sun": [
+   -0.5287843785798672,
+   0.5786245911858937,
+   0.6209514179425482
+  ],
+  "player": {
+   "x": -566.419510153354,
+   "z": -237.35617276867347,
+   "h": 1.2972500051983276,
+   "v": 0.03295078178206515,
+   "swA": 0.009980562689317829
+  },
+  "seat": {
+   "f": 0,
+   "h": 0,
+   "fov": 0
+  },
+  "cam": [
+   -566.4641421164902,
+   1.2199790795631518,
+   -236.9593616885675
+  ],
+  "quat": [
+   -0.011897743885648134,
+   -0.6040238918985518,
+   -0.009018930118157424,
+   0.7968263553658863
+  ],
+  "fov": 58,
+  "size": [
+   1600,
+   900
+  ],
+  "pixelRatio": 1,
+  "base": {
+   "street": "base",
+   "parts": null,
+   "skipped": null,
+   "err": null,
+   "calls": 648,
+   "tris": 1362821,
+   "geometries": 855,
+   "textures": 115,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  },
+  "pilot": {
+   "street": "pilot",
+   "parts": [
+    "facade",
+    "trees",
+    "road",
+    "light"
+   ],
+   "skipped": null,
+   "err": null,
+   "calls": 625,
+   "tris": 1379699,
+   "geometries": 855,
+   "textures": 115,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  }
+ },
+ {
+  "image": "leftturn_2",
+  "q": "high",
+  "region": "nishi_shinjuku",
+  "stage": "r1",
+  "seed": 7,
+  "env": "day:clear",
+  "when": "pose",
+  "extra": {
+   "conn": 0.5,
+   "moto": 1
+  },
+  "testOnly": {
+   "pose": {
+    "x": -560.4791563170293,
+    "z": -240.50287694416585,
+    "h": 0.82798129348098
+   },
+   "moto": "left 1.9m, behind 5m"
+  },
+  "look": "new",
+  "phys": "classic",
+  "clock": "fixed",
+  "tick": 0,
+  "steps": 647,
+  "time": 23.600000000000332,
+  "hour": 13.6,
+  "sun": [
+   -0.5287843785798672,
+   0.5786245911858937,
+   0.6209514179425482
+  ],
+  "player": {
+   "x": -560.4791563170293,
+   "z": -240.50287694416585,
+   "h": 0.82798129348098,
+   "v": 0.03295078178206515,
+   "swA": 0.009980562689317829
+  },
+  "seat": {
+   "f": 0,
+   "h": 0,
+   "fov": 0
+  },
+  "cam": [
+   -560.3395120012248,
+   1.2199790795631515,
+   -240.1287773444712
+  ],
+  "quat": [
+   -0.013668526126579497,
+   -0.4022212149842087,
+   -0.006005730894045982,
+   0.9154207758220163
+  ],
+  "fov": 58,
+  "size": [
+   1600,
+   900
+  ],
+  "pixelRatio": 1,
+  "base": {
+   "street": "base",
+   "parts": null,
+   "skipped": null,
+   "err": null,
+   "calls": 554,
+   "tris": 1096353,
+   "geometries": 863,
+   "textures": 115,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  },
+  "pilot": {
+   "street": "pilot",
+   "parts": [
+    "facade",
+    "trees",
+    "road",
+    "light"
+   ],
+   "skipped": null,
+   "err": null,
+   "calls": 578,
+   "tris": 1196024,
+   "geometries": 863,
+   "textures": 115,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  }
+ },
+ {
+  "image": "leftturn_3",
+  "q": "high",
+  "region": "nishi_shinjuku",
+  "stage": "r1",
+  "seed": 7,
+  "env": "day:clear",
+  "when": "pose",
+  "extra": {
+   "conn": 0.9,
+   "moto": 1
+  },
+  "testOnly": {
+   "pose": {
+    "x": -555.8289492133225,
+    "z": -246.65266508321486,
+    "h": 0.5057288504310885
+   },
+   "moto": "left 1.9m, behind 5m"
+  },
+  "look": "new",
+  "phys": "classic",
+  "clock": "fixed",
+  "tick": 0,
+  "steps": 647,
+  "time": 23.600000000000332,
+  "hour": 13.6,
+  "sun": [
+   -0.5287843785798672,
+   0.5786245911858937,
+   0.6209514179425482
+  ],
+  "player": {
+   "x": -555.8289492133225,
+   "z": -246.65266508321486,
+   "h": 0.5057288504310885,
+   "v": 0.03295078178206515,
+   "swA": 0.009980562689317829
+  },
+  "seat": {
+   "f": 0,
+   "h": 0,
+   "fov": 0
+  },
+  "cam": [
+   -555.5780143759619,
+   1.2199790795631518,
+   -246.34204835342234
+  ],
+  "quat": [
+   -0.014454979906519559,
+   -0.2501504340575247,
+   -0.003735099188348341,
+   0.9680918669892787
+  ],
+  "fov": 58,
+  "size": [
+   1600,
+   900
+  ],
+  "pixelRatio": 1,
+  "base": {
+   "street": "base",
+   "parts": null,
+   "skipped": null,
+   "err": null,
+   "calls": 571,
+   "tris": 1155357,
+   "geometries": 870,
+   "textures": 116,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  },
+  "pilot": {
+   "street": "pilot",
+   "parts": [
+    "facade",
+    "trees",
+    "road",
+    "light"
+   ],
+   "skipped": null,
+   "err": null,
+   "calls": 528,
+   "tris": 1167405,
+   "geometries": 870,
+   "textures": 116,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  }
+ },
+ {
+  "image": "h4_day",
+  "q": "high",
+  "region": "nishi_shinjuku",
+  "stage": "h4",
+  "seed": 2,
+  "env": "day:clear",
+  "when": "cross",
+  "extra": {},
+  "look": "new",
+  "phys": "classic",
+  "clock": "fixed",
+  "tick": 0,
+  "steps": 290,
+  "time": 9.699999999999976,
+  "hour": 13.6,
+  "sun": [
+   -0.5287843785798672,
+   0.5786245911858937,
+   0.6209514179425482
+  ],
+  "player": {
+   "x": -323.1508548804935,
+   "z": -237.65636046569583,
+   "h": -2.4256962754235927,
+   "v": 0.8870715786236869,
+   "swA": -1.2774081296091253
+  },
+  "seat": {
+   "f": 0,
+   "h": 0,
+   "fov": 0
+  },
+  "cam": [
+   -323.3345722848288,
+   1.2204574599106035,
+   -238.00925064973194
+  ],
+  "quat": [
+   -0.005957184362790639,
+   0.9364854596895389,
+   0.01567364371614452,
+   0.350305342004943
+  ],
+  "fov": 58,
+  "size": [
+   1600,
+   900
+  ],
+  "pixelRatio": 1,
+  "base": {
+   "street": "base",
+   "parts": null,
+   "skipped": null,
+   "err": null,
+   "calls": 902,
+   "tris": 1919158,
+   "geometries": 872,
+   "textures": 118,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  },
+  "pilot": {
+   "street": "pilot",
+   "parts": [
+    "facade",
+    "trees",
+    "road",
+    "light"
+   ],
+   "skipped": null,
+   "err": null,
+   "calls": 917,
+   "tris": 2005984,
+   "geometries": 872,
+   "textures": 118,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  }
+ },
+ {
+  "image": "h4_night",
+  "q": "high",
+  "region": "nishi_shinjuku",
+  "stage": "h4",
+  "seed": 2,
+  "env": "night:rain2",
+  "when": "cross",
+  "extra": {},
+  "look": "new",
+  "phys": "classic",
+  "clock": "fixed",
+  "tick": 0,
+  "steps": 290,
+  "time": 9.699999999999976,
+  "hour": 19.5,
+  "sun": [
+   -0.8457699319076077,
+   -0.508917213068822,
+   -0.1602388608398843
+  ],
+  "player": {
+   "x": -323.1508548804935,
+   "z": -237.65636046569583,
+   "h": -2.4256962754235927,
+   "v": 0.8870715786236869,
+   "swA": -1.2774081296091253
+  },
+  "seat": {
+   "f": 0,
+   "h": 0,
+   "fov": 0
+  },
+  "cam": [
+   -323.3345722848288,
+   1.2204574599106035,
+   -238.00925064973194
+  ],
+  "quat": [
+   -0.005957184362790639,
+   0.9364854596895389,
+   0.01567364371614452,
+   0.350305342004943
+  ],
+  "fov": 58,
+  "size": [
+   1600,
+   900
+  ],
+  "pixelRatio": 1,
+  "base": {
+   "street": "base",
+   "parts": null,
+   "skipped": null,
+   "err": null,
+   "calls": 786,
+   "tris": 1546527,
+   "geometries": 872,
+   "textures": 118,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 1.917
+  },
+  "pilot": {
+   "street": "pilot",
+   "parts": [
+    "facade",
+    "trees",
+    "road",
+    "light"
+   ],
+   "skipped": null,
+   "err": null,
+   "calls": 789,
+   "tris": 1588433,
+   "geometries": 872,
+   "textures": 118,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 1.917
+  }
+ },
+ {
+  "image": "y1_day",
+  "q": "high",
+  "region": "yokohama_mm",
+  "stage": "y1",
+  "seed": 3,
+  "env": "day:clear",
+  "when": 15,
+  "extra": {},
+  "look": "new",
+  "phys": "classic",
+  "clock": "fixed",
+  "tick": 0,
+  "steps": 450,
+  "time": 15.03333333333329,
+  "hour": 13.6,
+  "sun": [
+   -0.5287843785798672,
+   0.5786245911858937,
+   0.6209514179425482
+  ],
+  "player": {
+   "x": -445.1781385032931,
+   "z": -311.74178810517304,
+   "h": 2.924021047454825,
+   "v": 9.824692223657397,
+   "swA": -0.01825255303083688
+  },
+  "seat": {
+   "f": 0,
+   "h": 0,
+   "fov": 0
+  },
+  "cam": [
+   -445.5709645412384,
+   1.2205529104098292,
+   -311.80292961015414
+  ],
+  "quat": [
+   -0.0017238419034047785,
+   -0.9939409363876829,
+   -0.01716894468202,
+   0.1085526171051343
+  ],
+  "fov": 58,
+  "size": [
+   1600,
+   900
+  ],
+  "pixelRatio": 1,
+  "base": {
+   "street": "base",
+   "parts": null,
+   "skipped": null,
+   "err": null,
+   "calls": 540,
+   "tris": 2812903,
+   "geometries": 497,
+   "textures": 45,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  },
+  "pilot": {
+   "street": "base",
+   "parts": null,
+   "skipped": "region",
+   "err": null,
+   "calls": 498,
+   "tris": 2806552,
+   "geometries": 502,
+   "textures": 50,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 0.92
+  }
+ },
+ {
+  "image": "phone_day",
+  "q": "low",
+  "region": "nishi_shinjuku",
+  "stage": "r1",
+  "seed": 7,
+  "env": "day:clear",
+  "when": "stop",
+  "extra": {},
+  "look": "new",
+  "phys": "classic",
+  "clock": "fixed",
+  "tick": 0,
+  "steps": 647,
+  "time": 23.600000000000332,
+  "hour": 13.6,
+  "sun": [
+   -0.5287843785798672,
+   0.5786245911858937,
+   0.6209514179425482
+  ],
+  "player": {
+   "x": -577.644827224278,
+   "z": -228.50472574478025,
+   "h": 1.3799334488184112,
+   "v": 0.03295078178206515,
+   "swA": 0.009980562689317829
+  },
+  "seat": {
+   "f": 0,
+   "h": 0,
+   "fov": 0
+  },
+  "cam": [
+   -577.7220790450838,
+   1.2199790795631515,
+   -228.11295642284392
+  ],
+  "quat": [
+   -0.011514825992769689,
+   -0.6364405758608499,
+   -0.009502957034571933,
+   0.7711812342036501
+  ],
+  "fov": 58,
+  "size": [
+   844,
+   390
+  ],
+  "pixelRatio": 1,
+  "base": {
+   "street": "base",
+   "parts": null,
+   "skipped": null,
+   "err": null,
+   "calls": 452,
+   "tris": 958545,
+   "geometries": 440,
+   "textures": 71,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 1.112265625
+  },
+  "pilot": {
+   "street": "base",
+   "parts": null,
+   "skipped": "quality",
+   "err": null,
+   "calls": 402,
+   "tris": 871116,
+   "geometries": 440,
+   "textures": 71,
+   "cabin": "real",
+   "finish": "15b",
+   "exposure": 1.112265625
+  }
+ }
+]
