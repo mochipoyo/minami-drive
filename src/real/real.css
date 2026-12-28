@@ -49,3 +49,27 @@ body.mirCabin #mirRear,body.mirCabin #mirR{visibility:hidden}
 body.cabReal:not(.touch) #mirR{top:34%}
 body.cabNoSpd #speedWrap,body.cabNoSpd #gearBox{display:none}
 body.photo #hud,body.photo .mirror,body.photo #realStats{visibility:hidden}
+/* 案内や速度の枠の後ろをぼかす処理は、画質に関係なく毎コマかかるので REAL では使わない。読みやすさのため、地の色を少し濃くする（?blur=1 で比べられる） */
+body.real:not(.hudBlur){--hud-bg:rgba(13,17,21,.82)}
+body.real:not(.hudBlur) .panel{backdrop-filter:none;-webkit-backdrop-filter:none}
+/* 運転席優先（Phase 15B の試験）：車内の鏡で読めるときは同じ枠を隠す。速度の帯は計器に重ねず、小さくする */
+body.noAuxrear #mirRear,body.noAuxL #mirL,body.noAuxR #mirR{visibility:hidden}
+body.seat15 #lamps{position:absolute;left:0;bottom:calc(100% + 6px);display:flex;gap:6px;width:auto}
+body.seat15 #lamps .lamp{display:none}
+body.seat15 #lamps .lamp.warn.on{display:block;background:rgba(13,17,21,.88);padding:4px 10px;border-radius:8px;font-size:13px}
+@media (min-width:900px) and (min-height:560px){
+  body.seat15:not(.touch) #cluster{left:12px;right:auto;bottom:12px;transform:none;padding:6px 16px 9px;gap:16px}
+  body.seat15:not(.touch) #speedVal{font-size:42px}
+  body.seat15:not(.touch) #limitSign{width:48px;height:48px;font-size:21px;border-width:5px}
+  body.seat15:not(.touch) #gearBox{font-size:17px}
+}
+@media (orientation:landscape) and (min-width:760px) and (max-height:520px){
+  body.seat15.touch #ctrlBar{left:140px;right:160px;max-width:none;margin:0;grid-template-columns:repeat(4,53px) 1fr repeat(2,53px);gap:4px;pointer-events:none}
+  body.seat15.touch .cbtn{pointer-events:auto;font-size:10.5px;letter-spacing:-.02em;padding:0 1px}body.seat15.touch .cbtn small{font-size:8px;letter-spacing:-.04em}
+  body.seat15.touch #cb_bl{grid-area:1/1}body.seat15.touch #cb_lkL{grid-area:1/2}body.seat15.touch #cb_hz{grid-area:1/3}body.seat15.touch #cb_lt{grid-area:1/4}
+  body.seat15.touch #cb_belt{grid-area:2/1}body.seat15.touch #cb_gear{grid-area:2/2}body.seat15.touch #cb_pb{grid-area:2/3}body.seat15.touch #cb_wp{grid-area:2/4}
+  body.seat15.touch #cb_lkR{grid-area:1/6}body.seat15.touch #cb_br{grid-area:1/7}body.seat15.touch #cb_hn{grid-area:2/6/3/8}
+  body.seat15.touch #cluster{left:auto;right:160px;bottom:calc(112px + env(safe-area-inset-bottom,0px));transform:none;padding:2px 9px 6px;gap:7px}body.seat15.touch #speedWrap{min-width:42px;width:42px}
+  body.seat15.touch #speedVal{font-size:30px}body.seat15.touch #limitSign{width:36px;height:36px;font-size:16px;border-width:4px}body.seat15.touch #gearBox{font-size:12px;letter-spacing:0}
+}
+body.seatLR #mirL{left:calc(24px + 15vw)}/* 右を見ている間は、車内の右ミラーに重ねない */

@@ -406,8 +406,32 @@ body.mirCabin #mirRear,body.mirCabin #mirR{visibility:hidden}
 body.cabReal:not(.touch) #mirR{top:34%}
 body.cabNoSpd #speedWrap,body.cabNoSpd #gearBox{display:none}
 body.photo #hud,body.photo .mirror,body.photo #realStats{visibility:hidden}
+/* 案内や速度の枠の後ろをぼかす処理は、画質に関係なく毎コマかかるので REAL では使わない。読みやすさのため、地の色を少し濃くする（?blur=1 で比べられる） */
+body.real:not(.hudBlur){--hud-bg:rgba(13,17,21,.82)}
+body.real:not(.hudBlur) .panel{backdrop-filter:none;-webkit-backdrop-filter:none}
+/* 運転席優先（Phase 15B の試験）：車内の鏡で読めるときは同じ枠を隠す。速度の帯は計器に重ねず、小さくする */
+body.noAuxrear #mirRear,body.noAuxL #mirL,body.noAuxR #mirR{visibility:hidden}
+body.seat15 #lamps{position:absolute;left:0;bottom:calc(100% + 6px);display:flex;gap:6px;width:auto}
+body.seat15 #lamps .lamp{display:none}
+body.seat15 #lamps .lamp.warn.on{display:block;background:rgba(13,17,21,.88);padding:4px 10px;border-radius:8px;font-size:13px}
+@media (min-width:900px) and (min-height:560px){
+  body.seat15:not(.touch) #cluster{left:12px;right:auto;bottom:12px;transform:none;padding:6px 16px 9px;gap:16px}
+  body.seat15:not(.touch) #speedVal{font-size:42px}
+  body.seat15:not(.touch) #limitSign{width:48px;height:48px;font-size:21px;border-width:5px}
+  body.seat15:not(.touch) #gearBox{font-size:17px}
+}
+@media (orientation:landscape) and (min-width:760px) and (max-height:520px){
+  body.seat15.touch #ctrlBar{left:140px;right:160px;max-width:none;margin:0;grid-template-columns:repeat(4,53px) 1fr repeat(2,53px);gap:4px;pointer-events:none}
+  body.seat15.touch .cbtn{pointer-events:auto;font-size:10.5px;letter-spacing:-.02em;padding:0 1px}body.seat15.touch .cbtn small{font-size:8px;letter-spacing:-.04em}
+  body.seat15.touch #cb_bl{grid-area:1/1}body.seat15.touch #cb_lkL{grid-area:1/2}body.seat15.touch #cb_hz{grid-area:1/3}body.seat15.touch #cb_lt{grid-area:1/4}
+  body.seat15.touch #cb_belt{grid-area:2/1}body.seat15.touch #cb_gear{grid-area:2/2}body.seat15.touch #cb_pb{grid-area:2/3}body.seat15.touch #cb_wp{grid-area:2/4}
+  body.seat15.touch #cb_lkR{grid-area:1/6}body.seat15.touch #cb_br{grid-area:1/7}body.seat15.touch #cb_hn{grid-area:2/6/3/8}
+  body.seat15.touch #cluster{left:auto;right:160px;bottom:calc(112px + env(safe-area-inset-bottom,0px));transform:none;padding:2px 9px 6px;gap:7px}body.seat15.touch #speedWrap{min-width:42px;width:42px}
+  body.seat15.touch #speedVal{font-size:30px}body.seat15.touch #limitSign{width:36px;height:36px;font-size:16px;border-width:4px}body.seat15.touch #gearBox{font-size:12px;letter-spacing:0}
+}
+body.seatLR #mirL{left:calc(24px + 15vw)}/* 右を見ている間は、車内の右ミラーに重ねない */
 </style>
-<script type="importmap">{"imports":{"three":"./assets/lib/three-r187/three.min.js","ktx2":"./assets/lib/three-r187/ktx2.min.js","#actors":"./real/actors.js?v=97366a01","#bikes":"./real/bikes.js?v=c515239a","#cabin":"./real/cabin.js?v=1dae5830","#city":"./real/city.js?v=7725b52d","#cockpit_live":"./real/cockpit_live.js?v=9a33272b","#details":"./real/details.js?v=fe7fc7df","#facade":"./real/facade.js?v=2a7f1233","#fleet":"./real/fleet.js?v=835112d8","#lod":"./real/lod.js?v=fc887ea4","#main":"./real/main.js?v=cae45141","#night":"./real/night.js?v=3d8b0a8d","#people":"./real/people.js?v=2ef13026","#perfstats":"./real/perfstats.js?v=87156617","#plateau":"./real/plateau.js?v=6317c832","#shared":"./real/shared.js?v=bb0fd857","#sky":"./real/sky.js?v=bac900e6","#stream":"./real/stream.js?v=4a89e871","#textures":"./real/textures.js?v=92ee0810","#weather":"./real/weather.js?v=cfc4fa4f"}}</script>
+<script type="importmap">{"imports":{"three":"./assets/lib/three-r187/three.min.js","ktx2":"./assets/lib/three-r187/ktx2.min.js","#actors":"./real/actors.js?v=97366a01","#bikes":"./real/bikes.js?v=c515239a","#cabin":"./real/cabin.js?v=155029a3","#cabin15b":"./real/cabin15b.js?v=707ac8b0","#city":"./real/city.js?v=7725b52d","#cockpit_live":"./real/cockpit_live.js?v=86bd96f7","#details":"./real/details.js?v=fe7fc7df","#facade":"./real/facade.js?v=2a7f1233","#fleet":"./real/fleet.js?v=835112d8","#lod":"./real/lod.js?v=fc887ea4","#main":"./real/main.js?v=544d0ddc","#night":"./real/night.js?v=3d8b0a8d","#people":"./real/people.js?v=2ef13026","#perfstats":"./real/perfstats.js?v=395a9de2","#plateau":"./real/plateau.js?v=6317c832","#shared":"./real/shared.js?v=bb0fd857","#sky":"./real/sky.js?v=bac900e6","#stream":"./real/stream.js?v=4a89e871","#textures":"./real/textures.js?v=92ee0810","#weather":"./real/weather.js?v=cfc4fa4f"}}</script>
 </head>
 <body class="real">
 <canvas id="gl" aria-label="運転画面"></canvas>
@@ -468,7 +492,7 @@ body.photo #hud,body.photo .mirror,body.photo #realStats{visibility:hidden}
 <script>window.THREE||document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>')</script>
 <script type="module">delete window.__THREE__;/* 古い three.js と並べて使うので、二重読み込みの警告を消す */import("#main").then(m=>{window.REALGFX=m;window.dispatchEvent(new Event("realgfx"));}).catch(e=>{window.REALGFX={error:String(e&&e.message||e)};window.dispatchEvent(new Event("realgfx"));});</script>
 <script>window.REAL_PLATEAU=true;/* 変換した PLATEAU の建物があるときだけ読む */</script>
-<script>window.REAL_REGIONS=[{"id":"yokohama_mm","name":"横浜みなとみらい","lead":"横浜市の、みなとみらい中央地区と周辺。広い道路が格子状に並ぶ、約1km四方の地域です。","courses":2}];/* tools/region/ で作った地域 */window.REAL_FLEETVER="661e1da1";window.REAL_CARVER="02cfc598";window.REAL_BUILD="25b82385c1";</script>
+<script>window.REAL_REGIONS=[{"id":"yokohama_mm","name":"横浜みなとみらい","lead":"横浜市の、みなとみらい中央地区と周辺。広い道路が格子状に並ぶ、約1km四方の地域です。","courses":2}];/* tools/region/ で作った地域 */window.REAL_FLEETVER="661e1da1";window.REAL_CARVER="02cfc598";window.REAL_BUILD="1f66748b3d";</script>
 <script>
 (function(){
 // ===== 00_boot.js : 起動の確認と、起動・実行中の問題の表示 =====
@@ -6300,7 +6324,7 @@ function realReady(){
   try{const q=realQuality();const t0=performance.now();
     REAL.gfx=window.REALGFX.create({canvas:$('gl'),quality:q,legacy:{THREE,scene:()=>scene,camera:()=>camera,MAT,skip:()=>[skyMesh,rainMesh,cockpit],player:()=>PLAYER,VEH,SIGLAMP,view:()=>viewMode,mirrors:MIR,attrToFloat,lightMats:LIGHTMATS,PEDS,vehicle:()=>CARS.view,cabin:cabState,pedVar:()=>PEDVAR,level:realLevel},
       map:{data:Object.assign({},SHINJUKU.data,{buildings:SHINJUKU.data.buildings.concat(PR.houses)}),trees:REAL.trees,shrubs:REAL.shrubs,lamps:REAL.lamps,deck:REAL.deck,zone:REAL_ZONE,road:realRoadDist,plain:REAL.mart?[REAL.mart]:[],boards:{canvas:boardCanvas(),uv:BOARD.uv},plateau:REAL.plateau,region:RG.id?{base:RG.base,data:RG.data}:null},mirrorEls:{rear:$('mirRear'),L:$('mirL'),R:$('mirR'),cam:$('rearCam')},mini:$('mini')});
-    REAL.loadMs=performance.now()-t0;REAL.lookReady=REAL.gfx.setLook(REAL.look==='new');realMir(REAL.mir);REAL.cabinReady=realCabin(CABIN.want);if(REAL.plateau){const m=$('loadMsg'),end=()=>{m.hidden=true;};m.hidden=false;m.textContent='実在の建物を読み込んでいます…（約40MB）';REAL.gfx.city.ready.then(end,end);setTimeout(end,30000);}ENV.q=q==='ultra'?'high':q;resizeView();realParams();
+    REAL.loadMs=performance.now()-t0;REAL.lookReady=REAL.gfx.setLook(REAL.look==='new');realMir(REAL.mir);REAL.cabinReady=realCabin(CABIN.want);realFps(REAL.fps60);if(REAL.plateau){const m=$('loadMsg'),end=()=>{m.hidden=true;};m.hidden=false;m.textContent='実在の建物を読み込んでいます…（約40MB）';REAL.gfx.city.ready.then(end,end);setTimeout(end,30000);}ENV.q=q==='ultra'?'high':q;resizeView();realParams();
     window.__real={REAL,gfx:REAL.gfx,cams:REAL_CAMS,fixedCam:realFixedCam,compare:realCompare,stats:()=>REAL.gfx.stats()};}
   catch(e){console.error(e);$('ov').hidden=true;const m=$('loadMsg');m.hidden=false;m.className='bootErr';m.innerHTML='<b>描画の準備に失敗しました</b><p></p><p><a href="index.html">もとのゲームへもどる</a></p>';m.querySelector('p').textContent=String(e&&e.message||e);}}
 function resizeView(){let w=window.innerWidth,h=window.innerHeight;const cv=$('gl');
@@ -6314,8 +6338,9 @@ function renderAll(showMirrors){if(!REAL.gfx)return;const list=[];const camOn=MI
   if(REAL.compare){realPlaceCompare();REAL.gfx.render({mirrors:[],update:['rear','L','R'],cockpit:true});return;}
   if(REAL.rp){replayFrame();const ck=RP.view==='cockpit';mirPhase++;REAL.gfx.render({mirrors:[],update:ck?[['rear','L','R'][mirPhase%3]]:[],cockpit:ck,player:!ck});return;}// 違反の直前の再生
   // ミラーの場所（REAL.mir）：both 両方・cabin 車内だけ・frame 画面の枠だけ。車内だけのときも、左のドアミラーは前を向くと視界に入らないので枠を残す
-  const live=[];mirPhase++;if(showMirrors){for(const k of['rear','L','R']){const el=MIR[k].el&&!MIR[k].el.hidden,cab=REAL.mir==='cabin'&&k!=='L';if(el&&!cab)list.push(k);if(el||cab||cabSees(k))live.push(k);}}if(camOn){list.push('cam');live.push('cam');}
+  seatTick();const live=[];mirPhase++;if(showMirrors){for(const k of['rear','L','R']){const el=MIR[k].el&&!MIR[k].el.hidden,cab=(MIR_URL||REAL.mir)==='cabin'&&k!=='L'||seatHides(k);if(el&&!cab)list.push(k);if(el||cab||cabSees(k))live.push(k);}}if(camOn){list.push('cam');live.push('cam');}
   const upd=live.filter(k=>k==='cam'||(k==='rear')===(mirPhase%2===0)&&(k==='rear'||(k==='L')===(mirPhase%4===1)));
+  if(CABIN.on&&SEAT.prime>0&&showMirrors){SEAT.prime--;for(const k of['rear','L','R'])if(!upd.includes(k)&&REAL.mir!=='frame')upd.push(k);}/* 始めの2コマは3枚とも描き、黒い鏡を見せない */
   if(REAL.free){const c=REAL.free;camera.position.set(c.x,c.y,c.z);camera.lookAt(c.tx,c.ty,c.tz);const f0=camera.fov;camera.fov=c.fov||50;camera.updateProjectionMatrix();REAL.gfx.render({mirrors:[],update:[],cockpit:false,player:!!c.player});camera.fov=f0;camera.updateProjectionMatrix();return;}// 確認用の自由な視点
   if(!STAGE.running&&!STAGE.over)realMenuCam();
   else if(viewMode==='cockpit'&&Math.abs(PLAYER.lookYaw)<1.2)camera.rotation.x+=0.045;// 前方の見える範囲を少し広げる（見た目だけ）
@@ -6681,8 +6706,8 @@ tryLaneChange=((f)=>function(v,side,mand){if(RG.id&&v.decideOnly&&!mand&&!(v.obG
 // 新しい見た目（Phase 11B：車・人・夜の窓明かり・接地の影）は試験設定。初めは切ってある。設定の画面か ?look=new で使う。?look=old なら必ず今までの見た目
 {const u=new URLSearchParams(location.search).get('look');REAL.look=u==='new'||u==='old'?u:store('look')==='new'?'new':'old';}
 // ミラーの場所。左右を見る操作・ミラーの確認の判定（採点）は変えない
-{const m=store('mir');REAL.mir=['both','cabin','frame'].includes(m)?m:'both';}
-function realMir(m){REAL.mir=m;document.body.classList.toggle('mirCabin',m==='cabin');if(REAL.gfx)REAL.gfx.cabinMirrors(m!=='frame');}
+{const m=store('mir');REAL.mir=['both','cabin','frame','seat'].includes(m)?m:'both';}
+function realMir(m){REAL.mir=m;const u=MIR_URL||m;document.body.classList.toggle('mirCabin',u==='cabin');if(REAL.gfx)REAL.gfx.cabinMirrors(u!=='frame');}
 function realLook(on){REAL.look=on?'new':'old';if(REAL.gfx)REAL.lookReady=REAL.gfx.setLook(on);return REAL.lookReady;}
 // もとのゲームの assets/cars/ は、窓を抜いた車体とガラスを別々に丸めていて、窓と屋根・柱の間に穴がある。REAL では、作り直した11車種を読む。
 // 寸法・当たり判定・灯火の種類は同じ。?near=old を付けると、直す前の車と歩行者にもどる（比較・切り戻し用）
@@ -6719,10 +6744,13 @@ function showAbout(){if(RG.data)return regionAbout();ov(`<div class="card"><head
 function regionAbout(){const D=RG.data;ov(`<div class="card"><header><h2>出典・注意</h2></header><div class="body"><ul class="vlist"><li class="good"><b>実在のデータをもとにした部分</b>道路の位置・形・全体の幅（${D.roadSource==='osm'?'OpenStreetMap':'PLATEAU の道路の面'}）、建物の位置・形・高さ・一部の外観（PLATEAU）、太陽の位置</li><li class="info"><b>推定・仮の部分</b>車線数・信号・一時停止・制限速度・標識・道路の名前、建物の1〜2階と、外観画像のない外壁、歩道の舗装・街路樹・街路灯</li>${D.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul><p class="small">${D.credits.map(esc).join('／')}</p><p class="small">実際の運転では、現地の標識・標示と最新の公式情報に従ってください。</p><p class="small"><a href="https://www.mlit.go.jp/plateau/site-policy/" target="_blank" rel="noopener">PLATEAU サイトポリシー</a></p><div class="btnRow"><button class="go" id="bOk">もどる</button></div></div></div>`);$('bOk').onclick=()=>showMenu();}
 function showSettings(back){const row=(id,l,v)=>`<label class="opt" for="${id}"><span>${l}</span><input type="checkbox" id="${id}" ${v?'checked':''}></label>`;
   ov(`<div class="card"><header><h2>設定</h2></header><div class="body"><label class="opt" for="sQual"><span>画質（変えるとページを読み込み直します）<br><small style="font-weight:400;color:#4d5d55">重いときは「中」か「低」に。画面の細かさは動きに合わせて自動で変わります</small></span><select id="sQual">${REAL_Q.map(k=>`<option value="${k}">${REAL_QN[k]}</option>`).join('')}</select></label>
-  ${row('sStat','計測の表示（FPS・描画負荷）',!!store('stats'))}${row('sSound','効果音',SETTINGS.sound)}${row('sVoice','教官の音声案内（ブラウザの読み上げ）',SETTINGS.voice)}${row('sMir','ミラーを表示',SETTINGS.mirrors)}${row('sSide','狭い画面でもサイドミラーを表示',SETTINGS.sideOnPhone)}<label class="opt" for="sMirW"><span>ミラーの場所<br><small style="font-weight:400;color:#4d5d55">「車内だけ」でも、前を向いたときに見えない左のミラーは枠で残します</small></span><select id="sMirW"><option value="both">車内と画面の枠</option><option value="cabin">車内だけ</option><option value="frame">画面の枠だけ</option></select></label>${row('sLook','新しい見た目を試す（車・人・夜の窓明かり。試験中）',REAL.look==='new')}${cabRows()}<label class="opt" for="sPhys"><span>車の動きの計算（変えるとページを読み込み直します）<br><small style="font-weight:400;color:#4d5d55">四輪モデルは試験中です。最高記録は別に残します</small></span><select id="sPhys"><option value="classic">今までのモデル</option><option value="four">四輪モデル（試験中）</option></select></label>${row('sClk','運転の計算を1/60秒ずつ進める（試験中）',CLK.mode==='fixed')}
-  <label class="opt" for="sTouch"><span>タッチ操作パネル</span><select id="sTouch"><option value="auto">自動</option><option value="on">表示</option><option value="off">非表示</option></select></label>${row('sSway','車体の傾き（酔いやすいときは切る）',REAL.sway!==false)}<div class="btnRow"><button class="go" id="bOk">保存してもどる</button><button class="ghost" id="bPad">コントローラー</button></div></div></div>`);$('sQual').value=REAL.q;$('sPhys').value=REAL.phys;cabBind();if(FOUR.on)$('sClk').disabled=true;$('sMirW').value=REAL.mir;$('sTouch').value=SETTINGS.touch;
-  $('bPad').onclick=()=>showPad(()=>showSettings(back));$('bOk').onclick=()=>{REAL.sway=$('sSway').checked;store('sway',REAL.sway);if(!FOUR.on){const m=$('sClk').checked?'fixed':'classic';store('clock',m);realClock(m);}cabSave();store('mir',$('sMirW').value);realMir($('sMirW').value);{const n=$('sLook').checked;store('look',n?'new':'old');if(n!==(REAL.look==='new'))realLook(n);}SETTINGS.sound=$('sSound').checked;SETTINGS.voice=$('sVoice').checked;SETTINGS.mirrors=$('sMir').checked;SETTINGS.sideOnPhone=$('sSide').checked;SETTINGS.touch=$('sTouch').value;store('mdk_settings',SETTINGS);SFX.setOn(SETTINGS.sound);VOICE.on=SETTINGS.voice;applyTouch();applyMirrors();store('stats',$('sStat').checked);realStats($('sStat').checked);
+  <label class="opt" for="sFps"><span>画質「中」の速さの目標<br><small style="font-weight:400;color:#4d5d55">60にすると、画面の細かさを下げてでも速さを優先します</small></span><select id="sFps"><option value="30">30fps</option><option value="60">60fps</option></select></label>${row('sStat','計測の表示（FPS・描画負荷）',!!store('stats'))}${row('sSound','効果音',SETTINGS.sound)}${row('sVoice','教官の音声案内（ブラウザの読み上げ）',SETTINGS.voice)}${row('sMir','ミラーを表示',SETTINGS.mirrors)}${row('sSide','狭い画面でもサイドミラーを表示',SETTINGS.sideOnPhone)}<label class="opt" for="sMirW"><span>ミラーの場所<br><small style="font-weight:400;color:#4d5d55">「車内だけ」でも、前を向いたときに見えない左のミラーは枠で残します</small></span><select id="sMirW"><option value="seat">運転席優先（仕上げ15Bのとき）</option><option value="both">車内と画面の枠</option><option value="cabin">車内だけ</option><option value="frame">画面の枠だけ</option></select></label>${row('sLook','新しい見た目を試す（車・人・夜の窓明かり。試験中）',REAL.look==='new')}${cabRows()}<label class="opt" for="sPhys"><span>車の動きの計算（変えるとページを読み込み直します）<br><small style="font-weight:400;color:#4d5d55">四輪モデルは試験中です。最高記録は別に残します</small></span><select id="sPhys"><option value="classic">今までのモデル</option><option value="four">四輪モデル（試験中）</option></select></label>${row('sClk','運転の計算を1/60秒ずつ進める（試験中）',CLK.mode==='fixed')}
+  <label class="opt" for="sTouch"><span>タッチ操作パネル</span><select id="sTouch"><option value="auto">自動</option><option value="on">表示</option><option value="off">非表示</option></select></label>${row('sSway','車体の傾き（酔いやすいときは切る）',REAL.sway!==false)}<div class="btnRow"><button class="go" id="bOk">保存してもどる</button><button class="ghost" id="bPad">コントローラー</button></div></div></div>`);$('sQual').value=REAL.q;$('sFps').value=REAL.fps60?'60':'30';$('sPhys').value=REAL.phys;cabBind();if(FOUR.on)$('sClk').disabled=true;$('sMirW').value=store('mir')===null&&SEAT.on()?'seat':REAL.mir;$('sMirW').dataset.v=$('sMirW').value;$('sTouch').value=SETTINGS.touch;
+  $('bPad').onclick=()=>showPad(()=>showSettings(back));$('bOk').onclick=()=>{REAL.sway=$('sSway').checked;store('sway',REAL.sway);if(!FOUR.on){const m=$('sClk').checked?'fixed':'classic';store('clock',m);realClock(m);}{const v=$('sFps').value==='60';if(v!==REAL.fps60){store('fps60',v);realFps(v);}}cabSave();if($('sMirW').value!==$('sMirW').dataset.v){store('mir',$('sMirW').value);realMir($('sMirW').value);}{const n=$('sLook').checked;store('look',n?'new':'old');if(n!==(REAL.look==='new'))realLook(n);}SETTINGS.sound=$('sSound').checked;SETTINGS.voice=$('sVoice').checked;SETTINGS.mirrors=$('sMir').checked;SETTINGS.sideOnPhone=$('sSide').checked;SETTINGS.touch=$('sTouch').value;store('mdk_settings',SETTINGS);SFX.setOn(SETTINGS.sound);VOICE.on=SETTINGS.voice;applyTouch();applyMirrors();store('stats',$('sStat').checked);realStats($('sStat').checked);
     const q=$('sQual').value,ph=$('sPhys').value;if(q!==REAL.q||ph!==REAL.phys){const u=new URL(location.href);if(q!==REAL.q){store('quality',q);u.searchParams.delete('q');}if(ph!==REAL.phys){store('phys',ph);u.searchParams.delete('phys');}if(u.toString()===location.href)location.reload();else location.href=u.toString();return;}back();};}
+// 画質「中」の速さの目標。?fps=60 は保存しない
+REAL.fps60=(u=>u==='60'?true:u==='30'?false:store('fps60')===true)(new URLSearchParams(location.search).get('fps'));function realFps(v){REAL.fps60=!!v;REAL.gfx.fps60=!!v;}
+if(new URLSearchParams(location.search).get('blur')==='1')document.body.classList.add('hudBlur');/* 比較用：枠の後ろのぼかしをもどす */
 // ---- 計測の表示（1分計測は 92c_perf.js） ----
 let realStatT=null;
 function realStats(on){let e=$('realStats');clearInterval(realStatT);if(!on){PERF.stop('計測の表示を消した');if(e)e.remove();return;}if(!e){e=document.createElement('div');e.id='realStats';e.innerHTML='<div></div><button data-p="run">1分計測</button> <button data-p="text">結果をコピー</button> <button data-p="json">JSONをコピー</button>';document.body.appendChild(e);
@@ -6752,23 +6780,23 @@ const PERF={on:false,last:null,prep:10,run:60,cur:null,
   now(){return Object.assign({ua:navigator.userAgent,dpr:devicePixelRatio,win:innerWidth+'x'+innerHeight,build:window.REAL_BUILD||null},REAL.gfx.stats());},
   // 続けられない理由。続けられるときは ''
   broken(){const c=this.cur,g=REAL.gfx.frameInfo();if(document.hidden)return'画面が隠れた';if(!STAGE.running)return'メニューにもどった';if(STAGE.over)return'コースが終わった';if(STAGE.paused)return'一時停止した';if(g.lost)return'3D表示が中断された';
-    if(c){if(STAGE.idx!==c.idx||REAL.seed!==c.seed||STAGE.time<c.time)return'教習をやり直した';if(viewMode!==c.view)return'視点を変えた';if(g.cabin!==c.cabin)return'運転席を切り替えた';if(innerWidth+'x'+innerHeight!==c.win)return'画面の大きさが変わった';if(c.f0!==null&&g.frames===c.f0)return'描画が止まった';c.time=STAGE.time;c.f0=g.frames;}return'';},
+    if(c){if(STAGE.idx!==c.idx||REAL.seed!==c.seed||STAGE.time<c.time)return'教習をやり直した';if(viewMode!==c.view)return'視点を変えた';if(g.cabin!==c.cabin||g.finish!==c.finish)return'運転席を切り替えた';if(innerWidth+'x'+innerHeight!==c.win)return'画面の大きさが変わった';if(c.f0!==null&&g.frames===c.f0)return'描画が止まった';c.time=STAGE.time;c.f0=g.frames;}return'';},
   start(auto=false){if(this.on)return false;this.cur=null;const why=this.broken();if(why){this.last=null;this.msg='教習を走り始めてから押してください（'+why+'）';toast('info','計測できません',0,this.msg);return false;}
-    const R=REALGFX.range;this.cur={idx:STAGE.idx,seed:REAL.seed,time:STAGE.time,view:viewMode,cabin:REAL.gfx.cabin,cabN:0,win:innerWidth+'x'+innerHeight,f0:null,t0:null,tp:null,ms:[],sum:0,phase:'prep',auto:auto||AUTO.on,calls:R(),tris:R(),wmin:null,wmax:null,res:null,chg:0,heap0:null,at:new Date().toISOString()};
+    const R=REALGFX.range;this.cur={idx:STAGE.idx,seed:REAL.seed,time:STAGE.time,view:viewMode,cabin:REAL.gfx.cabin,finish:REAL.gfx.finish,cabN:0,win:innerWidth+'x'+innerHeight,f0:null,t0:null,tp:null,ms:[],sum:0,phase:'prep',auto:auto||AUTO.on,calls:R(),tris:R(),js:R(),hit:[],wmin:null,wmax:null,res:null,chg:0,heap0:null,at:new Date().toISOString()};
     this.last=null;this.on=true;requestAnimationFrame(t=>this.tick(t));return true;},
   heap(){const m=performance.memory;return m&&m.usedJSHeapSize?Math.round(m.usedJSHeapSize/1e5)/10:null;},
   tick(t){if(!this.on)return;const c=this.cur,why=this.broken();if(why){this.stop(why);return;}
-    if(c.t0===null)c.t0=t;else if(c.phase==='prep'){if(t-c.t0>=this.prep*1000){c.phase='run';c.heap0=this.heap();c.clk0=CLK.info();}}
-    else{const d=t-c.tp,g=REAL.gfx.frameInfo();c.ms.push(d);if(g.cabinDrawn)c.cabN++;c.sum+=d;c.calls.add(g.calls);c.tris.add(g.triangles);const a=g.w*g.h;if(!c.wmin||a<c.wmin[0])c.wmin=[a,g.w+'x'+g.h];if(!c.wmax||a>c.wmax[0])c.wmax=[a,g.w+'x'+g.h];if(c.res!==null&&c.res!==a)c.chg++;c.res=a;
+    if(c.t0===null)c.t0=t;else if(c.phase==='prep'){if(t-c.t0>=this.prep*1000){c.phase='run';c.heap0=this.heap();c.clk0=CLK.info();c.g0=REAL.gfx.frameInfo();REAL.gfx.timing(true);}}
+    else{const d=t-c.tp,g=REAL.gfx.frameInfo();c.ms.push(d);if(g.cabinDrawn)c.cabN++;const js=REAL.js?Math.max(REAL.js[0],REAL.js[1]):0;c.js.add(REAL.js?REAL.js[1]:0);if(d>80){c.hit.push({atSec:Math.round(c.sum/100)/10,ms:Math.round(d),jsMs:Math.round(js),shaders:g.programs-c.g0.programs,images:g.textures-c.g0.textures,shapes:g.geometries-c.g0.geometries});}c.g0=g;c.sum+=d;c.calls.add(g.calls);c.tris.add(g.triangles);const a=g.w*g.h;if(!c.wmin||a<c.wmin[0])c.wmin=[a,g.w+'x'+g.h];if(!c.wmax||a>c.wmax[0])c.wmax=[a,g.w+'x'+g.h];if(c.res!==null&&c.res!==a)c.chg++;c.res=a;
       if(c.sum>=this.run*1000){this.finish(null);return;}}
     c.tp=t;requestAnimationFrame(q=>this.tick(q));},
   stop(why){if(this.on)this.finish(why);},
-  finish(why){const c=this.cur,s=STAGES[c.idx],st=REAL.gfx.stats(),E=envParts(s.env||'day'),D=realDens();this.on=false;const ok=!why,h1=this.heap(),n=c.ms.length;
+  finish(why){const c=this.cur,s=STAGES[c.idx],st=REAL.gfx.stats(),E=envParts(s.env||'day'),D=realDens();this.on=false;const tim=REAL.gfx.timing(false);const ok=!why,h1=this.heap(),n=c.ms.length;
     this.last={schema:'minami-real-perf/1',build:window.REAL_BUILD||null,at:c.at,status:ok?'complete':'incomplete',reason:why||null,prepSec:this.prep,targetSec:this.run,recordedSec:Math.round(c.sum/100)/10,
-      conditions:{region:RG.data?RG.data.name:'西新宿',stage:s.id,stageName:s.name.replace('西新宿 REAL：',''),timeOfDay:E[0],weather:E[1],envName:envName(s.env||'day'),traffic:s.fixTraffic?'fixed':D[0],trafficName:s.fixTraffic?'教習で固定':D[1],seed:c.seed,view:c.view,quality:st.quality,auto:!!c.auto,look:REAL.gfx.actors.on?'new':'old',near:REAL.nearOld?'old':'11a',clock:CLK.mode,phys:REAL.phys,mirrors:!!SETTINGS.mirrors,mirrorPlace:REAL.mir,cockpit:c.cabin,cockpitWanted:CABIN.want,cockpitError:REAL.gfx.cabinErr,cockpitDrawnFrames:c.cabN,headMotion:CABIN.head},
-      display:{window:c.win,screen:screen.width+'x'+screen.height,dpr:devicePixelRatio,renderMin:c.wmin&&c.wmin[1],renderMax:c.wmax&&c.wmax[1],dynamicResolution:REAL.gfx.dynamicRes(),resolutionChanges:c.chg},
+      conditions:{region:RG.data?RG.data.name:'西新宿',stage:s.id,stageName:s.name.replace('西新宿 REAL：',''),timeOfDay:E[0],weather:E[1],envName:envName(s.env||'day'),traffic:s.fixTraffic?'fixed':D[0],trafficName:s.fixTraffic?'教習で固定':D[1],seed:c.seed,view:c.view,quality:st.quality,auto:!!c.auto,look:REAL.gfx.actors.on?'new':'old',near:REAL.nearOld?'old':'11a',clock:CLK.mode,phys:REAL.phys,mirrors:!!SETTINGS.mirrors,mirrorPlace:SEAT.active()?'seat':MIR_URL||REAL.mir,finish:REAL.gfx.finish,finishWanted:CABIN.fin,finishError:REAL.gfx.finishErr,cockpit:c.cabin,cockpitWanted:CABIN.want,cockpitError:REAL.gfx.cabinErr,cockpitDrawnFrames:c.cabN,headMotion:CABIN.head},
+      display:{window:c.win,screen:screen.width+'x'+screen.height,dpr:devicePixelRatio,renderMin:c.wmin&&c.wmin[1],renderMax:c.wmax&&c.wmax[1],dynamicResolution:REAL.gfx.dynamicRes(),resolutionChanges:c.chg,fpsGoal:st.quality==='mid'&&!REAL.fps60?30:60,hudBlur:document.body.classList.contains('hudBlur')},
       device:{ua:navigator.userAgent,cores:navigator.hardwareConcurrency||null,memoryGB:navigator.deviceMemory||null,gpu:st.gpu||null,softwareRenderer:REALGFX.isSoftware(st.gpu)},
-      frames:ok?REALGFX.frameStats(c.ms):null,partialFrames:ok?null:n,draw:{passes:'all',calls:c.calls.out(),triangles:c.tris.out()},
+      frames:ok?REALGFX.frameStats(c.ms):null,partialFrames:ok?null:n,timing:Object.assign(tim,{frameJs:c.js.n?{avg:Math.round(c.js.sum/c.js.n*10)/10,max:c.js.max}:null}),slowFrames:c.hit.sort((a,b)=>b.ms-a.ms).slice(0,8),slowCount:c.hit.length,draw:{passes:'all',calls:c.calls.out(),triangles:c.tris.out()},
       memory:{jsHeap:c.heap0!==null&&h1!==null?{startMB:c.heap0,endMB:h1}:null,estimate:REAL.gfx.memory()},clock:c.clk0&&CLK.mode==='fixed'?{hz:c.clk0.hz,ticks:CLK.done-c.clk0.ticks,droppedSec:Math.round((CLK.drop-c.clk0.droppedSec)*1000)/1000,maxPerFrame:CLK.most}:null,tiles:st.tiles};
     this.cur=null;if(this.onend)this.onend(this.last);},
   progress(){const c=this.cur;if(!c)return'';const t=c.phase==='prep'?`準備 あと${Math.max(0,Math.ceil(this.prep-((c.tp||0)-(c.t0||0))/1000))}秒`:`計測中 ${Math.floor(c.sum/1000)}／${this.run}秒`;return`${t}\nそのまま運転を続けてください`;},
@@ -6781,7 +6809,7 @@ const PERF={on:false,last:null,prep:10,run:60,cur:null,
     $('bPt').onclick=()=>this.copy('text',$('bPt'));$('bPj').onclick=()=>this.copy('json',$('bPj'));$('bPr').onclick=()=>location.reload();$('bPm').onclick=()=>{location.href=menu.toString();};},
   // ?bench=教習：お手本の自動運転で走って計測し、終わったら一時停止する。毎回同じ条件にするため、保存してある時間帯・交通量・記録は読まない・書かない
   bench(u){const i=STAGES.findIndex(s=>s.id===u.get('bench'));if(i<0)return;const n=parseInt(u.get('seed'),10),env0=REAL.env;REAL.bench={dens:REAL_DENS.some(d=>d[0]===u.get('dens'))?u.get('dens'):'mid'};realStats(true);const wait=$('loadMsg');wait.hidden=false;wait.textContent='自動計測の準備をしています…';
-    const ready=()=>(CABIN.want!=='real'||CABIN.on||REAL.gfx.cabinErr)&&(REAL.look!=='new'||REAL.gfx.actors.on||REAL.gfx.actors.err)&&(RG.id||!REAL.plateau||REAL.gfx.plateau!==undefined);const t0=performance.now();const go=()=>{if((!ready()||!carAssetsReady())&&performance.now()-t0<120000){setTimeout(go,300);return;}
+    const ready=()=>(CABIN.want!=='real'||CABIN.on||REAL.gfx.cabinErr)&&(CABIN.want!=='real'||CABIN.fin!=='15b'||REAL.gfx.finish==='15b'||REAL.gfx.finishErr)&&(REAL.look!=='new'||REAL.gfx.actors.on||REAL.gfx.actors.err)&&(RG.id||!REAL.plateau||REAL.gfx.plateau!==undefined);const t0=performance.now();const go=()=>{if((!ready()||!carAssetsReady())&&performance.now()-t0<120000){setTimeout(go,300);return;}
       wait.hidden=true;REAL.env=envParts(u.get('env')||'day').join(':');REAL.nextSeed=n>0?n:11;closeOv();startStage(i);REAL.env=env0;viewMode='cockpit';window.__sim.auto(true,{});
       this.onend=()=>{this.onend=null;window.__sim.auto(false);STAGE.paused=true;this.card();};setTimeout(()=>{if(!this.start(true))this.onend=null;},300);};go();}};
 
@@ -6966,10 +6994,10 @@ const IPL={P:['x','y','z','pitch','roll','steer','steerIn','swA','grade'],A:['h'
     for(const q of PEDS){if(!q.vis)continue;const w=this.ok(q,q);if(!w)continue;w.b.x=q.x;w.b.y=q.y;w.b.z=q.z;w.b.h=q.h;q.x=L(w.a.x,q.x);q.y=L(w.a.y,q.y);q.z=L(w.a.z,q.z);q.h=H(w.a.h,q.h);this.un.push(q);}},
   back(){for(const o of this.un){if(typeof o==='function'){o();continue;}const b=o._ip.b;if(o.position){o.position.set(b.x,b.y,b.z);o.rotation.y=b.h;if(o._ip.g){o.rotation.x=b.rx;o.rotation.z=b.rz;}}else{o.x=b.x;o.y=b.y;o.z=b.z;o.h=b.h;}}this.un.length=0;}};
 // ---- メインループ：classic は既存の frame をそのまま呼ぶ。fixed は先に計算を進め、既存の frame の中の simStep は止める（98_review.js の simStep の入口で CLK.busy を見る） ----
-frame=((f)=>function(now){if(CLK.mode!=='fixed'||window.__hold){f(now);carView(1);return;}
+frame=((f)=>function(now){const j0=performance.now();if(CLK.mode!=='fixed'||window.__hold){f(now);carView(1);REAL.js=[REAL.js?REAL.js[1]:0,performance.now()-j0];return;}
   const raw=last?(now-last)/1000:0;if(!STAGE.paused)CLK.advance(raw,now);else if(CLK.q.length)CLK.flush();
   const a=clamp(CLK.acc/CLK.h,0,1),mid=!REAL.rp&&!REAL.compare&&!REAL.free;carView(a);CLK.busy=true;try{if(mid)IPL.lerp(a);f(now);}finally{CLK.busy=false;IPL.back();}
-  if(STAGE.running){if(!WHEEL.drag())WHEEL.a=CLK.wa;INPUT.touchSteer=document.body.classList.contains('touch')?CLK.wa/(Math.PI*0.95):null;}CLK.badge(now);})(frame);
+  if(STAGE.running){if(!WHEEL.drag())WHEEL.a=CLK.wa;INPUT.touchSteer=document.body.classList.contains('touch')?CLK.wa/(Math.PI*0.95):null;}CLK.badge(now);REAL.js=[REAL.js?REAL.js[1]:0,performance.now()-j0];/* 1コマの処理の時間（計測用。直前と今のコマ） */})(frame);
 function realClock(m){CLK.set(m==='fixed'?'fixed':'classic');}
 
 // ===== src/real/93d_carstate.js : 車両の状態の参照口（REAL だけ） =====
@@ -7127,7 +7155,8 @@ function fourLoad(){const s=FOUR.s;return{sum:s.w.reduce((q,w)=>q+w.fz,0),weight
 // ここは計算の値を読むだけで、車の動き・採点・乱数には触らない。形と描画は real/cabin.js（real を選んだときだけ読み込む）
 function cabinMode(){const u=new URLSearchParams(location.search).get('cockpit');if(u==='real'||u==='classic')return u;return store('cabin')==='real'?'real':'classic';}
 const SEAT_LIM={f:[-0.06,0.06],h:[-0.05,0.05],fov:[-6,6]},HEAD_K={off:0,weak:0.5,std:1};
-const CABIN={want:cabinMode(),seat:{f:0,h:0,fov:0},head:'off',refl:store('cabrefl')!==false,spd:store('cabspd')!==false,photo:false,hx:0,hz:0,live:false,last:null,moved:false,
+function finishMode(){const u=new URLSearchParams(location.search).get('finish');if(u==='15b'||u==='15a')return u;return store('cabfin')==='15b'?'15b':'15a';}// 仕上げ（Phase 15B の試験設定）
+const CABIN={want:cabinMode(),fin:finishMode(),seat:{f:0,h:0,fov:0},head:'off',refl:store('cabrefl')!==false,spd:store('cabspd')!==false,photo:false,hx:0,hz:0,live:false,last:null,moved:false,
   seatSet(o){for(const k in SEAT_LIM){const v=o&&+o[k];this.seat[k]=Number.isFinite(v)?clamp(v,SEAT_LIM[k][0],SEAT_LIM[k][1]):0;}},
   get on(){return!!REAL.gfx&&REAL.gfx.cabin==='real';}};
 CABIN.seatSet(store('cabseat'));{const h=store('cabhead');if(h in HEAD_K)CABIN.head=h;}
@@ -7138,7 +7167,7 @@ function cabState(){const p=PLAYER,c=CARS.view,fresh=!REAL.rp&&!REAL.compare&&c.
   return Object.assign(CABS,{x:p.x,y:p.y||0,z:p.z,h:p.h,grade:p.grade||0,pitch:p.pitch||0,roll:p.roll||0,swA:p.swA!==undefined?p.swA:p.steerIn*CAR.steerMax*CAR.ratio,v:fresh?c.v:p.v||0,rpm:(fresh?c.rpm:p.rpm)||0,
     gear:p.gear,blink:p.blink,hazard:!!p.hazard,blinkT:p.blinkT||0,belt:!!p.belt,lights:!!p.lights,pbrake:!!p.pbrake,abs:!!p.abs,wiper:p.wiper||0,src:REAL.rp?'replay':fresh?'live':'player'});}
 // ---- 視点：座席の調整と、頭の動き（初めは切ってある）。placeCams（93_vehicle.js）の最後に呼ぶ。今までの運転席・ほかの視点では何もしない ----
-function cabCam(dt){if(CABIN.note&&STAGE.running){CABIN.note=false;toast('info','新しい運転席を読み込めませんでした',0,'今までの運転席で続けます。運転と採点には影響しません。');}/* メニューでは見えないので、走り始めに出す */const p=PLAYER,on=CABIN.on&&viewMode==='cockpit',f0=REAL.fov0;if(f0){const f=on?f0+CABIN.seat.fov:f0;if(camera.fov!==f){camera.fov=f;camera.updateProjectionMatrix();}}if(!on){CABIN.live=false;return;}
+function cabCam(dt){if(CABIN.note&&STAGE.running){CABIN.note=false;if(CABIN.on)toast('info','仕上げ15Bを読み込めませんでした',0,'15Aの運転席で続けます。運転と採点には影響しません。');else toast('info','新しい運転席を読み込めませんでした',0,'今までの運転席で続けます。運転と採点には影響しません。');}/* メニューでは見えないので、走り始めに出す */const p=PLAYER,on=CABIN.on&&viewMode==='cockpit',f0=REAL.fov0;if(f0){const f=on?f0+CABIN.seat.fov:f0;if(camera.fov!==f){camera.fov=f;camera.updateProjectionMatrix();}}if(!on){CABIN.live=false;return;}
   if(CABIN.photo&&Math.abs(p.v)>0.3)cabPhoto(false);
   // 頭の動き：加速度と反対向きに、なめらかに数cmずれるだけ。回転・周期的な揺れ・速さで変わる画角は使わない。車体の傾き（pitch・roll）は別に既にあるので足さない
   const k=HEAD_K[CABIN.head]*(REAL.rp||REAL.compare?0:1);let tx=0,tz=0;if(k){const c=CARS.now;tx=clamp(-c.aLat*0.0042,-0.024,0.024)*k;tz=clamp(c.a*0.0042,-0.024,0.024)*k;}
@@ -7146,18 +7175,38 @@ function cabCam(dt){if(CABIN.note&&STAGE.running){CABIN.note=false;toast('info',
   if(!k){CABIN.hx=CABIN.hz=0;}else if(jump){CABIN.hx=tx;CABIN.hz=tz;}else{const e=1-Math.exp(-dt/0.18);CABIN.hx+=(tx-CABIN.hx)*e;CABIN.hz+=(tz-CABIN.hz)*e;}CABIN.live=!STAGE.paused;CABIN.last=[p.x,p.z,STAGE.idx];
   const f=CABIN.seat.f-CABIN.hz,h=CABIN.seat.h,x=CABIN.hx;if(f||h||x){const a=fwd(p.h),r=rightV(p.h),c=camera.position;c.x+=a.x*f+r.x*x;c.z+=a.z*f+r.z*x;c.y+=h+Math.tan(Math.atan(p.grade||0))*f;}}
 // 狭い画面などで枠のミラーを出していなくても、車内の鏡が見えているあいだは映像を更新する（止まった映像を残さない）
-function cabSees(k){const y=PLAYER.lookYaw;return CABIN.on&&REAL.mir!=='frame'&&(k==='rear'||(k==='R'?y>-0.7:y<-0.25));}
+function cabSees(k){const y=PLAYER.lookYaw;return CABIN.on&&(MIR_URL||REAL.mir)!=='frame'&&(k==='rear'||(k==='R'?y>-0.7:y<-0.25));}
 // ---- 切り替え ----
 function cabClass(){const b=document.body.classList;b.toggle('cabReal',CABIN.on);const weak=b.contains('touch')&&REAL.gfx&&REAL.gfx.stats().quality==='low';/* 小さい画面の低画質では文字盤が読みにくいので、画面の速度を必ず残す */b.toggle('cabNoSpd',CABIN.on&&!CABIN.spd&&!weak&&viewMode==='cockpit');}
-function realCabin(m){CABIN.want=m==='real'?'real':'classic';REAL.cabin=CABIN.want;REAL.gfx.cabinReflect(CABIN.refl);return REAL.gfx.setCabin(CABIN.want==='real').then(r=>{if(CABIN.want==='real'&&r!=='real')CABIN.note=true;if(r!=='real')cabPhoto(false);cabClass();return r;});}
+function realCabin(m){CABIN.want=m==='real'?'real':'classic';REAL.cabin=CABIN.want;REAL.gfx.cabinReflect(CABIN.refl);return REAL.gfx.setCabin(CABIN.want==='real',CABIN.fin).then(r=>{if(CABIN.want==='real'&&(r!=='real'||CABIN.fin==='15b'&&REAL.gfx.finish!=='15b'))CABIN.note=true;if(r!=='real')cabPhoto(false);cabClass();return r;});}
 // 撮影用：停車中だけ、画面の表示と枠のミラーを隠す（O キー）。走り出すと自動でもどる
 function cabPhoto(on){CABIN.photo=!!on&&CABIN.on&&STAGE.running&&!STAGE.over&&Math.abs(PLAYER.v)<=0.3;document.body.classList.toggle('photo',CABIN.photo);}
 window.addEventListener('keydown',(e)=>{if(e.code==='KeyO'&&!e.repeat&&!(e.target&&e.target.tagName==='INPUT')&&STAGE.running&&viewMode==='cockpit')cabPhoto(!CABIN.photo);});
 // 設定の画面
 function cabRows(){const r=(id,l,k,s)=>`<label class="opt" for="${id}"><span>${l}</span><input type="range" id="${id}" min="${SEAT_LIM[k][0]}" max="${SEAT_LIM[k][1]}" step="${s}" value="${CABIN.seat[k]}" style="width:min(180px,40vw)"></label>`;const c=(id,l,v)=>`<label class="opt" for="${id}"><span>${l}</span><input type="checkbox" id="${id}" ${v?'checked':''}></label>`;
-  return`<label class="opt" for="sCab"><span>運転席<br><small style="font-weight:400;color:#4d5d55">新しい運転席は試験中です。車の動きと採点は変わりません</small></span><select id="sCab"><option value="classic">今までの運転席</option><option value="real">新しい運転席（試験中）</option></select></label><details class="rule"><summary>新しい運転席の調整<small>座席・頭の動き・映り込み</small></summary>${r('sSeatF','座席の前後（右で前へ）','f',0.01)}${r('sSeatH','座席の高さ（右で高く）','h',0.01)}${r('sSeatV','視野の広さ（右で広く）','fov',1)}<label class="opt" for="sHead"><span>加速・旋回での頭の動き<br><small style="font-weight:400;color:#4d5d55">酔いやすいときは「なし」</small></span><select id="sHead"><option value="off">なし</option><option value="weak">弱</option><option value="std">標準</option></select></label>${c('sRefl','フロントガラスの弱い映り込み',CABIN.refl)}${c('sSpd','画面の下にも速度とシフトを表示',CABIN.spd)}<div class="btnRow"><button class="ghost" id="bSeat0" type="button">座席をもとにもどす</button></div><p class="small">停車中に O キーを押すと、画面の表示を隠して撮影できます。走り出すと、もとにもどります。</p></details>`;}
-function cabBind(){$('sCab').value=CABIN.want;$('sHead').value=CABIN.head;$('bSeat0').onclick=()=>{for(const i of['sSeatF','sSeatH','sSeatV'])$(i).value=0;};}
-function cabSave(){CABIN.seatSet({f:$('sSeatF').value,h:$('sSeatH').value,fov:$('sSeatV').value});store('cabseat',CABIN.seat);CABIN.head=$('sHead').value;store('cabhead',CABIN.head);CABIN.refl=$('sRefl').checked;store('cabrefl',CABIN.refl);CABIN.spd=$('sSpd').checked;store('cabspd',CABIN.spd);const m=$('sCab').value;if(m!==CABIN.want){store('cabin',m);realCabin(m);}else{REAL.gfx.cabinReflect(CABIN.refl);cabClass();}}
+  return`<label class="opt" for="sCab"><span>運転席<br><small style="font-weight:400;color:#4d5d55">新しい運転席は試験中です。車の動きと採点は変わりません</small></span><select id="sCab"><option value="classic">今までの運転席</option><option value="real">新しい運転席（試験中）</option></select></label><label class="opt" for="sFin"><span>新しい運転席の仕上げ<br><small style="font-weight:400;color:#4d5d55">15B は光と材質、画面の並べ方の試験です</small></span><select id="sFin"><option value="15a">15A</option><option value="15b">15B（試験中）</option></select></label><details class="rule"><summary>新しい運転席の調整<small>座席・頭の動き・映り込み</small></summary>${r('sSeatF','座席の前後（右で前へ）','f',0.01)}${r('sSeatH','座席の高さ（右で高く）','h',0.01)}${r('sSeatV','視野の広さ（右で広く）','fov',1)}<label class="opt" for="sHead"><span>加速・旋回での頭の動き<br><small style="font-weight:400;color:#4d5d55">酔いやすいときは「なし」</small></span><select id="sHead"><option value="off">なし</option><option value="weak">弱</option><option value="std">標準</option></select></label>${c('sRefl','フロントガラスの弱い映り込み',CABIN.refl)}${c('sSpd','画面の下にも速度とシフトを表示',CABIN.spd)}<div class="btnRow"><button class="ghost" id="bSeat0" type="button">座席をもとにもどす</button></div><p class="small">停車中に O キーを押すと、画面の表示を隠して撮影できます。走り出すと、もとにもどります。</p></details>`;}
+function cabBind(){$('sCab').value=CABIN.want;$('sFin').value=CABIN.fin;$('sHead').value=CABIN.head;$('bSeat0').onclick=()=>{for(const i of['sSeatF','sSeatH','sSeatV'])$(i).value=0;};}
+function cabSave(){CABIN.seatSet({f:$('sSeatF').value,h:$('sSeatH').value,fov:$('sSeatV').value});store('cabseat',CABIN.seat);CABIN.head=$('sHead').value;store('cabhead',CABIN.head);CABIN.refl=$('sRefl').checked;store('cabrefl',CABIN.refl);CABIN.spd=$('sSpd').checked;store('cabspd',CABIN.spd);const m=$('sCab').value,f=$('sFin').value;if(m!==CABIN.want||f!==CABIN.fin){if(m!==CABIN.want)store('cabin',m);if(f!==CABIN.fin){store('cabfin',f);CABIN.fin=f;}realCabin(m);}else{REAL.gfx.cabinReflect(CABIN.refl);cabClass();}}
+
+// ===== src/real/93h_seat.js : 運転席優先の画面（Phase 15B の試験設定）。車内の鏡で読めるときは、同じ映像の枠を画面に重ねない =====
+// ミラーの場所「運転席優先」（seat）：鏡が画面に入っている割合・大きさ・画面の案内との重なりを調べ、足りないときだけ枠を出す
+// 15b で、ミラーの場所を自分で選んでいない人だけ、初めから seat になる。「両方」などを選んだ人の設定は変えない。?mirror=seat|both|cabin|frame は保存しない
+const MIR_URL=(m=>['seat','both','cabin','frame'].includes(m)?m:null)(new URLSearchParams(location.search).get('mirror'));
+const SEAT={aux:{rear:true,L:true,R:true},t:{rear:0,L:0,R:0},score:{},key:'',boxes:[],bt:-1e9,prime:0,fresh:0,
+  on(){return CABIN.on&&REAL.gfx.finish==='15b';},
+  mode(){return MIR_URL||REAL.mir;},
+  active(){return this.on()&&viewMode==='cockpit'&&(this.mode()==='seat'||!MIR_URL&&store('mir')===null)&&SETTINGS.mirrors;}};
+// 鏡の面を 7×3 の点で調べる：画面に入り、案内の枠に隠れていない点の割合と、画面での大きさ（px）
+function seatScore(k){const m=REAL.gfx.cabinObj().mirrors;if(!m||!m[k]||!REAL.gfx.mirrorReady(k))return{v:0,w:0,h:0};const c=REAL.gfx.cam,V=SEAT.v3||(SEAT.v3=m[k].position.clone()),W=innerWidth,H=innerHeight,o=m[k].geometry.boundingBox||(m[k].geometry.computeBoundingBox(),m[k].geometry.boundingBox);let n=0,x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  for(let i=0;i<7;i++)for(let j=0;j<3;j++){V.set(o.min.x+(o.max.x-o.min.x)*(i+.5)/7,o.min.y+(o.max.y-o.min.y)*(j+.5)/3,0).applyMatrix4(m[k].matrixWorld).applyMatrix4(c.matrixWorldInverse);if(V.z>-.05)continue;V.applyMatrix4(c.projectionMatrix);const x=(V.x*.5+.5)*W,y=(.5-V.y*.5)*H;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);if(x<4||x>W-4||y<4||y>H-4)continue;if(SEAT.boxes.some(b=>x>b[0]&&x<b[2]&&y>b[1]&&y<b[3]))continue;n++;}
+  return{v:n/21,w:(x1-x0)*7/6,h:(y1-y0)*3/2};}
+function seatTick(){const now=performance.now(),a=SEAT.active(),key=STAGE.idx+'|'+viewMode+'|'+a+'|'+SEAT.on()+'|'+Math.round(STAGE.time<.2?0:1)+'|'+innerWidth+'x'+innerHeight,first=key!==SEAT.key;document.body.classList.toggle('seat15',SEAT.on()&&viewMode==='cockpit'&&STAGE.running);document.body.classList.toggle('seatLR',a&&PLAYER.lookYaw>.7&&PLAYER.lookYaw<1.9);if(first){SEAT.key=key;SEAT.bt=-1e9;SEAT.prime=2;SEAT.fresh=4;}else if(SEAT.fresh>0)SEAT.fresh--;
+  if(!a){for(const k in SEAT.aux)SEAT.aux[k]=true;}
+  else{if(now-SEAT.bt>400){SEAT.bt=now;SEAT.boxes=['stageChip','nav','mini','scoreBox','cluster','ctrlBar','btnCam','btnSound','btnPause','pedAcc','pedBrake','touchL'].map($).filter(e=>e&&e.offsetParent!==null).map(e=>{const r=e.getBoundingClientRect();return[r.left,r.top,r.right,r.bottom];});}
+    for(const k in SEAT.aux){const s=SEAT.score[k]=seatScore(k),need=k==='rear'?[150,38]:[110,60],ok=s.v>=.85&&s.w>=need[0]&&s.h>=need[1],bad=s.v<.66||s.w<need[0]*.88||s.h<need[1]*.88;const want=SEAT.aux[k]?!ok:bad;/* 境目では今の状態を保つ */
+      if(SEAT.fresh>0&&REAL.gfx.mirrorReady(k)){SEAT.aux[k]=!ok;SEAT.t[k]=0;}else if(want===SEAT.aux[k])SEAT.t[k]=0;else{if(!SEAT.t[k])SEAT.t[k]=now;if(now-SEAT.t[k]>=(want?120:700)){SEAT.aux[k]=want;SEAT.t[k]=0;}}}}
+  for(const k in SEAT.aux)document.body.classList.toggle('noAux'+k,a&&!SEAT.aux[k]);}
+const seatHides=(k)=>!SEAT.aux[k]&&SEAT.active();
 
 // ===== src/real/94_input.js : 入力（キーボード・タッチ・ゲームパッド・ハンドル型コントローラー） =====
 // どの機器も同じ形 {acc 0〜1, brk 0〜1, steer −1〜1, direct} に直してから車に渡す。direct：ハンドルの角度をそのまま前輪の角度にする（ハンドル型）
@@ -7654,7 +7703,7 @@ RULES.bike.x='自転車の右側を通るとき、十分な間隔がなければ
 RULES.blinkLate.x='右左折の合図は、交差点の手前の側端から30mの地点に達したときに出します（施行令第21条）。このゲームでは24mより手前なら減点しません。';
 REAL.env=envParts(store('env')||'day').join(':');REAL.sway=store('sway')!==false;
 REAL.phys=FOUR.on?'four':'classic';
-Object.assign(REAL,{placeCams:(dt)=>placeCams(dt),CABIN,cabState,cabPhoto,realCabin,FOUR,VP,VG,CAMSW,fourLoad,fourStep,tyreF,CLK,IPL,REC,CARS,car:CARS.view,carNow:CARS.now,carView,realClock,WHEEL,PERF,realLook,realMir,Ped,Veh,PEDS,makeBike,makeMoto,pedGeo,legGeo,PEDKIND,makeCar,CARASSET,CARCOL,CAR,HZ,HAZ,RX,REV,RP,DRV,RULEDB,RDB,CATS,turnRadii,stopDist,steerCap,roadMu,hzNeed,stopSpotOK,realScore,replayOpen,replayPose,issues,bodyHit,updatePlayer,startStage:(i)=>startStage(i),violate:(...a)=>violate(...a),setEnv:(m)=>setEnv(m),PR,rearAxle,stopLineU,busPax:()=>busPax});
+Object.assign(REAL,{SEAT,seatScore,placeCams:(dt)=>placeCams(dt),CABIN,cabState,cabPhoto,realCabin,FOUR,VP,VG,CAMSW,fourLoad,fourStep,tyreF,CLK,IPL,REC,CARS,car:CARS.view,carNow:CARS.now,carView,realClock,WHEEL,PERF,realLook,realMir,Ped,Veh,PEDS,makeBike,makeMoto,pedGeo,legGeo,PEDKIND,makeCar,CARASSET,CARCOL,CAR,HZ,HAZ,RX,REV,RP,DRV,RULEDB,RDB,CATS,turnRadii,stopDist,steerCap,roadMu,hzNeed,stopSpotOK,realScore,replayOpen,replayPose,issues,bodyHit,updatePlayer,startStage:(i)=>startStage(i),violate:(...a)=>violate(...a),setEnv:(m)=>setEnv(m),PR,rearAxle,stopLineU,busPax:()=>busPax});
 
 })();
 </script>
