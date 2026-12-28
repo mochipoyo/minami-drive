@@ -1,0 +1,3515 @@
+{
+ "note": "信号の柱103本を、位置の計算だけで測ったもの（m）。before＝今まで、after＝poles=fit。負の値は重なり。rejected＝候補を見送った理由と数",
+ "limits": {
+  "car": 0.3,
+  "xw": 0.3,
+  "walk": 0.3,
+  "thing": 0.35,
+  "sweep": 0.3,
+  "arm": 12.5
+ },
+ "poles": [
+  {
+   "id": "n125/W/車/左",
+   "node": "n125",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -510.74,
+     -290.41
+    ],
+    "car": 1.23,
+    "xw": 12.95,
+    "walk": 12.07,
+    "where": "外",
+    "overlap": false,
+    "arm": 3.1
+   },
+   "after": {
+    "pos": [
+     -510.74,
+     -290.41
+    ],
+    "car": 1.23,
+    "xw": 12.95,
+    "walk": 12.07,
+    "thing": [
+     "街路樹",
+     29.56
+    ],
+    "sweep": 2.77,
+    "overlap": false,
+    "arm": 3.1
+   }
+  },
+  {
+   "id": "n125/W/歩/左",
+   "node": "n125",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -535.14,
+     -301.83
+    ],
+    "car": 0.79,
+    "xw": 0.93,
+    "walk": 0.41,
+    "where": "walk",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -535.14,
+     -301.83
+    ],
+    "car": 0.79,
+    "xw": 0.93,
+    "walk": 0.41,
+    "thing": [
+     "街路灯",
+     14.35
+    ],
+    "sweep": 2,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n125/W/歩/右",
+   "node": "n125",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -539.19,
+     -292.91
+    ],
+    "car": 1.62,
+    "xw": 1.84,
+    "walk": 0.4,
+    "where": "walk",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -539.19,
+     -292.91
+    ],
+    "car": 1.62,
+    "xw": 1.84,
+    "walk": 0.4,
+    "thing": [
+     "街路灯",
+     11.65
+    ],
+    "sweep": 2.82,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n125/S/車/左",
+   "node": "n125",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -525.05,
+     -317.97
+    ],
+    "car": 0.91,
+    "xw": 1.06,
+    "walk": 0.89,
+    "where": "walk",
+    "overlap": false,
+    "arm": 6.48
+   },
+   "after": {
+    "pos": [
+     -525.05,
+     -317.97
+    ],
+    "car": 0.91,
+    "xw": 1.06,
+    "walk": 0.89,
+    "thing": [
+     "街路灯",
+     5.1
+    ],
+    "sweep": 4.84,
+    "overlap": false,
+    "arm": 6.48
+   }
+  },
+  {
+   "id": "n125/S/車/右",
+   "node": "n125",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -503.12,
+     -307.66
+    ],
+    "car": 0.89,
+    "xw": 1.05,
+    "walk": 0.91,
+    "where": "walk",
+    "overlap": false,
+    "arm": 9.85
+   },
+   "after": {
+    "pos": [
+     -503.12,
+     -307.66
+    ],
+    "car": 0.89,
+    "xw": 1.05,
+    "walk": 0.91,
+    "thing": [
+     "街路樹",
+     10.7
+    ],
+    "sweep": 6.38,
+    "overlap": false,
+    "arm": 9.85
+   }
+  },
+  {
+   "id": "n125/S/歩/左",
+   "node": "n125",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -544.01,
+     -278.33
+    ],
+    "car": 1.28,
+    "xw": 1.28,
+    "walk": 0.48,
+    "where": "walk",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -544.01,
+     -278.33
+    ],
+    "car": 1.28,
+    "xw": 1.28,
+    "walk": 0.48,
+    "thing": [
+     "街路灯",
+     19.48
+    ],
+    "sweep": 3.3,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n125/S/歩/右",
+   "node": "n125",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -521.54,
+     -267.77
+    ],
+    "car": 1.28,
+    "xw": 1.28,
+    "walk": 0.48,
+    "where": "walk",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -521.54,
+     -267.77
+    ],
+    "car": 1.28,
+    "xw": 1.28,
+    "walk": 0.48,
+    "thing": [
+     "街路灯",
+     31.01
+    ],
+    "sweep": 2.79,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n125/N/車/左",
+   "node": "n125",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -523.22,
+     -264.91
+    ],
+    "car": 0.89,
+    "xw": 1.05,
+    "walk": 0.91,
+    "where": "walk",
+    "overlap": false,
+    "arm": 6.47
+   },
+   "after": {
+    "pos": [
+     -523.22,
+     -264.91
+    ],
+    "car": 0.89,
+    "xw": 1.05,
+    "walk": 0.91,
+    "thing": [
+     "街路灯",
+     28.64
+    ],
+    "sweep": 4.84,
+    "overlap": false,
+    "arm": 6.47
+   }
+  },
+  {
+   "id": "n125/N/車/右",
+   "node": "n125",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -545.15,
+     -275.22
+    ],
+    "car": 0.91,
+    "xw": 1.06,
+    "walk": 0.89,
+    "where": "walk",
+    "overlap": false,
+    "arm": 9.85
+   },
+   "after": {
+    "pos": [
+     -545.15,
+     -275.22
+    ],
+    "car": 0.91,
+    "xw": 1.06,
+    "walk": 0.89,
+    "thing": [
+     "街路灯",
+     16.04
+    ],
+    "sweep": 5.8,
+    "overlap": false,
+    "arm": 9.85
+   }
+  },
+  {
+   "id": "n125/N/歩/左",
+   "node": "n125",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -504.25,
+     -304.54
+    ],
+    "car": 1.28,
+    "xw": 1.28,
+    "walk": 0.48,
+    "where": "walk",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -504.25,
+     -304.54
+    ],
+    "car": 1.28,
+    "xw": 1.28,
+    "walk": 0.48,
+    "thing": [
+     "街路樹",
+     14.14
+    ],
+    "sweep": 3.72,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n125/N/歩/右",
+   "node": "n125",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -526.71,
+     -315.11
+    ],
+    "car": 1.28,
+    "xw": 1.28,
+    "walk": 0.48,
+    "where": "walk",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -526.71,
+     -315.11
+    ],
+    "car": 1.28,
+    "xw": 1.28,
+    "walk": 0.48,
+    "thing": [
+     "街路灯",
+     8.54
+    ],
+    "sweep": 2.77,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n143/S/車/左",
+   "node": "n143",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -353.23,
+     -183.52
+    ],
+    "car": 0.96,
+    "xw": 1.08,
+    "walk": 0.84,
+    "where": "walk",
+    "overlap": false,
+    "arm": 3.22
+   },
+   "after": {
+    "pos": [
+     -353.23,
+     -183.52
+    ],
+    "car": 0.96,
+    "xw": 1.08,
+    "walk": 0.84,
+    "thing": [
+     "街路灯",
+     5.1
+    ],
+    "sweep": 4.85,
+    "overlap": false,
+    "arm": 3.22
+   }
+  },
+  {
+   "id": "n143/S/車/右",
+   "node": "n143",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -343.94,
+     -180.74
+    ],
+    "car": 0.84,
+    "xw": 1.02,
+    "walk": 0.96,
+    "where": "walk",
+    "overlap": false,
+    "arm": 3.35
+   },
+   "after": {
+    "pos": [
+     -343.94,
+     -180.74
+    ],
+    "car": 0.84,
+    "xw": 1.02,
+    "walk": 0.96,
+    "thing": [
+     "街路灯",
+     10.27
+    ],
+    "sweep": 5.83,
+    "overlap": false,
+    "arm": 3.35
+   }
+  },
+  {
+   "id": "n143/S/歩/左",
+   "node": "n143",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -363.94,
+     -148.81
+    ],
+    "car": 1.29,
+    "xw": 1.28,
+    "walk": 0.74,
+    "where": "walk",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -363.94,
+     -148.81
+    ],
+    "car": 1.29,
+    "xw": 1.28,
+    "walk": 0.74,
+    "thing": [
+     "街路灯",
+     11.91
+    ],
+    "sweep": 3.99,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n143/S/歩/右",
+   "node": "n143",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -354.07,
+     -145.86
+    ],
+    "car": 1.27,
+    "xw": 1.28,
+    "walk": 0.75,
+    "where": "walk",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -354.07,
+     -145.86
+    ],
+    "car": 1.27,
+    "xw": 1.28,
+    "walk": 0.75,
+    "thing": [
+     "街路灯",
+     7.2
+    ],
+    "sweep": 3.42,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n143/N/車/左",
+   "node": "n143",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -354.96,
+     -144.03
+    ],
+    "car": 0.85,
+    "xw": 1.03,
+    "walk": 0.95,
+    "where": "walk",
+    "overlap": false,
+    "arm": 3.22
+   },
+   "after": {
+    "pos": [
+     -354.96,
+     -144.03
+    ],
+    "car": 0.85,
+    "xw": 1.03,
+    "walk": 0.95,
+    "thing": [
+     "街路灯",
+     5.03
+    ],
+    "sweep": 4.83,
+    "overlap": false,
+    "arm": 3.22
+   }
+  },
+  {
+   "id": "n143/N/車/右",
+   "node": "n143",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -364.25,
+     -146.82
+    ],
+    "car": 0.95,
+    "xw": 1.07,
+    "walk": 0.85,
+    "where": "walk",
+    "overlap": false,
+    "arm": 3.35
+   },
+   "after": {
+    "pos": [
+     -364.25,
+     -146.82
+    ],
+    "car": 0.95,
+    "xw": 1.07,
+    "walk": 0.85,
+    "thing": [
+     "街路灯",
+     10.43
+    ],
+    "sweep": 5.55,
+    "overlap": false,
+    "arm": 3.35
+   }
+  },
+  {
+   "id": "n143/N/歩/左",
+   "node": "n143",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -344.96,
+     -176.23
+    ],
+    "car": 1.28,
+    "xw": 1.28,
+    "walk": 0.75,
+    "where": "walk",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -344.96,
+     -176.23
+    ],
+    "car": 1.28,
+    "xw": 1.28,
+    "walk": 0.75,
+    "thing": [
+     "街路灯",
+     13.57
+    ],
+    "sweep": 2.72,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n143/N/歩/右",
+   "node": "n143",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -354.82,
+     -179.2
+    ],
+    "car": 1.28,
+    "xw": 1.27,
+    "walk": 0.74,
+    "where": "walk",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -354.82,
+     -179.2
+    ],
+    "car": 1.28,
+    "xw": 1.27,
+    "walk": 0.74,
+    "thing": [
+     "街路灯",
+     9.84
+    ],
+    "sweep": 2.62,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n143/W/車/左",
+   "node": "n143",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -338.59,
+     -165.95
+    ],
+    "car": 9.31,
+    "xw": 10.41,
+    "walk": 7.94,
+    "where": "外",
+    "overlap": false,
+    "arm": 4.85
+   },
+   "after": {
+    "pos": [
+     -338.59,
+     -165.95
+    ],
+    "car": 9.31,
+    "xw": 10.41,
+    "walk": 7.94,
+    "thing": [
+     "街路灯",
+     8.57
+    ],
+    "sweep": 11.21,
+    "overlap": false,
+    "arm": 4.85
+   }
+  },
+  {
+   "id": "n143/W/車/右",
+   "node": "n143",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -345.1,
+     -150.13
+    ],
+    "car": 2.37,
+    "xw": 2.11,
+    "walk": 1.01,
+    "where": "off",
+    "overlap": false,
+    "arm": 6.6
+   },
+   "after": {
+    "pos": [
+     -345.1,
+     -150.13
+    ],
+    "car": 2.37,
+    "xw": 2.11,
+    "walk": 1.01,
+    "thing": [
+     "街路灯",
+     9.91
+    ],
+    "sweep": 5.73,
+    "overlap": false,
+    "arm": 6.6
+   }
+  },
+  {
+   "id": "n143/W/歩/左",
+   "node": "n143",
+   "state": "moved",
+   "before": {
+    "pos": [
+     -360.28,
+     -175.19
+    ],
+    "car": -0.35,
+    "xw": 4.03,
+    "walk": 3.63,
+    "where": "交差点の中",
+    "overlap": true,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -362.63,
+     -176.18
+    ],
+    "car": 0.38,
+    "xw": 1.51,
+    "walk": 1.76,
+    "thing": [
+     "街路灯",
+     16.68
+    ],
+    "sweep": 1.74,
+    "overlap": false,
+    "arm": null
+   },
+   "rejected": {
+    "横断歩道から遠い": 165,
+    "歩く線": 12
+   }
+  },
+  {
+   "id": "n143/W/歩/右",
+   "node": "n143",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -367.01,
+     -158.81
+    ],
+    "car": 1.93,
+    "xw": 4.55,
+    "walk": 3.21,
+    "where": "外",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -367.01,
+     -158.81
+    ],
+    "car": 1.93,
+    "xw": 4.55,
+    "walk": 3.21,
+    "thing": [
+     "標識",
+     16.75
+    ],
+    "sweep": 3.34,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n167/S/車/左",
+   "node": "n167",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -383.09,
+     -92.83
+    ],
+    "car": 5.13,
+    "xw": 5.13,
+    "walk": 2.93,
+    "where": "off",
+    "overlap": false,
+    "arm": 3.22
+   },
+   "after": {
+    "pos": [
+     -383.09,
+     -92.83
+    ],
+    "car": 5.13,
+    "xw": 5.13,
+    "walk": 2.93,
+    "thing": [
+     "街路灯",
+     5.34
+    ],
+    "sweep": 7.14,
+    "overlap": false,
+    "arm": 3.22
+   }
+  },
+  {
+   "id": "n167/S/車/右",
+   "node": "n167",
+   "state": "moved",
+   "before": {
+    "pos": [
+     -373.39,
+     -92.85
+    ],
+    "car": -3.6,
+    "xw": 1.32,
+    "walk": 3.82,
+    "where": "lane",
+    "overlap": true,
+    "arm": 3.35
+   },
+   "after": {
+    "pos": [
+     -369.28,
+     -92.67
+    ],
+    "car": 0.45,
+    "xw": 2.12,
+    "walk": 1.32,
+    "thing": [
+     "街路灯",
+     8.44
+    ],
+    "sweep": 6.98,
+    "overlap": false,
+    "arm": 7.46
+   },
+   "rejected": {
+    "腕が長い": 797,
+    "反対側": 523
+   }
+  },
+  {
+   "id": "n167/S/歩/左",
+   "node": "n167",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -383.28,
+     -41.19
+    ],
+    "car": 1.33,
+    "xw": 1.28,
+    "walk": 0.69,
+    "where": "walk",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -383.28,
+     -41.19
+    ],
+    "car": 1.33,
+    "xw": 1.28,
+    "walk": 0.69,
+    "thing": [
+     "街路灯",
+     11.75
+    ],
+    "sweep": 4.68,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n167/S/歩/右",
+   "node": "n167",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -372.98,
+     -41.21
+    ],
+    "car": 1.2,
+    "xw": 1.28,
+    "walk": 0.82,
+    "where": "walk",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -372.98,
+     -41.21
+    ],
+    "car": 1.2,
+    "xw": 1.28,
+    "walk": 0.82,
+    "thing": [
+     "街路灯",
+     6.34
+    ],
+    "sweep": 3.83,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n167/N/車/左",
+   "node": "n167",
+   "state": "moved",
+   "before": {
+    "pos": [
+     -378.65,
+     -39.34
+    ],
+    "car": -3.3,
+    "xw": 0.91,
+    "walk": 3.41,
+    "where": "lane",
+    "overlap": true,
+    "arm": 3.22
+   },
+   "after": {
+    "pos": [
+     -382.16,
+     -36.38
+    ],
+    "car": 0.4,
+    "xw": 3.88,
+    "walk": 1.35,
+    "thing": [
+     "街路樹",
+     7.58
+    ],
+    "sweep": 8.77,
+    "overlap": false,
+    "arm": 3.64
+   },
+   "rejected": {
+    "腕が長い": 803,
+    "歩く線": 12,
+    "反対側": 523
+   }
+  },
+  {
+   "id": "n167/N/車/右",
+   "node": "n167",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -388.14,
+     -41.32
+    ],
+    "car": 6.06,
+    "xw": 6.04,
+    "walk": 3.86,
+    "where": "off",
+    "overlap": false,
+    "arm": 3.35
+   },
+   "after": {
+    "pos": [
+     -388.14,
+     -41.32
+    ],
+    "car": 6.06,
+    "xw": 6.04,
+    "walk": 3.86,
+    "thing": [
+     "街路樹",
+     13.87
+    ],
+    "sweep": 8.42,
+    "overlap": false,
+    "arm": 3.35
+   }
+  },
+  {
+   "id": "n167/N/歩/左",
+   "node": "n167",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -368.59,
+     -86.13
+    ],
+    "car": 2.62,
+    "xw": 2.62,
+    "walk": 0.42,
+    "where": "walk",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -368.59,
+     -86.13
+    ],
+    "car": 2.62,
+    "xw": 2.62,
+    "walk": 0.42,
+    "thing": [
+     "街路灯",
+     12.47
+    ],
+    "sweep": 4.12,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n167/N/歩/右",
+   "node": "n167",
+   "state": "moved",
+   "before": {
+    "pos": [
+     -378.68,
+     -88.23
+    ],
+    "car": -0.07,
+    "xw": -0.07,
+    "walk": 1.42,
+    "where": "walk",
+    "overlap": true,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -379.43,
+     -86.89
+    ],
+    "car": 0.38,
+    "xw": 0.54,
+    "walk": 1.65,
+    "thing": [
+     "街路灯",
+     7.93
+    ],
+    "sweep": 1.51,
+    "overlap": false,
+    "arm": null
+   },
+   "rejected": {
+    "横断歩道から遠い": 350,
+    "歩く線": 12
+   }
+  },
+  {
+   "id": "n167/E/車/左",
+   "node": "n167",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -402.99,
+     -47.72
+    ],
+    "car": 0.94,
+    "xw": 1.75,
+    "walk": 0.87,
+    "where": "walk",
+    "overlap": false,
+    "arm": 9.72
+   },
+   "after": {
+    "pos": [
+     -402.99,
+     -47.72
+    ],
+    "car": 0.94,
+    "xw": 1.75,
+    "walk": 0.87,
+    "thing": [
+     "標識",
+     6.56
+    ],
+    "sweep": 5.72,
+    "overlap": false,
+    "arm": 9.72
+   }
+  },
+  {
+   "id": "n167/E/車/右",
+   "node": "n167",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -405.75,
+     -78.29
+    ],
+    "car": 5.13,
+    "xw": 5.13,
+    "walk": 2.93,
+    "where": "off",
+    "overlap": false,
+    "arm": 9.85
+   },
+   "after": {
+    "pos": [
+     -405.75,
+     -78.29
+    ],
+    "car": 5.13,
+    "xw": 5.13,
+    "walk": 2.93,
+    "thing": [
+     "街路灯",
+     13.17
+    ],
+    "sweep": 8.18,
+    "overlap": false,
+    "arm": 9.85
+   }
+  },
+  {
+   "id": "n167/E/歩/左",
+   "node": "n167",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -353.87,
+     -51.85
+    ],
+    "car": 7.78,
+    "xw": 7.78,
+    "walk": 5.58,
+    "where": "外",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -353.87,
+     -51.85
+    ],
+    "car": 7.78,
+    "xw": 7.78,
+    "walk": 5.58,
+    "thing": [
+     "街路樹",
+     22.45
+    ],
+    "sweep": 9.29,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n167/E/歩/右",
+   "node": "n167",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -356.68,
+     -83.03
+    ],
+    "car": 1.28,
+    "xw": 1.28,
+    "walk": 0.74,
+    "where": "walk",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -356.68,
+     -83.03
+    ],
+    "car": 1.28,
+    "xw": 1.28,
+    "walk": 0.74,
+    "thing": [
+     "街路灯",
+     6.08
+    ],
+    "sweep": 2.61,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n167/W/車/左",
+   "node": "n167",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -353.66,
+     -84.16
+    ],
+    "car": 2.06,
+    "xw": 2.06,
+    "walk": 0,
+    "where": "walk",
+    "overlap": false,
+    "arm": 6.48
+   },
+   "after": {
+    "pos": [
+     -353.66,
+     -84.16
+    ],
+    "car": 2.06,
+    "xw": 2.06,
+    "walk": 0,
+    "thing": [
+     "街路灯",
+     3.18
+    ],
+    "sweep": 4.78,
+    "overlap": false,
+    "arm": 6.48
+   }
+  },
+  {
+   "id": "n167/W/車/右",
+   "node": "n167",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -349.12,
+     -54.88
+    ],
+    "car": 5.11,
+    "xw": 5.35,
+    "walk": 2.91,
+    "where": "off",
+    "overlap": false,
+    "arm": 9.85
+   },
+   "after": {
+    "pos": [
+     -349.12,
+     -54.88
+    ],
+    "car": 5.11,
+    "xw": 5.35,
+    "walk": 2.91,
+    "thing": [
+     "街路樹",
+     16.81
+    ],
+    "sweep": 9.37,
+    "overlap": false,
+    "arm": 9.85
+   }
+  },
+  {
+   "id": "n167/W/歩/左",
+   "node": "n167",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -404.02,
+     -76.66
+    ],
+    "car": 3.33,
+    "xw": 3.33,
+    "walk": 1.13,
+    "where": "walk",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -404.02,
+     -76.66
+    ],
+    "car": 3.33,
+    "xw": 3.33,
+    "walk": 1.13,
+    "thing": [
+     "街路灯",
+     14.24
+    ],
+    "sweep": 5.81,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n167/W/歩/右",
+   "node": "n167",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -399.4,
+     -46.79
+    ],
+    "car": 2.48,
+    "xw": 2.48,
+    "walk": 0.28,
+    "where": "walk",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -399.4,
+     -46.79
+    ],
+    "car": 2.48,
+    "xw": 2.48,
+    "walk": 0.28,
+    "thing": [
+     "標識",
+     10.29
+    ],
+    "sweep": 4.2,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n168/N/車/左",
+   "node": "n168",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -360.82,
+     154.4
+    ],
+    "car": 0.59,
+    "xw": 0.82,
+    "walk": 1.22,
+    "where": "walk",
+    "overlap": false,
+    "arm": 3.22
+   },
+   "after": {
+    "pos": [
+     -360.82,
+     154.4
+    ],
+    "car": 0.59,
+    "xw": 0.82,
+    "walk": 1.22,
+    "thing": [
+     "街路灯",
+     5.02
+    ],
+    "sweep": 4.75,
+    "overlap": false,
+    "arm": 3.22
+   }
+  },
+  {
+   "id": "n168/N/車/右",
+   "node": "n168",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -370.51,
+     154.95
+    ],
+    "car": 1.22,
+    "xw": 1.32,
+    "walk": 0.59,
+    "where": "walk",
+    "overlap": false,
+    "arm": 3.35
+   },
+   "after": {
+    "pos": [
+     -370.51,
+     154.95
+    ],
+    "car": 1.22,
+    "xw": 1.32,
+    "walk": 0.59,
+    "thing": [
+     "自動販売機",
+     10.56
+    ],
+    "sweep": 5.78,
+    "overlap": false,
+    "arm": 3.35
+   }
+  },
+  {
+   "id": "n168/N/歩/左",
+   "node": "n168",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -362.71,
+     116.04
+    ],
+    "car": 1.29,
+    "xw": 1.29,
+    "walk": 0.51,
+    "where": "walk",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -362.71,
+     116.04
+    ],
+    "car": 1.29,
+    "xw": 1.29,
+    "walk": 0.51,
+    "thing": [
+     "街路樹",
+     11.32
+    ],
+    "sweep": 3.41,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n168/N/歩/右",
+   "node": "n168",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -372.99,
+     116.63
+    ],
+    "car": 1.27,
+    "xw": 1.27,
+    "walk": 0.48,
+    "where": "walk",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -372.99,
+     116.63
+    ],
+    "car": 1.27,
+    "xw": 1.27,
+    "walk": 0.48,
+    "thing": [
+     "街路灯",
+     6.88
+    ],
+    "sweep": 2.73,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n168/S/車/左",
+   "node": "n168",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -373.12,
+     113.2
+    ],
+    "car": 1.11,
+    "xw": 1.23,
+    "walk": 0.69,
+    "where": "walk",
+    "overlap": false,
+    "arm": 3.22
+   },
+   "after": {
+    "pos": [
+     -373.12,
+     113.2
+    ],
+    "car": 1.11,
+    "xw": 1.23,
+    "walk": 0.69,
+    "thing": [
+     "街路灯",
+     3.33
+    ],
+    "sweep": 4.92,
+    "overlap": false,
+    "arm": 3.22
+   }
+  },
+  {
+   "id": "n168/S/車/右",
+   "node": "n168",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -363.45,
+     112.54
+    ],
+    "car": 0.69,
+    "xw": 0.88,
+    "walk": 1.11,
+    "where": "walk",
+    "overlap": false,
+    "arm": 3.35
+   },
+   "after": {
+    "pos": [
+     -363.45,
+     112.54
+    ],
+    "car": 0.69,
+    "xw": 0.88,
+    "walk": 1.11,
+    "thing": [
+     "街路樹",
+     8.14
+    ],
+    "sweep": 6.09,
+    "overlap": false,
+    "arm": 3.35
+   }
+  },
+  {
+   "id": "n168/S/歩/左",
+   "node": "n168",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -370.78,
+     151.91
+    ],
+    "car": 1.36,
+    "xw": 1.36,
+    "walk": 0.57,
+    "where": "walk",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -370.78,
+     151.91
+    ],
+    "car": 1.36,
+    "xw": 1.36,
+    "walk": 0.57,
+    "thing": [
+     "街路灯",
+     12.64
+    ],
+    "sweep": 3.46,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n168/S/歩/右",
+   "node": "n168",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -360.5,
+     151.21
+    ],
+    "car": 1.2,
+    "xw": 1.2,
+    "walk": 0.42,
+    "where": "walk",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -360.5,
+     151.21
+    ],
+    "car": 1.2,
+    "xw": 1.2,
+    "walk": 0.42,
+    "thing": [
+     "街路灯",
+     8.35
+    ],
+    "sweep": 2.72,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n168/W/車/左",
+   "node": "n168",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -361.81,
+     123.17
+    ],
+    "car": 1.54,
+    "xw": 4.96,
+    "walk": 3.87,
+    "where": "外",
+    "overlap": false,
+    "arm": 3.23
+   },
+   "after": {
+    "pos": [
+     -361.81,
+     123.17
+    ],
+    "car": 1.54,
+    "xw": 4.96,
+    "walk": 3.87,
+    "thing": [
+     "街路灯",
+     17.07
+    ],
+    "sweep": 3.11,
+    "overlap": false,
+    "arm": 3.23
+   }
+  },
+  {
+   "id": "n168/W/車/右",
+   "node": "n168",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -360.96,
+     144.1
+    ],
+    "car": 1.03,
+    "xw": 4.39,
+    "walk": 3.53,
+    "where": "外",
+    "overlap": false,
+    "arm": 6.6
+   },
+   "after": {
+    "pos": [
+     -360.96,
+     144.1
+    ],
+    "car": 1.03,
+    "xw": 4.39,
+    "walk": 3.53,
+    "thing": [
+     "街路灯",
+     15.31
+    ],
+    "sweep": 2.58,
+    "overlap": false,
+    "arm": 6.6
+   }
+  },
+  {
+   "id": "n168/W/歩/左",
+   "node": "n168",
+   "state": "moved",
+   "before": {
+    "pos": [
+     -374.45,
+     123.38
+    ],
+    "car": -0.14,
+    "xw": 5.36,
+    "walk": 3.64,
+    "where": "外",
+    "overlap": true,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -381.92,
+     123.76
+    ],
+    "car": 1.17,
+    "xw": 1.88,
+    "walk": 1.08,
+    "thing": [
+     "街路灯",
+     16.75
+    ],
+    "sweep": 2.55,
+    "overlap": false,
+    "arm": null
+   },
+   "rejected": {
+    "横断歩道から遠い": 175,
+    "歩く線": 9
+   }
+  },
+  {
+   "id": "n168/W/歩/右",
+   "node": "n168",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -373.58,
+     144.92
+    ],
+    "car": 0.24,
+    "xw": 5.81,
+    "walk": 3.95,
+    "where": "外",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -373.58,
+     144.92
+    ],
+    "car": 0.24,
+    "xw": 5.81,
+    "walk": 3.95,
+    "thing": [
+     "自動販売機",
+     18.07
+    ],
+    "sweep": 1.89,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n206/E/車/左",
+   "node": "n206",
+   "state": "moved",
+   "before": {
+    "pos": [
+     -500.47,
+     151.86
+    ],
+    "car": -1.97,
+    "xw": 1.56,
+    "walk": 3.77,
+    "where": "lane",
+    "overlap": true,
+    "arm": 3.23
+   },
+   "after": {
+    "pos": [
+     -500.26,
+     154.28
+    ],
+    "car": 0.45,
+    "xw": 1.78,
+    "walk": 1.35,
+    "thing": [
+     "街路灯",
+     3.84
+    ],
+    "sweep": 5.79,
+    "overlap": false,
+    "arm": 5.65
+   },
+   "rejected": {
+    "腕が長い": 513,
+    "歩く線": 16,
+    "反対側": 180
+   }
+  },
+  {
+   "id": "n206/E/車/右",
+   "node": "n206",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -501.32,
+     130.93
+    ],
+    "car": 2.99,
+    "xw": 2.99,
+    "walk": 0.79,
+    "where": "walk",
+    "overlap": false,
+    "arm": 6.6
+   },
+   "after": {
+    "pos": [
+     -501.32,
+     130.93
+    ],
+    "car": 2.99,
+    "xw": 2.99,
+    "walk": 0.79,
+    "thing": [
+     "街路樹",
+     12.51
+    ],
+    "sweep": 5.86,
+    "overlap": false,
+    "arm": 6.6
+   }
+  },
+  {
+   "id": "n206/E/歩/左",
+   "node": "n206",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -457.5,
+     150.42
+    ],
+    "car": 3.38,
+    "xw": 3.38,
+    "walk": 1.18,
+    "where": "walk",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -457.5,
+     150.42
+    ],
+    "car": 3.38,
+    "xw": 3.38,
+    "walk": 1.18,
+    "thing": [
+     "街路樹",
+     14.83
+    ],
+    "sweep": 4.94,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n206/E/歩/右",
+   "node": "n206",
+   "state": "moved",
+   "before": {
+    "pos": [
+     -458.38,
+     128.89
+    ],
+    "car": -0.82,
+    "xw": -0.82,
+    "walk": 0.41,
+    "where": "lane",
+    "overlap": true,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -458.63,
+     127.7
+    ],
+    "car": 0.38,
+    "xw": 0.38,
+    "walk": 0.62,
+    "thing": [
+     "街路灯",
+     9.21
+    ],
+    "sweep": 1.72,
+    "overlap": false,
+    "arm": null
+   },
+   "rejected": {
+    "歩く線": 2,
+    "横断歩道から遠い": 180
+   }
+  },
+  {
+   "id": "n206/W/車/左",
+   "node": "n206",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -455.88,
+     126.28
+    ],
+    "car": 1.61,
+    "xw": 1.61,
+    "walk": 0.19,
+    "where": "walk",
+    "overlap": false,
+    "arm": 3.22
+   },
+   "after": {
+    "pos": [
+     -455.88,
+     126.28
+    ],
+    "car": 1.61,
+    "xw": 1.61,
+    "walk": 0.19,
+    "thing": [
+     "街路灯",
+     6.37
+    ],
+    "sweep": 4.3,
+    "overlap": false,
+    "arm": 3.22
+   }
+  },
+  {
+   "id": "n206/W/車/右",
+   "node": "n206",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -452.7,
+     147.65
+    ],
+    "car": 0.72,
+    "xw": 1.78,
+    "walk": 1.07,
+    "where": "walk",
+    "overlap": false,
+    "arm": 6.6
+   },
+   "after": {
+    "pos": [
+     -452.7,
+     147.65
+    ],
+    "car": 0.72,
+    "xw": 1.78,
+    "walk": 1.07,
+    "thing": [
+     "街路樹",
+     9.58
+    ],
+    "sweep": 6.35,
+    "overlap": false,
+    "arm": 6.6
+   }
+  },
+  {
+   "id": "n206/W/歩/左",
+   "node": "n206",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -499.62,
+     132.49
+    ],
+    "car": 1.28,
+    "xw": 1.28,
+    "walk": 0.74,
+    "where": "walk",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -499.62,
+     132.49
+    ],
+    "car": 1.28,
+    "xw": 1.28,
+    "walk": 0.74,
+    "thing": [
+     "街路樹",
+     13.91
+    ],
+    "sweep": 3.55,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n206/W/歩/右",
+   "node": "n206",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -496.35,
+     154.45
+    ],
+    "car": 1.28,
+    "xw": 1.28,
+    "walk": 0.74,
+    "where": "walk",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -496.35,
+     154.45
+    ],
+    "car": 1.28,
+    "xw": 1.28,
+    "walk": 0.74,
+    "thing": [
+     "街路灯",
+     7.85
+    ],
+    "sweep": 3.08,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n206/N/車/左",
+   "node": "n206",
+   "state": "moved",
+   "before": {
+    "pos": [
+     -461.45,
+     161.77
+    ],
+    "car": -1.71,
+    "xw": 1.75,
+    "walk": 3.51,
+    "where": "lane",
+    "overlap": true,
+    "arm": 6.47
+   },
+   "after": {
+    "pos": [
+     -459.36,
+     161.23
+    ],
+    "car": 0.45,
+    "xw": 1.87,
+    "walk": 1.35,
+    "thing": [
+     "街路灯",
+     4.21
+    ],
+    "sweep": 5.88,
+    "overlap": false,
+    "arm": 8.63
+   },
+   "rejected": {
+    "腕が長い": 695,
+    "歩く線": 16,
+    "反対側": 13
+   }
+  },
+  {
+   "id": "n206/N/車/右",
+   "node": "n206",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -485.53,
+     166.16
+    ],
+    "car": 3.34,
+    "xw": 3.34,
+    "walk": 1.14,
+    "where": "walk",
+    "overlap": false,
+    "arm": 9.85
+   },
+   "after": {
+    "pos": [
+     -485.53,
+     166.16
+    ],
+    "car": 3.34,
+    "xw": 3.34,
+    "walk": 1.14,
+    "thing": [
+     "街路樹",
+     11.69
+    ],
+    "sweep": 6.11,
+    "overlap": false,
+    "arm": 9.85
+   }
+  },
+  {
+   "id": "n206/N/歩/左",
+   "node": "n206",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -469.13,
+     117.96
+    ],
+    "car": 1.28,
+    "xw": 1.28,
+    "walk": 0.49,
+    "where": "walk",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -469.13,
+     117.96
+    ],
+    "car": 1.28,
+    "xw": 1.28,
+    "walk": 0.49,
+    "thing": [
+     "街路樹",
+     14.21
+    ],
+    "sweep": 3.3,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n206/N/歩/右",
+   "node": "n206",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -493.79,
+     122.45
+    ],
+    "car": 1.28,
+    "xw": 1.28,
+    "walk": 0.49,
+    "where": "walk",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -493.79,
+     122.45
+    ],
+    "car": 1.28,
+    "xw": 1.28,
+    "walk": 0.49,
+    "thing": [
+     "街路灯",
+     8.39
+    ],
+    "sweep": 2.85,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n206/S/車/左",
+   "node": "n206",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -496.32,
+     121.1
+    ],
+    "car": 3.44,
+    "xw": 3.44,
+    "walk": 1.24,
+    "where": "walk",
+    "overlap": false,
+    "arm": 6.47
+   },
+   "after": {
+    "pos": [
+     -496.32,
+     121.1
+    ],
+    "car": 3.44,
+    "xw": 3.44,
+    "walk": 1.24,
+    "thing": [
+     "街路灯",
+     7.07
+    ],
+    "sweep": 5.66,
+    "overlap": false,
+    "arm": 6.47
+   }
+  },
+  {
+   "id": "n206/S/車/右",
+   "node": "n206",
+   "state": "moved",
+   "before": {
+    "pos": [
+     -472.75,
+     114.12
+    ],
+    "car": -1.67,
+    "xw": 1.76,
+    "walk": 3.47,
+    "where": "lane",
+    "overlap": true,
+    "arm": 9.85
+   },
+   "after": {
+    "pos": [
+     -470.72,
+     113.4
+    ],
+    "car": 0.45,
+    "xw": 2.16,
+    "walk": 1.35,
+    "thing": [
+     "街路樹",
+     9.31
+    ],
+    "sweep": 6.97,
+    "overlap": false,
+    "arm": 12
+   },
+   "rejected": {
+    "腕が長い": 702,
+    "歩く線": 3,
+    "反対側": 13
+   }
+  },
+  {
+   "id": "n206/S/歩/左",
+   "node": "n206",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -484.01,
+     163.72
+    ],
+    "car": 1.28,
+    "xw": 1.28,
+    "walk": 0.48,
+    "where": "walk",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -484.01,
+     163.72
+    ],
+    "car": 1.28,
+    "xw": 1.28,
+    "walk": 0.48,
+    "thing": [
+     "街路樹",
+     13.58
+    ],
+    "sweep": 3.25,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n206/S/歩/右",
+   "node": "n206",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -459.87,
+     156.57
+    ],
+    "car": 1.28,
+    "xw": 1.28,
+    "walk": 0.48,
+    "where": "walk",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -459.87,
+     156.57
+    ],
+    "car": 1.28,
+    "xw": 1.28,
+    "walk": 0.48,
+    "thing": [
+     "街路灯",
+     9.02
+    ],
+    "sweep": 2.81,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n211/W/車/左",
+   "node": "n211",
+   "state": "moved",
+   "before": {
+    "pos": [
+     -650.96,
+     -220.89
+    ],
+    "car": -2.45,
+    "xw": 1.31,
+    "walk": 3.81,
+    "where": "lane",
+    "overlap": true,
+    "arm": 4.85
+   },
+   "after": {
+    "pos": [
+     -651.16,
+     -223.8
+    ],
+    "car": 0.45,
+    "xw": 1.74,
+    "walk": 1.35,
+    "thing": [
+     "街路灯",
+     3.88
+    ],
+    "sweep": 5.76,
+    "overlap": false,
+    "arm": 7.77
+   },
+   "rejected": {
+    "腕が長い": 849,
+    "歩く線": 14,
+    "反対側": 397
+   }
+  },
+  {
+   "id": "n211/W/車/右",
+   "node": "n211",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -648.99,
+     -201.5
+    ],
+    "car": 4.17,
+    "xw": 4.17,
+    "walk": 1.97,
+    "where": "off",
+    "overlap": false,
+    "arm": 6.6
+   },
+   "after": {
+    "pos": [
+     -648.99,
+     -201.5
+    ],
+    "car": 4.17,
+    "xw": 4.17,
+    "walk": 1.97,
+    "thing": [
+     "街路樹",
+     12.03
+    ],
+    "sweep": 7.44,
+    "overlap": false,
+    "arm": 6.6
+   }
+  },
+  {
+   "id": "n211/W/歩/左",
+   "node": "n211",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -689.88,
+     -217.23
+    ],
+    "car": 2.75,
+    "xw": 2.75,
+    "walk": 0.55,
+    "where": "walk",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -689.88,
+     -217.23
+    ],
+    "car": 2.75,
+    "xw": 2.75,
+    "walk": 0.55,
+    "thing": [
+     "街路灯",
+     12.15
+    ],
+    "sweep": 4.28,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n211/W/歩/右",
+   "node": "n211",
+   "state": "moved",
+   "before": {
+    "pos": [
+     -687.85,
+     -197.25
+    ],
+    "car": -0.19,
+    "xw": -0.19,
+    "walk": 1.11,
+    "where": "shoulder",
+    "overlap": true,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -686.07,
+     -196.86
+    ],
+    "car": 0.38,
+    "xw": 0.51,
+    "walk": 1.64,
+    "thing": [
+     "標識",
+     12.71
+    ],
+    "sweep": 1.66,
+    "overlap": false,
+    "arm": null
+   },
+   "rejected": {
+    "横断歩道から遠い": 118,
+    "歩く線": 15
+   }
+  },
+  {
+   "id": "n211/E/車/左",
+   "node": "n211",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -691.27,
+     -195.24
+    ],
+    "car": 1.39,
+    "xw": 1.39,
+    "walk": 0.41,
+    "where": "walk",
+    "overlap": false,
+    "arm": 4.85
+   },
+   "after": {
+    "pos": [
+     -691.27,
+     -195.24
+    ],
+    "car": 1.39,
+    "xw": 1.39,
+    "walk": 0.41,
+    "thing": [
+     "標識",
+     7.29
+    ],
+    "sweep": 4.37,
+    "overlap": false,
+    "arm": 4.85
+   }
+  },
+  {
+   "id": "n211/E/車/右",
+   "node": "n211",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -694.95,
+     -214.38
+    ],
+    "car": 0.33,
+    "xw": 1.37,
+    "walk": 1.47,
+    "where": "walk",
+    "overlap": false,
+    "arm": 6.6
+   },
+   "after": {
+    "pos": [
+     -694.95,
+     -214.38
+    ],
+    "car": 0.33,
+    "xw": 1.37,
+    "walk": 1.47,
+    "thing": [
+     "街路灯",
+     6.44
+    ],
+    "sweep": 6.79,
+    "overlap": false,
+    "arm": 6.6
+   }
+  },
+  {
+   "id": "n211/E/歩/左",
+   "node": "n211",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -650.35,
+     -202.81
+    ],
+    "car": 2.71,
+    "xw": 2.71,
+    "walk": 0.51,
+    "where": "walk",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -650.35,
+     -202.81
+    ],
+    "car": 2.71,
+    "xw": 2.71,
+    "walk": 0.51,
+    "thing": [
+     "街路樹",
+     12.94
+    ],
+    "sweep": 5.56,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n211/E/歩/右",
+   "node": "n211",
+   "state": "moved",
+   "before": {
+    "pos": [
+     -654.15,
+     -222.53
+    ],
+    "car": -0.15,
+    "xw": -0.15,
+    "walk": 1.23,
+    "where": "shoulder",
+    "overlap": true,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -652.59,
+     -223.37
+    ],
+    "car": 0.38,
+    "xw": 0.56,
+    "walk": 1.65,
+    "thing": [
+     "街路灯",
+     5.51
+    ],
+    "sweep": 4.31,
+    "overlap": false,
+    "arm": null
+   },
+   "rejected": {
+    "歩く線": 12,
+    "横断歩道から遠い": 487
+   }
+  },
+  {
+   "id": "n212/W/車/左",
+   "node": "n212",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -523.82,
+     -242.36
+    ],
+    "car": 10.1,
+    "xw": 10.58,
+    "walk": 7.9,
+    "where": "外",
+    "overlap": false,
+    "arm": 3.22
+   },
+   "after": {
+    "pos": [
+     -523.82,
+     -242.36
+    ],
+    "car": 10.1,
+    "xw": 10.58,
+    "walk": 7.9,
+    "thing": [
+     "街路灯",
+     14.11
+    ],
+    "sweep": 12.37,
+    "overlap": false,
+    "arm": 3.22
+   }
+  },
+  {
+   "id": "n212/W/車/右",
+   "node": "n212",
+   "state": "moved",
+   "before": {
+    "pos": [
+     -520.59,
+     -223.13
+    ],
+    "car": -6.98,
+    "xw": 3.82,
+    "walk": 6.32,
+    "where": "lane",
+    "overlap": true,
+    "arm": 6.6
+   },
+   "after": {
+    "pos": [
+     -517.58,
+     -229.96
+    ],
+    "car": 0.37,
+    "xw": 5.1,
+    "walk": 1.35,
+    "thing": [
+     "街路灯",
+     0.47
+    ],
+    "sweep": 9.05,
+    "overlap": false,
+    "arm": 4.12
+   },
+   "rejected": {
+    "反対側": 392,
+    "腕が長い": 895
+   }
+  },
+  {
+   "id": "n212/W/歩/左",
+   "node": "n212",
+   "state": "moved",
+   "before": {
+    "pos": [
+     -578.88,
+     -233.41
+    ],
+    "car": -3.7,
+    "xw": 4.04,
+    "walk": 5.72,
+    "where": "lane",
+    "overlap": true,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -577.19,
+     -237.89
+    ],
+    "car": 0.38,
+    "xw": 1.58,
+    "walk": 1.64,
+    "thing": [
+     "街路灯",
+     6.9
+    ],
+    "sweep": 6.6,
+    "overlap": false,
+    "arm": null
+   },
+   "rejected": {
+    "横断歩道から遠い": 200
+   }
+  },
+  {
+   "id": "n212/W/歩/右",
+   "node": "n212",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -575.55,
+     -213.6
+    ],
+    "car": 6.25,
+    "xw": 7.71,
+    "walk": 4.05,
+    "where": "off",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -575.55,
+     -213.6
+    ],
+    "car": 6.25,
+    "xw": 7.71,
+    "walk": 4.05,
+    "thing": [
+     "車止め",
+     3.18
+    ],
+    "sweep": 10.99,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n212/S/車/左",
+   "node": "n212",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -569.05,
+     -252.75
+    ],
+    "car": 11.85,
+    "xw": 12.63,
+    "walk": 10.3,
+    "where": "外",
+    "overlap": false,
+    "arm": 6.48
+   },
+   "after": {
+    "pos": [
+     -569.05,
+     -252.75
+    ],
+    "car": 11.85,
+    "xw": 12.63,
+    "walk": 10.3,
+    "thing": [
+     "街路灯",
+     18.47
+    ],
+    "sweep": 13.59,
+    "overlap": false,
+    "arm": 6.48
+   }
+  },
+  {
+   "id": "n212/S/車/右",
+   "node": "n212",
+   "state": "moved",
+   "before": {
+    "pos": [
+     -545.36,
+     -257.82
+    ],
+    "car": -6.57,
+    "xw": 6.65,
+    "walk": 8.24,
+    "where": "lane",
+    "overlap": true,
+    "arm": 9.85
+   },
+   "after": {
+    "pos": [
+     -553.97,
+     -256.19
+    ],
+    "car": 0.32,
+    "xw": 1.37,
+    "walk": 1.35,
+    "thing": [
+     "街路灯",
+     4.28
+    ],
+    "sweep": 5.37,
+    "overlap": false,
+    "arm": 1.11
+   },
+   "rejected": {
+    "反対側": 264,
+    "腕が長い": 630
+   }
+  },
+  {
+   "id": "n212/S/歩/左",
+   "node": "n212",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -558.3,
+     -201.04
+    ],
+    "car": 3.45,
+    "xw": 3.45,
+    "walk": 1.25,
+    "where": "walk",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -558.3,
+     -201.04
+    ],
+    "car": 3.45,
+    "xw": 3.45,
+    "walk": 1.25,
+    "thing": [
+     "街路灯",
+     5.91
+    ],
+    "sweep": 5.58,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n212/S/歩/右",
+   "node": "n212",
+   "state": "moved",
+   "before": {
+    "pos": [
+     -534.02,
+     -206.24
+    ],
+    "car": -0.89,
+    "xw": -0.89,
+    "walk": 0.38,
+    "where": "lane",
+    "overlap": true,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -532.79,
+     -206.54
+    ],
+    "car": 0.37,
+    "xw": 0.37,
+    "walk": 0.34,
+    "thing": [
+     "標識",
+     10.15
+    ],
+    "sweep": 2.19,
+    "overlap": false,
+    "arm": null
+   },
+   "rejected": {
+    "横断歩道から遠い": 160
+   }
+  },
+  {
+   "id": "n212/N/車/左",
+   "node": "n212",
+   "state": "moved",
+   "before": {
+    "pos": [
+     -550.93,
+     -202.34
+    ],
+    "car": -4.24,
+    "xw": -2.1,
+    "walk": 0.4,
+    "where": "lane",
+    "overlap": true,
+    "arm": 6.47
+   },
+   "after": {
+    "pos": [
+     -556.08,
+     -204.61
+    ],
+    "car": 0.33,
+    "xw": 0.37,
+    "walk": 1.35,
+    "thing": [
+     "街路灯",
+     8.03
+    ],
+    "sweep": 1.88,
+    "overlap": false,
+    "arm": 0.93
+   },
+   "rejected": {
+    "腕が長い": 246,
+    "街路灯": 18,
+    "歩く線": 13,
+    "反対側": 288
+   }
+  },
+  {
+   "id": "n212/N/車/右",
+   "node": "n212",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -572.43,
+     -213.5
+    ],
+    "car": 6.71,
+    "xw": 6.87,
+    "walk": 4.51,
+    "where": "外",
+    "overlap": false,
+    "arm": 9.85
+   },
+   "after": {
+    "pos": [
+     -572.43,
+     -213.5
+    ],
+    "car": 6.71,
+    "xw": 6.87,
+    "walk": 4.51,
+    "thing": [
+     "車止め",
+     6
+    ],
+    "sweep": 9.66,
+    "overlap": false,
+    "arm": 9.85
+   }
+  },
+  {
+   "id": "n212/N/歩/左",
+   "node": "n212",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -531.5,
+     -239.13
+    ],
+    "car": 5,
+    "xw": 5,
+    "walk": 2.8,
+    "where": "off",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -531.5,
+     -239.13
+    ],
+    "car": 5,
+    "xw": 5,
+    "walk": 2.8,
+    "thing": [
+     "街路灯",
+     17.25
+    ],
+    "sweep": 6.53,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n212/N/歩/右",
+   "node": "n212",
+   "state": "moved",
+   "before": {
+    "pos": [
+     -553.54,
+     -250.57
+    ],
+    "car": -2.44,
+    "xw": -1.88,
+    "walk": 0.62,
+    "where": "lane",
+    "overlap": true,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -557.07,
+     -249.89
+    ],
+    "car": 0.38,
+    "xw": 0.52,
+    "walk": 1.65,
+    "thing": [
+     "街路灯",
+     11.45
+    ],
+    "sweep": 1.55,
+    "overlap": false,
+    "arm": null
+   },
+   "rejected": {
+    "横断歩道から遠い": 175
+   }
+  },
+  {
+   "id": "n212/E/車/左",
+   "node": "n212",
+   "state": "moved",
+   "before": {
+    "pos": [
+     -576.99,
+     -225.53
+    ],
+    "car": -5.82,
+    "xw": 3.41,
+    "walk": 5.91,
+    "where": "lane",
+    "overlap": true,
+    "arm": 4.85
+   },
+   "after": {
+    "pos": [
+     -578.44,
+     -218.87
+    ],
+    "car": 0.45,
+    "xw": 6.12,
+    "walk": 1.27,
+    "thing": [
+     "標識",
+     1.5
+    ],
+    "sweep": 9.89,
+    "overlap": false,
+    "arm": 11.66
+   },
+   "rejected": {
+    "反対側": 1164,
+    "腕が長い": 1139,
+    "標識": 2
+   }
+  },
+  {
+   "id": "n212/E/車/右",
+   "node": "n212",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -572.79,
+     -242.12
+    ],
+    "car": 3.54,
+    "xw": 3.54,
+    "walk": 1.34,
+    "where": "walk",
+    "overlap": false,
+    "arm": 6.6
+   },
+   "after": {
+    "pos": [
+     -572.79,
+     -242.12
+    ],
+    "car": 3.54,
+    "xw": 3.54,
+    "walk": 1.34,
+    "thing": [
+     "街路灯",
+     12.29
+    ],
+    "sweep": 5.21,
+    "overlap": false,
+    "arm": 6.6
+   }
+  },
+  {
+   "id": "n212/E/歩/左",
+   "node": "n212",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -533.16,
+     -214.11
+    ],
+    "car": 1.37,
+    "xw": 3.59,
+    "walk": 1.32,
+    "where": "walk",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -533.16,
+     -214.11
+    ],
+    "car": 1.37,
+    "xw": 3.59,
+    "walk": 1.32,
+    "thing": [
+     "街路樹",
+     16.88
+    ],
+    "sweep": 2.37,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n212/E/歩/右",
+   "node": "n212",
+   "state": "moved",
+   "before": {
+    "pos": [
+     -528.81,
+     -231.27
+    ],
+    "car": -0.96,
+    "xw": 0.71,
+    "walk": 2.98,
+    "where": "交差点の中",
+    "overlap": true,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -528.12,
+     -232.48
+    ],
+    "car": 0.38,
+    "xw": 0.51,
+    "walk": 1.64,
+    "thing": [
+     "街路灯",
+     11.45
+    ],
+    "sweep": 1.73,
+    "overlap": false,
+    "arm": null
+   },
+   "rejected": {
+    "横断歩道から遠い": 170
+   }
+  },
+  {
+   "id": "n217/N/車/左",
+   "node": "n217",
+   "state": "manual",
+   "before": {
+    "pos": [
+     -492.88,
+     -22.81
+    ],
+    "car": 5.53,
+    "xw": 5.58,
+    "walk": 3.33,
+    "where": "off",
+    "overlap": false,
+    "arm": 6.47
+   },
+   "after": {
+    "pos": [
+     -497.7,
+     -21.1
+    ],
+    "car": 0.47,
+    "xw": 0.84,
+    "walk": 1.34,
+    "thing": [
+     "標識",
+     6.27
+    ],
+    "sweep": 4.78,
+    "overlap": false,
+    "arm": 1.55
+   }
+  },
+  {
+   "id": "n217/N/車/右",
+   "node": "n217",
+   "state": "shared",
+   "with": "n217/N/車/左",
+   "before": {
+    "pos": [
+     -516.57,
+     -17.74
+    ],
+    "car": -3.97,
+    "xw": 1.39,
+    "walk": 3.89,
+    "where": "lane",
+    "overlap": true,
+    "arm": 9.85
+   },
+   "after": {
+    "pos": [
+     -497.7,
+     -21.1
+    ],
+    "car": 0.47,
+    "xw": 0.84,
+    "walk": 1.34,
+    "thing": [
+     "標識",
+     6.27
+    ],
+    "sweep": 4.78,
+    "overlap": false,
+    "arm": 9.33
+   },
+   "rejected": {
+    "腕が長い": 1063,
+    "車道": 9,
+    "横断歩道": 3
+   }
+  },
+  {
+   "id": "n217/N/歩/左",
+   "node": "n217",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -501.68,
+     -65.4
+    ],
+    "car": 1.28,
+    "xw": 1.28,
+    "walk": 0.74,
+    "where": "walk",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -501.68,
+     -65.4
+    ],
+    "car": 1.28,
+    "xw": 1.28,
+    "walk": 0.74,
+    "thing": [
+     "地下通路の入口",
+     16.57
+    ],
+    "sweep": 2.64,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n217/N/歩/右",
+   "node": "n217",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -525.96,
+     -60.2
+    ],
+    "car": 1.28,
+    "xw": 1.28,
+    "walk": 0.74,
+    "where": "walk",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -525.96,
+     -60.2
+    ],
+    "car": 1.28,
+    "xw": 1.28,
+    "walk": 0.74,
+    "thing": [
+     "車止め",
+     9.5
+    ],
+    "sweep": 2.64,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n217/S/車/左",
+   "node": "n217",
+   "state": "moved",
+   "before": {
+    "pos": [
+     -525.19,
+     -67.2
+    ],
+    "car": -1.01,
+    "xw": 1.4,
+    "walk": 2.82,
+    "where": "lane",
+    "overlap": true,
+    "arm": 6.47
+   },
+   "after": {
+    "pos": [
+     -526.61,
+     -66.83
+    ],
+    "car": 0.45,
+    "xw": 1.43,
+    "walk": 1.36,
+    "thing": [
+     "街路灯",
+     4.21
+    ],
+    "sweep": 5.44,
+    "overlap": false,
+    "arm": 7.93
+   },
+   "rejected": {
+    "腕が長い": 823,
+    "歩く線": 16
+   }
+  },
+  {
+   "id": "n217/S/車/右",
+   "node": "n217",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -500.94,
+     -70.45
+    ],
+    "car": 2.99,
+    "xw": 2.99,
+    "walk": 0.79,
+    "where": "walk",
+    "overlap": false,
+    "arm": 9.85
+   },
+   "after": {
+    "pos": [
+     -500.94,
+     -70.45
+    ],
+    "car": 2.99,
+    "xw": 2.99,
+    "walk": 0.79,
+    "thing": [
+     "街路樹",
+     11.85
+    ],
+    "sweep": 6.02,
+    "overlap": false,
+    "arm": 9.85
+   }
+  },
+  {
+   "id": "n217/S/歩/左",
+   "node": "n217",
+   "state": "moved",
+   "before": {
+    "pos": [
+     -519.04,
+     -19.08
+    ],
+    "car": -1.71,
+    "xw": -0.03,
+    "walk": 2.47,
+    "where": "lane",
+    "overlap": true,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -521.05,
+     -18.44
+    ],
+    "car": 0.37,
+    "xw": 0.47,
+    "walk": 1.65,
+    "thing": [
+     "街路灯",
+     7.01
+    ],
+    "sweep": 5.88,
+    "overlap": false,
+    "arm": null
+   },
+   "rejected": {
+    "横断歩道から遠い": 524
+   }
+  },
+  {
+   "id": "n217/S/歩/右",
+   "node": "n217",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -494.19,
+     -22.41
+    ],
+    "car": 4.24,
+    "xw": 4.3,
+    "walk": 2.04,
+    "where": "off",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -494.19,
+     -22.41
+    ],
+    "car": 4.24,
+    "xw": 4.3,
+    "walk": 2.04,
+    "thing": [
+     "標識",
+     7.93
+    ],
+    "sweep": 6.67,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n217/E/車/左",
+   "node": "n217",
+   "state": "moved",
+   "before": {
+    "pos": [
+     -520.88,
+     -25.26
+    ],
+    "car": -0.71,
+    "xw": 1.12,
+    "walk": 2.67,
+    "where": "交差点の中",
+    "overlap": true,
+    "arm": 4.85
+   },
+   "after": {
+    "pos": [
+     -522.24,
+     -25.4
+    ],
+    "car": 0.42,
+    "xw": 1.55,
+    "walk": 1.51,
+    "thing": [
+     "街路灯",
+     13.93
+    ],
+    "sweep": 1.94,
+    "overlap": false,
+    "arm": 4.58
+   },
+   "rejected": {
+    "腕が長い": 318,
+    "歩く線": 14,
+    "車道": 3,
+    "反対側": 459
+   }
+  },
+  {
+   "id": "n217/E/車/右",
+   "node": "n217",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -527.71,
+     -54.09
+    ],
+    "car": 3.43,
+    "xw": 6.77,
+    "walk": 4.97,
+    "where": "外",
+    "overlap": false,
+    "arm": 9.85
+   },
+   "after": {
+    "pos": [
+     -527.71,
+     -54.09
+    ],
+    "car": 3.43,
+    "xw": 6.77,
+    "walk": 4.97,
+    "thing": [
+     "車止め",
+     14.51
+    ],
+    "sweep": 5.42,
+    "overlap": false,
+    "arm": 9.85
+   }
+  },
+  {
+   "id": "n217/E/歩/左",
+   "node": "n217",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -489.8,
+     -32.31
+    ],
+    "car": 4.23,
+    "xw": 5.45,
+    "walk": 3.31,
+    "where": "外",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -489.8,
+     -32.31
+    ],
+    "car": 4.23,
+    "xw": 5.45,
+    "walk": 3.31,
+    "thing": [
+     "街路樹",
+     18.54
+    ],
+    "sweep": 5.63,
+    "overlap": false,
+    "arm": null
+   }
+  },
+  {
+   "id": "n217/E/歩/右",
+   "node": "n217",
+   "state": "ok",
+   "before": {
+    "pos": [
+     -496.77,
+     -61.73
+    ],
+    "car": 1.21,
+    "xw": 3.63,
+    "walk": 2.58,
+    "where": "外",
+    "overlap": false,
+    "arm": null
+   },
+   "after": {
+    "pos": [
+     -496.77,
+     -61.73
+    ],
+    "car": 1.21,
+    "xw": 3.63,
+    "walk": 2.58,
+    "thing": [
+     "地下通路の入口",
+     13.12
+    ],
+    "sweep": 2.53,
+    "overlap": false,
+    "arm": null
+   }
+  }
+ ]
+}

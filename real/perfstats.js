@@ -28,6 +28,7 @@ export function perfText(r) {
   L.push(`条件：${c.region}／${c.stage} ${c.stageName}／${c.envName}／交通量 ${c.trafficName}／シード ${c.seed}／${c.view === 'cockpit' ? '運転席' : '第三者視点'}／画質 ${c.quality}／${c.auto ? 'お手本の自動運転' : '手動'}`);
   L.push(`画面：${d.window}　DPR ${d.dpr}　描画 ${d.renderMin === d.renderMax ? d.renderMin : d.renderMin + '〜' + d.renderMax}（動的解像度 ${d.dynamicResolution ? 'あり' : 'なし'}・変化 ${d.resolutionChanges}回${d.fpsGoal ? '・目標 ' + d.fpsGoal + 'fps' : ''}）${d.hudBlur ? '　枠のぼかしあり' : ''}`);
   L.push(`端末：${r.device.ua}`, `GPU：${r.device.gpu || '未取得'}${r.device.softwareRenderer ? '　※ソフトウェア描画。実機の速さではない' : ''}`);
+  L.push(`設定（選んだ値→実際）：街並み ${c.streetWanted}→${c.street}　信号の柱 ${c.polesWanted}→${c.poles}`);
   if (c.streetWanted === 'pilot') L.push(`街並み：${c.street === 'pilot' ? '試作 11C-1（' + c.streetParts.join('・') + '）' : '今まで（試作は使えず：' + (c.streetError || c.streetSkipped) + '）'}`);
   if (c.cockpit) L.push(`車内：${c.cockpit === 'real' ? '新しい運転席' + (c.finish ? '・仕上げ' + c.finish : '') : '今までの運転席'}（指定 ${c.cockpitWanted}${c.cockpitError ? '・読み込めず：' + c.cockpitError : ''}）　車内を描いたコマ ${c.cockpitDrawnFrames}　ミラー ${c.mirrorPlace}　頭の動き ${c.headMotion}`);
   if (r.clock) L.push(`計算：1/${r.clock.hz}秒ずつ　${r.clock.ticks}回　1コマ最大 ${r.clock.maxPerFrame}回　捨てた時間 ${r.clock.droppedSec}秒`);
