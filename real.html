@@ -492,7 +492,7 @@ body.seatLR #mirL{left:calc(24px + 15vw)}/* 右を見ている間は、車内の
 <script>window.THREE||document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>')</script>
 <script type="module">delete window.__THREE__;/* 古い three.js と並べて使うので、二重読み込みの警告を消す */import("#main").then(m=>{window.REALGFX=m;window.dispatchEvent(new Event("realgfx"));}).catch(e=>{window.REALGFX={error:String(e&&e.message||e)};window.dispatchEvent(new Event("realgfx"));});</script>
 <script>window.REAL_PLATEAU=true;/* 変換した PLATEAU の建物があるときだけ読む */</script>
-<script>window.REAL_REGIONS=[{"id":"yokohama_mm","name":"横浜みなとみらい","lead":"横浜市の、みなとみらい中央地区と周辺。広い道路が格子状に並ぶ、約1km四方の地域です。","courses":2}];/* tools/region/ で作った地域 */window.REAL_FLEETVER="661e1da1";window.REAL_CARVER="02cfc598";window.REAL_BUILD="1cbc7eab92";</script>
+<script>window.REAL_REGIONS=[{"id":"yokohama_mm","name":"横浜みなとみらい","lead":"横浜市の、みなとみらい中央地区と周辺。広い道路が格子状に並ぶ、約1km四方の地域です。","courses":2}];/* tools/region/ で作った地域 */window.REAL_FLEETVER="661e1da1";window.REAL_CARVER="02cfc598";window.REAL_BUILD="e7e5c7eb0d";</script>
 <script>
 (function(){
 // ===== 00_boot.js : 起動の確認と、起動・実行中の問題の表示 =====
@@ -7525,9 +7525,13 @@ const TAI=(()=>{const want=new URLSearchParams(location.search).get('trafficAI')
   // 自由走行の地図の端：自分の車は、向きを変えて反対の車線に置き直される。その場所へ、走ってくる車を入れない（今までは、置き直した所で走ってきた車とぶつかることがあった）
   function planEdge(){T.edge=null;const A=J.A,p=PLAYER;if(!p||!STAGE.running||STAGE.scoring||!A||!A.n||A.n.kind!=='portal'||A.dEdge>70||!A.road||!A.road.lanes(-A.dir)[0])return;const l=A.road.lanes(-A.dir)[0],u=l.uOf(A.dir>0?A.road.len-3:3);T.edge={l,u};
     for(const v of VEH){if(v.lane!==l||v.conn||skip(v)||!v.tai)continue;const d=u-8-v.u-v.L/2;if(d>-1&&d<60&&need(v.v,d)<4){const t=v.tai;if(t.stop===undefined||d<t.stop){t.stop=Math.max(d,0);t.why='PLAYER';t.by=p;}}}}
+  // 続きの信号の2本目の停止線（sigLink）：今までの処理は「黄と右折の矢印の間は必ず通り抜ける」。赤になるまでに届かないと分かった車は、赤で急停止せず、早めにゆるく止まる
+  function planLink(v){const l=v.lane;if(v.conn||!l||!l.road.def.sigLink)return;const n=l.endNode();if(!n||n.kind!=='x'||!n.signal)return;const g=SIGS.get(n.k);if(!g||g.dark||g.hold>0)return;const st=g.stateFor(l.entryLeg());if(st!=='Y'&&st!=='RA')return;const d=stopLineU(l)-v.u-v.L/2;if(d<=v.v*v.v/6.4+0.5)return;
+    let r=g.cur[2]-g.t;for(let i=g.i+1;i<g.i+5;i++){const q=g.seq[i%g.seq.length];if(q[0]!==g.cur[0]||!/^(Y|RA|Y2)$/.test(q[1]))break;r+=q[2];}
+    if(eta(d,v.v,Math.max(v.v0||10,4),1.2)<r-0.4)return;const t=S(v);if(t.stop===undefined||d<t.stop){t.stop=d;t.why='L152';t.by=null;}}
   function plan(){const w0=performance.now();T.tick++;T.t=STAGE.time;if(net!==NET.conns){net=NET.conns;ids.clear();Z.clear();PR.clear();}coop=new Map();if(T.tick%600===0)for(const[k,m]of keep)if(m.t<T.tick-600)keep.delete(k);
     for(const v of VEH){const t=S(v),p={stopS:t.stopS,why:t.why,by:t.by,go:t.go,pass:t.pass,aBy:t.aBy};const nt={prev:p,node:t.node,inT:t.inT,since:t.since,lcWait:t.lcWait,nearP:!!(t.near&&t.near.mode!==undefined),w:t.w,sty:t.sty,jam:t.jam<0?t.jam+1:t.jam,still:t.still,grant:t.grant>T.tick?t.grant:undefined};v.tai=nt;}
-    snapshot();unlock();for(const v of VEH){if(skip(v))continue;planBike(v);if(v.tq)planNode(v.tq);planLane(v);planMe(v);}planEdge();
+    snapshot();unlock();for(const v of VEH){if(skip(v))continue;planBike(v);if(v.tq)planNode(v.tq);planLane(v);planMe(v);planLink(v);}planEdge();
     for(const[b,w]of coop){const t=S(b),d=w.d-(b.L+w.v.L)/2;let a=accI(b,b.v0||10,Math.max(d-0.5,0.4),w.v.v);a=Math.max(a,-1.8);pushAcc(b,a,'YIELD',w.v);T.n.coop++;}
     for(const v of VEH){const t=v.tai;if(t.stop!==undefined){T.n.hold++;if(!t.since)t.since=T.tick;}else t.since=0;}T.ms=T.ms*0.98+(performance.now()-w0)*0.02;if(DBG&&T.tick%15===0)debug();}
   // 確認用の表示（?trafficAI=trial&aidebug=1 のときだけ）：近い8台の番号・状態・相手・止まる所まで・予測した到達（自分／相手の始め〜終わり）・待った秒数・最後に先へ出した理由
